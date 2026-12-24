@@ -1,6 +1,6 @@
 # Créditos das imagens — Viagem Indochina
 
-Gerado a partir do modelo de dados do site (`V.imagens` em `index.html`) em 15/11/2026.
+Gerado a partir do modelo de dados do site (`V.imagens` em `index.html`) em 24/12/2026.
 Este arquivo, `imagens-manifest.json` e `creditos.html` saem da mesma fonte.
 
 **Situação dos direitos:** as fotos obtidas no Wikimedia Commons tiveram a licença conferida na
@@ -163,7 +163,7 @@ página de cada arquivo na data indicada. As fotos do acervo v12 e as fornecidas
 - **Licença:** CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
 - **Verificado e obtido em:** 15/11/2026
 - **Modificações:** Redimensionada para 1600 px de largura (e 800 px), convertida para WebP e sem metadados EXIF.
-- **Onde aparece:** Cidade: Phuket; Atração: Praias de Kata e Karon (foto principal) — #atr-kata; Dia 27 (20/01) — detalhes do dia; Acervo visual (Países e cidades)
+- **Onde aparece:** Cidade: Phuket; Atração: Praias de Kata e Karon (foto principal) — #atr-kata; Acervo visual (Países e cidades)
 
 ### Maya Bay, em Ko Phi Phi Leh (foto de 2013) (`pk-phiphi`)
 
@@ -175,7 +175,7 @@ página de cada arquivo na data indicada. As fotos do acervo v12 e as fornecidas
 - **Licença:** CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
 - **Verificado e obtido em:** 15/11/2026
 - **Modificações:** Redimensionada para 1600 px de largura (e 800 px), convertida para WebP e sem metadados EXIF.
-- **Onde aparece:** Atração: Phi Phi, Maya Bay e Bamboo Island (foto principal) — #atr-phi-phi; Destaque da visão geral: Phi Phi, Maya Bay e Bamboo Island; Dia 25 (18/01) — detalhes do dia; Acervo visual (Países e cidades)
+- **Onde aparece:** Atração: Phi Phi, Maya Bay e Bamboo Island (foto principal) — #atr-phi-phi; Destaque da visão geral: Phi Phi, Maya Bay e Bamboo Island; Dia 27 (20/01) — detalhes do dia; Acervo visual (Países e cidades)
 
 ### Ko Tapu, na baía de Phang Nga (`pk-phangnga`)
 
@@ -187,7 +187,7 @@ página de cada arquivo na data indicada. As fotos do acervo v12 e as fornecidas
 - **Licença:** CC BY 4.0 — https://creativecommons.org/licenses/by/4.0
 - **Verificado e obtido em:** 15/11/2026
 - **Modificações:** Redimensionada para 1600 px de largura (e 800 px), convertida para WebP e sem metadados EXIF.
-- **Onde aparece:** Atração: Baía de Phang Nga e James Bond Island (foto principal) — #atr-phang-nga; Dia 26 (19/01) — detalhes do dia; Acervo visual (Países e cidades)
+- **Onde aparece:** Atração: Baía de Phang Nga e James Bond Island (foto principal) — #atr-phang-nga; Dia 25 (18/01) — detalhes do dia; Acervo visual (Países e cidades)
 
 ## Fornecidas pelo usuário (direitos não documentados) — 4
 

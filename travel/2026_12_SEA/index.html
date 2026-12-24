@@ -195,6 +195,7 @@ h3.sec{font-size:clamp(1.25rem,3vw,1.55rem);font-weight:750;margin:0 0 12px}
 .selo .ic{width:1.05em;height:1.05em}
 .selo-pago{color:var(--ok);background:var(--ok-f);border-style:solid}
 .selo-res{color:var(--res);background:var(--res-f);border-style:solid}
+.selo-prog{color:var(--res);background:none;border-style:solid}
 .selo-cot{color:var(--pend);background:var(--pend-f);border-style:dashed}
 .selo-con{color:var(--pend);background:none;border-style:dashed}
 .selo-def{color:var(--neutro);background:none;border-style:dotted}
@@ -680,6 +681,120 @@ summary{font-family:var(--f-tit);font-weight:650;cursor:pointer;line-height:1.4;
   .trecho:has(.segmentos){grid-column:1/-1}
 }
 
+/* v14 | resumo dos voos e comprovantes cifrados (PDFs e localizadores) */
+.btn-cheio{background:var(--tinta);color:var(--papel)}
+.btn-cheio:hover{background:var(--tinta-2);border-color:var(--tinta-2);color:var(--papel)}
+.resumo-voos{margin:4px 0 30px}
+.resumo-voos>h3{font-size:clamp(1.3rem,3.4vw,1.6rem);font-weight:800;letter-spacing:-.02em;margin:0 0 6px;outline:none}
+.resumo-voos>p{font:500 .92rem/1.45 var(--f-tit);color:var(--tinta-2);max-width:60rem;margin:0 0 12px}
+.resumo-voos>.nota-geral{max-width:60rem;margin-top:12px}
+.resumo-voos.em-foco{outline:3px solid var(--tinta);outline-offset:6px;border-radius:12px}
+.cofre-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 8px 8px 14px;margin:0 0 12px;border:1px dashed var(--linha-2);border-radius:14px;background:var(--papel-2);font:600 .88rem/1.4 var(--f-tit);outline:none}
+.cofre-barra:empty{display:none}
+.cofre-barra p{margin:0;flex:1 1 240px;display:flex;gap:8px;align-items:flex-start}
+.cofre-barra p .ic{margin-top:.1em}
+.tabela-rola{overflow-x:auto;border:1px solid var(--linha-2);border-radius:14px;background:var(--folha);box-shadow:var(--sombra)}
+.tab-voos{width:100%;border-collapse:collapse;font:500 .85rem/1.35 var(--f-tit);font-variant-numeric:tabular-nums}
+.tab-voos th,.tab-voos td{padding:9px 7px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linha)}
+.tab-voos th:first-child,.tab-voos td:first-child{padding-left:12px}
+.tab-voos thead th{font-size:.68rem;font-weight:750;text-transform:uppercase;letter-spacing:.03em;color:var(--tinta-2);background:var(--papel-2);white-space:nowrap;border-bottom:1px solid var(--linha-2);vertical-align:bottom}
+.tv-dia abbr{text-decoration:none}
+.tv-num{display:block}.tv-sep{display:none}
+.tv-mais{display:block;font-size:.74rem;font-weight:650;color:var(--tinta-2)}
+.col-pdf .pdf-mini{display:flex;width:max-content}
+.col-loc .loc small{display:block;margin:-2px 0 2px}
+.tab-voos tbody tr:last-child>*{border-bottom:0}
+.tab-voos tbody tr:hover{background:var(--papel)}
+.tab-voos .tv-trecho{font-weight:500}
+.tv-trecho a{font-weight:800;white-space:nowrap}
+.tv-trecho small{display:block;font-size:.78rem;font-weight:500;color:var(--tinta-2)}
+.tv-cab{display:none}
+.tv-n{font-weight:800;color:var(--tinta-2)}
+.tv-data,.tv-voo,.tv-hora{white-space:nowrap}
+.tv-nao{font-size:.8rem;color:var(--tinta-2)}
+.loc{display:block;white-space:nowrap;line-height:1.5}
+.loc b{font:750 .92rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em}
+.loc small{font-size:.76rem;color:var(--tinta-2)}
+.loc-cel{outline:none}
+.loc-trava{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;border:1.5px dashed var(--linha-2);border-radius:999px;background:none;color:var(--tinta-2);font:700 .8rem/1 var(--f-tit);letter-spacing:.12em;cursor:pointer;white-space:nowrap}
+.loc-trava:hover{border-color:var(--tinta);color:var(--tinta)}
+.loc-trava .ic{width:15px;height:15px}
+.pdf-mini{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 11px 5px 9px;margin:0 6px 6px 0;border:1.5px solid var(--tinta);border-radius:999px;background:var(--folha);color:var(--tinta);font:700 .78rem/1.1 var(--f-tit);white-space:nowrap;cursor:pointer}
+.pdf-mini:hover{background:var(--tinta);color:var(--papel)}
+.pdf-mini .ic{width:15px;height:15px}
+.col-pdf .pdf-mini:last-child{margin-bottom:0}
+@media (pointer:coarse){.pdf-mini,.loc-trava{min-height:44px}}
+@media screen and (max-width:959px){
+  .tabela-rola{overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}
+  .tab-voos .col-pdf .pdf-mini{display:inline-flex;width:auto}
+  .tab-voos .tv-num,.tab-voos .tv-sep{display:inline}
+  .tab-voos .col-loc .loc small{display:inline;margin:0}
+  .tab-voos,.tab-voos tbody,.tab-voos tr,.tab-voos th,.tab-voos td{display:block}
+  .tab-voos thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tab-voos tbody{display:grid;gap:10px}
+  .tab-voos tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:12px 14px 14px;border:1px solid var(--linha-2);border-radius:14px;background:var(--folha);box-shadow:var(--sombra)}
+  .tab-voos tbody tr:hover{background:var(--folha)}
+  .tab-voos th,.tab-voos td{padding:0;border:0}
+  .tab-voos .tv-n,.tab-voos .tv-data,.tab-voos .tv-dia,.tab-voos .tv-tipo{display:none}
+  .tab-voos .tv-trecho{grid-column:1/-1;font-size:1.05rem}
+  .tv-cab{display:block;font-size:.76rem;font-weight:650;color:var(--tinta-2);margin-bottom:2px}
+  .tab-voos td::before{content:attr(data-rot);display:block;font-size:.68rem;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-3);margin-bottom:2px}
+  .tab-voos .col-loc,.tab-voos .col-pdf{grid-column:1/-1}
+  .tab-voos .col-loc{padding-top:10px;border-top:1px solid var(--linha)}
+}
+@media screen and (min-width:640px) and (max-width:959px){.tab-voos tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.doc-bloco{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--linha)}
+.doc-bloco h4{font-size:.8rem;font-weight:750;color:var(--tinta-2);margin:0}
+.doc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.doc-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;max-width:100%;padding:8px 14px 8px 11px;border:1.5px solid var(--tinta);border-radius:12px;background:var(--folha);color:var(--tinta);font-family:var(--f-tit);text-align:left;cursor:pointer}
+.doc-btn:hover{background:var(--tinta);color:var(--papel)}
+.doc-btn>.ic{width:24px;height:24px}
+.doc-btn strong{display:block;font-size:.92rem;font-weight:750;line-height:1.2}
+.doc-btn small{display:block;font-size:.76rem;font-weight:500;line-height:1.3;opacity:.82}
+.doc-btn .ic-trava{width:16px;height:16px;opacity:.7}
+.cofre-aberto .ic-trava{display:none}
+.doc-loc{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:600 .86rem/1.4 var(--f-tit);color:var(--tinta-2)}
+.doc-loc .loc{display:inline-block;margin-right:10px;color:var(--tinta)}
+.doc-nota{margin:0;display:flex;gap:8px;align-items:flex-start;font:500 .86rem/1.4 var(--f-tit);color:var(--tinta-2)}
+.doc-nota .ic{margin-top:.12em}
+dialog.cofre{width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--linha-2);border-radius:18px;background:var(--folha);color:var(--tinta);box-shadow:0 30px 80px -24px rgba(0,0,0,.6);overflow:auto}
+dialog.cofre::backdrop{background:rgba(12,15,22,.58)}
+.cofre-caixa{display:grid;gap:12px;padding:18px 20px 20px;font-family:var(--f-tit)}
+.cofre-caixa [hidden]{display:none !important}
+.cofre-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cofre-cab h2{font-size:1.3rem;font-weight:800;letter-spacing:-.015em;padding-top:6px}
+.cofre-x{flex:none;min-width:44px;min-height:44px;margin:-4px -10px 0 0;border:0;border-radius:999px;background:none;color:var(--tinta-2);font:500 1.6rem/1 var(--f-tit);cursor:pointer}
+.cofre-x:hover{background:var(--papel-2);color:var(--tinta)}
+.cofre-doc{margin:0;padding:10px 12px;border-radius:10px;background:var(--papel-2);font:700 .88rem/1.35 var(--f-tit)}
+.cofre-doc small{display:block;margin-top:2px;font-weight:500;color:var(--tinta-2)}
+.cofre-form{display:grid;gap:8px}
+.cofre-form>p{margin:0;font:500 .9rem/1.45 var(--f-tit);color:var(--tinta-2)}
+.cofre-form label[for]{margin-top:4px;font-size:.88rem;font-weight:750}
+.cofre-form input[type=password],.cofre-form input[type=text]{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--linha-2);border-radius:12px;background:var(--papel);color:var(--tinta);font:600 1.05rem/1.2 var(--f-tit)}
+.cofre-form input[type=password]:focus,.cofre-form input[type=text]:focus{border-color:var(--tinta)}
+.cofre-dica{margin:0;font-size:.8rem;color:var(--tinta-2)}
+.cofre-check{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:44px;font:500 .9rem/1.3 var(--f-tit);cursor:pointer}
+.cofre-check input{width:20px;height:20px;margin:0;accent-color:var(--tinta)}
+.cofre-check small{flex-basis:100%;padding-left:30px;font-size:.78rem;color:var(--tinta-2)}
+.cofre-erro{margin:0;font:650 .88rem/1.4 var(--f-tit);color:var(--alerta)}
+.cofre-erro:empty{display:none}
+.cofre-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cofre-prog{display:flex;align-items:center;gap:12px;min-height:60px;font:600 .95rem var(--f-tit);outline:none}
+.giro{flex:none;width:22px;height:22px;border:3px solid var(--linha-2);border-top-color:var(--tinta);border-radius:50%;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.cofre-falha,.cofre-pronto{display:grid;gap:10px}
+.cofre-ok{display:flex;align-items:center;gap:8px;margin:0;font:700 .95rem var(--f-tit);color:var(--ok)}
+.cofre-nota{margin:0;font-size:.8rem;line-height:1.4;color:var(--tinta-2)}
+@media print{
+  .tabela-rola{overflow:visible;border:1px solid #000;box-shadow:none}
+  .tab-voos{font-size:7.6pt}
+  .tab-voos th,.tab-voos td{padding:3pt 4pt}
+  .tab-voos thead th{font-size:6.6pt}
+  .col-pdf,.cofre-barra,.doc-btns,.loc-trava,dialog.cofre{display:none !important}
+  html:not(.cofre-aberto) .doc-bloco{display:none}
+  .resumo-voos{break-inside:avoid;margin-bottom:12pt}
+}
+
 </style>
 </head>
 <body>
@@ -705,6 +820,9 @@ summary{font-family:var(--f-tit);font-weight:650;cursor:pointer;line-height:1.4;
     <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-idavolta" viewBox="0 0 24 24"><path d="M7 7.5 3 11.6l4 4.1M3 11.6h18M17 7.5l4 4.1-4 4.1"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4M12 7.6v.1"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.3a1.8 1.8 0 0 0-1.8 1.8v13.4a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8V8z"/><path d="M14 3.5V8h4.5M8.8 12.8h6.4M8.8 16.2h4.4"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.4v2.4"/></symbol>
+    <symbol id="i-aberto" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.6M12 14.4v2.4"/></symbol>
   </defs>
 </svg>
 
@@ -757,8 +875,8 @@ window.VIAGEM = {
   "meta": {
     "titulo": "Viagem Indochina",
     "descricao": "Templos, cidades e paisagens em quatro países: Bangkok e o norte da Tailândia, o Mekong em Luang Prabang, Angkor, Hanói e a costa do Vietnã. No fim, dias de mar em Phuket e a despedida em Bangkok.",
-    "atualizadoEm": "2026-11-15",
-    "fonteDados": "Planilha de planejamento v12, confirmações do grupo e revisão consolidada dos comprovantes de voo",
+    "atualizadoEm": "2026-12-24",
+    "fonteDados": "Planejamento do grupo, reservas confirmadas e comprovantes das companhias aéreas",
     "grupo": "9 viajantes até 08/01; 10 a partir de 09/01, em Hanói",
     "origem": {
       "dias": "abas Macro e Dia a dia (narrativa conferida com Voos, Hotéis e Passeios)",
@@ -808,17 +926,21 @@ window.VIAGEM = {
       "atr-phi-phi"
     ],
     "atencao": [
-      "**05/01:** voo às 09:25 com conexão de 5h05 em Bangkok Don Mueang (DMK). Confirmar trânsito, imigração e despacho da bagagem. [Ver voo](#trecho-04).",
-      "**08/01:** o comprovante do VJ914 é uma captura anterior à confirmação final; obter o e-ticket ou a confirmação final. [Ver voo](#trecho-05).",
-      "**14/01:** transfer turístico reservado; confirmar coleta e modalidade no voucher. [Ver programa](#trecho-08).",
-      "**Documentos e condições de visita:** informações herdadas precisam de verificação antes da viagem. [Orientações](#orient-documentos)."
+      "**31/12, Réveillon:** traslado para a festa; traje branco, sem bebida alcoólica e cerca de 12 °C à noite. [Ver o dia](#dia-7).",
+      "**05/01:** voo às 09:25 com conexão de 5h20 em Bangkok Don Mueang (DMK) e pouso em Siem Reap às 17:10. Confirmar trânsito, imigração e bagagem. [Ver voo](#trecho-04).",
+      "**Bagagem na AirAsia (30/12, 05/01 e 21/01):** as reservas têm só 7 kg de mão por pessoa. Quem for despachar mala precisa comprar a franquia antes, no app ou no site da AirAsia. [Ver bagagem](#voos-bagagem).",
+      "**14/01:** transfer turístico contratado, com saída às 07:00. Confirmar a coleta e negociar o desembarque no hotel de Hoi An. [Ver programa](#trecho-08).",
+      "**Phuket, 18 a 20/01:** a ordem dos passeios mudou. James Bond Island em 18/01, ilhas Similan em 19/01 e Phi Phi em 20/01; **Phi Phi ainda precisa ser contratado**. [Ver os dias](#dia-25).",
+      "**Traslados ainda a contratar:** Luang Prabang (chegada em 03/01 e saída em 05/01), saída de Siem Reap (08/01), Hanói e Hue (13/01), Hoi An → Danang (17/01) e saída de Phuket (21/01). [Ver voos e transfers](#voos).",
+      "**Documentos de entrada:** vistos, formulários e regras de visita mudam; confira cada país antes de embarcar. [Orientações](#orient-documentos)."
     ],
     "notasTransporte": [
-      "Os traslados entre aeroportos e hotéis não estão listados na planilha: seguem **a definir** (vans contratadas ou aplicativo no dia).",
+      "**Traslados de aeroporto:** há traslado contratado nas chegadas a Bangkok (26/12), Chiang Mai (30/12), Siem Reap (05/01, já pago), Hanói (08/01) e Phuket (17/01). **Ainda a contratar:** chegada e saída de Luang Prabang (03 e 05/01), saída de Siem Reap (08/01), Hanói e Hue (13/01), Hoi An → Danang (17/01) e saída de Phuket (21/01). O status de cada um está no trecho correspondente.",
       "Em 09/01 há ainda o traslado de chegada do décimo viajante, do aeroporto de Hanói ao hotel, também a definir.",
-      "Números de voo, horários, terminais e bagagem seguem a **revisão consolidada dos comprovantes** enviados pelo grupo. O que o comprovante não mostra aparece como não informado. O status operacional não foi verificado em fonte ao vivo."
+      "Números de voo, horários, terminais e bagagem vêm dos comprovantes das companhias; a data de cada documento aparece em **Comprovação**, nos detalhes de cada trecho. O que o comprovante não mostra aparece como não informado. Na véspera de cada voo, confira o horário no app da companhia.",
+      "Os PDFs dos comprovantes e os localizadores ficam protegidos pela **senha do grupo**: use os botões **PDF** no resumo abaixo ou em cada trecho."
     ],
-    "versao": "13",
+    "versao": 15,
     "capa": "bkk-watpho",
     "aeroportos": {
       "GIG": {
@@ -984,7 +1106,7 @@ window.VIAGEM = {
           "id": "doi-inthanon",
           "nome": "Doi Inthanon",
           "data": "2027-01-01",
-          "rotulo": "Bate-volta a partir de Chiang Mai · 01/01 · opção A do dia · sem pernoite",
+          "rotulo": "Bate-volta a partir de Chiang Mai · 01/01 · vai quem quiser · sem pernoite",
           "texto": "O ponto mais alto da Tailândia, com trilha, aldeia Karen e chedis reais.",
           "atr": [
             "atr-doi-inthanon"
@@ -995,7 +1117,7 @@ window.VIAGEM = {
           "nome": "Chiang Rai",
           "data": "2027-01-02",
           "rotulo": "Bate-volta a partir de Chiang Mai · 02/01 · sem pernoite",
-          "texto": "Templo Branco, Templo Azul e Casa Negra, a cerca de 3h30 de estrada por trecho.",
+          "texto": "Templo Branco, Templo Azul e Casa Negra, a cerca de 3h de estrada por trecho. Sem o Triângulo Dourado.",
           "atr": [
             "atr-chiang-rai"
           ]
@@ -1050,7 +1172,7 @@ window.VIAGEM = {
           "nome": "Tonlé Sap",
           "data": "2027-01-08",
           "rotulo": "Opcional a partir de Siem Reap · 08/01 · a definir",
-          "texto": "Vilas flutuantes no grande lago. A planilha registra que, na seca de janeiro, o passeio não é recomendado.",
+          "texto": "Vilas flutuantes e casas de palafita no grande lago. Em janeiro o nível já está baixando: perguntar ao guia antes de decidir.",
           "atr": [
             "atr-tonle-sap"
           ]
@@ -1070,7 +1192,7 @@ window.VIAGEM = {
           "nome": "Ninh Binh",
           "data": "2027-01-11",
           "rotulo": "Bate-volta a partir de Hanói · 11/01 · sem pernoite",
-          "texto": "Montanhas de calcário, arrozais e rios, a cerca de 2h de estrada. O dia combina a antiga capital Hoa Lu, o pagode Bich Dong e um passeio de barco em Tam Coc. Saída de Hanói e retorno no mesmo dia.",
+          "texto": "Montanhas de calcário, arrozais e rios, a cerca de 2h de estrada. O dia combina a antiga capital Hoa Lu, o pagode Bich Dong e um passeio de barco em Tam Coc. Saída do hotel às 07:30 e retorno à noite.",
           "atr": [
             "atr-hoa-lu",
             "atr-tam-coc",
@@ -1135,26 +1257,36 @@ window.VIAGEM = {
       "nome": "Phuket",
       "pais": "th",
       "texto": "A maior ilha da Tailândia, no mar de Andaman. O hotel fica entre as praias de Kata e Karon, no sudoeste da ilha.",
-      "esperar": "Quatro noites de praia, com dois dias de lancha pelas ilhas. O aeroporto fica no norte da ilha, a cerca de uma hora do hotel.",
+      "esperar": "Quatro noites de praia, com três dias seguidos de lancha: baía de Phang Nga, ilhas Similan e Phi Phi. O aeroporto fica no norte da ilha, a cerca de uma hora do hotel.",
       "bateVoltas": [
-        {
-          "id": "phi-phi",
-          "nome": "Ilhas Phi Phi",
-          "data": "2027-01-18",
-          "rotulo": "Dia de lancha a partir de Phuket · 18/01 · sem pernoite",
-          "texto": "Maya Bay, snorkel e Bamboo Island.",
-          "atr": [
-            "atr-phi-phi"
-          ]
-        },
         {
           "id": "phang-nga",
           "nome": "Baía de Phang Nga",
-          "data": "2027-01-19",
-          "rotulo": "Dia de lancha a partir de Phuket · 19/01 · sem pernoite",
+          "data": "2027-01-18",
+          "rotulo": "Dia de lancha a partir de Phuket · 18/01 · sem pernoite",
           "texto": "James Bond Island e canoa pelas grutas.",
           "atr": [
             "atr-phang-nga"
+          ]
+        },
+        {
+          "id": "similan",
+          "nome": "Ilhas Similan",
+          "data": "2027-01-19",
+          "rotulo": "Dia de lancha a partir de Phuket · 19/01 · sem pernoite",
+          "texto": "Parque nacional marinho em mar aberto: snorkel e praias de areia branca. É o dia mais longo, com saída de madrugada.",
+          "atr": [
+            "atr-similan"
+          ]
+        },
+        {
+          "id": "phi-phi",
+          "nome": "Ilhas Phi Phi",
+          "data": "2027-01-20",
+          "rotulo": "Dia de lancha a partir de Phuket · 20/01 · a contratar · sem pernoite",
+          "texto": "Maya Bay, snorkel e Bamboo Island.",
+          "atr": [
+            "atr-phi-phi"
           ]
         }
       ],
@@ -1165,7 +1297,7 @@ window.VIAGEM = {
     {
       "id": "hotel-bangkok-1",
       "cidade": "bangkok",
-      "hotel": "Tai Pan Hotel",
+      "hotel": "ibis Styles Bangkok Sukhumvit 4",
       "quartos": "4 quartos",
       "noites": [
         {
@@ -1185,14 +1317,14 @@ window.VIAGEM = {
           "status": "Reservado"
         }
       ],
-      "descricao": "Hotel na Sukhumvit Soi 23, a poucos minutos a pé das estações Asok (BTS) e Sukhumvit (MRT) e do shopping Terminal 21. Listagens públicas indicam piscina externa e restaurante.",
+      "descricao": "Hotel da rede ibis Styles no número 27 da Sukhumvit Soi 4, na região de Nana, a cerca de 600 m a pé da estação Nana do BTS (Skytrain). Não confundir com o ibis Bangkok Sukhumvit 4, outro hotel da mesma rua: no táxi, mostre o nome completo.",
       "notas": [
-        "Check-in a partir das 15h (planilha).",
-        "A planilha registra a reserva como cancelável sem custo; o prazo está na confirmação."
+        "Check-in a partir das 14h e check-out até as 12h, segundo a listagem pública: confirmar na reserva.",
+        "Condições de cancelamento na confirmação da reserva."
       ],
       "link": {
         "tipo": "listagem",
-        "url": "https://www.booking.com/hotel/th/tai-pan.html"
+        "url": "https://www.booking.com/hotel/th/ibis-styles-bangkok-sukhumvit-4.html"
       }
     },
     {
@@ -1246,7 +1378,7 @@ window.VIAGEM = {
       "descricao": "Hospedagem indicada pelo grupo em Luang Prabang. A referência abaixo abre a propriedade exata informada.",
       "notas": [
         "Duas noites reservadas. Condições da hospedagem conforme a confirmação.",
-        "Em 05/01 o voo sai às 09:25: check-out cedo e traslado ao aeroporto no início da manhã."
+        "Em 05/01 o voo sai às 09:25: check-out cedo. Não há traslado contratado para o aeroporto: pedir carro ou tuk-tuk ao hotel na véspera."
       ],
       "link": {
         "tipo": "listagem",
@@ -1275,7 +1407,7 @@ window.VIAGEM = {
       "descricao": "Hotel no centro de Siem Reap, na Angkor Night Market Street, a uma curta caminhada do mercado noturno, do Old Market e da Pub Street. Listagens públicas descrevem piscina, jardim e restaurante. Angkor Wat fica a cerca de 7 km.",
       "notas": [
         "O aeroporto em operação (Siem Reap–Angkor, SAI) fica a cerca de 50 km: contar em torno de 1h de estrada (estimativa).",
-        "Pouso às 16:55 em 05/01; com imigração e cerca de 1h de estrada, a chegada ao hotel fica para o começo da noite (estimativa). Saída para o nascer do sol por volta das 04h30 do dia 06/01."
+        "Pouso às 17:10 em 05/01; com imigração e cerca de 1h de estrada, a chegada ao hotel fica para o começo da noite (estimativa). Saída para o nascer do sol entre 04:30 e 05:00 do dia 06/01."
       ],
       "link": {
         "tipo": "listagem",
@@ -1313,7 +1445,8 @@ window.VIAGEM = {
       ],
       "descricao": "Nossa base contínua em Hanói de 08/01 a 13/01, incluindo a noite de 12/01 já resolvida. O bate-volta de Ninh Binh não exige troca de hotel.",
       "notas": [
-        "Em 13/01 o voo é só às 20:00. Check-out tardio, guarda-volumes ou quarto de apoio **não estão confirmados** na planilha: combinar com o hotel.",
+        "No check-in, em 08/01, **avisar que a reserva foi negociada até o dia 13/01**.",
+        "Em 13/01 o voo é só às 19:55. Check-out tardio, guarda-volumes ou quarto de apoio **ainda não estão combinados**: falar com o hotel.",
         "Listagens públicas indicam check-in a partir das 14h e check-out até as 12h; vale o que constar na confirmação."
       ],
       "link": {
@@ -1335,9 +1468,9 @@ window.VIAGEM = {
       ],
       "descricao": "Hotel pequeno na rua Nguyen Luong Bang, na margem sul do rio Perfume, a cerca de 15 minutos a pé da rua de pedestres e da ponte Truong Tien. A Cidade Imperial fica a cerca de 2,5 km. Listagens públicas indicam piscina externa.",
       "notas": [
-        "Chegada às 21:20: é uma noite só para descanso (planilha). Vale avisar o hotel da chegada tardia.",
+        "Chegada às 21:20: é uma noite só para descanso. Vale avisar o hotel da chegada tardia.",
         "O aeroporto de Hue (Phu Bai) fica a cerca de 15 km do hotel.",
-        "Na manhã de 14/01, combinar check-out e coleta com o operador do transfer para Hoi An."
+        "Na manhã de 14/01 o transfer para Hoi An sai às 07:00: check-out bem cedo; combinar o café da manhã com o hotel."
       ],
       "link": {
         "tipo": "listagem",
@@ -1424,7 +1557,7 @@ window.VIAGEM = {
       ],
       "descricao": "Hotel grande na Ratchadamri Road, na região de Ratchaprasong, em frente ao CentralWorld. Fica a poucos minutos a pé do mercado de Pratunam e do Platinum Fashion Mall e a menos de 10 da estação Chit Lom (BTS). O Iconsiam, citado nas compras, fica à beira do rio, a alguns quilômetros.",
       "notas": [
-        "Check-out às 11h no dia 23/01, segundo a planilha; listagens públicas indicam 12h. Confirmar na reserva."
+        "Check-out em 23/01: o planejamento indica 11h e as listagens públicas, 12h. Confirmar na reserva."
       ],
       "link": {
         "tipo": "listagem",
@@ -1460,15 +1593,15 @@ window.VIAGEM = {
       "grupo": "9 viajantes",
       "status": "Pago",
       "notas": [
-        "Reservas individuais; a planilha registra que todos estão no mesmo voo.",
+        "Bilhetes individuais: cada viajante tem o seu, todos no mesmo voo.",
         "O bilhete indica check-in a partir das **00:45 de 25/12** no Galeão. É orientação do bilhete, não horário de traslado: sair de casa na noite de 24/12 é planejamento a combinar."
       ],
       "traslados": [
         {
           "momento": "Chegada",
-          "trajeto": "Aeroporto de Bangkok → Tai Pan Hotel",
-          "status": "A definir",
-          "nota": "Van ou aplicativo (planilha)."
+          "trajeto": "Aeroporto de Bangkok → ibis Styles Bangkok Sukhumvit 4",
+          "status": "Contratado",
+          "nota": "Traslado contratado até o hotel."
         }
       ],
       "segmentos": [
@@ -1522,16 +1655,16 @@ window.VIAGEM = {
       ],
       "evidencia": {
         "documento": "Bilhete eletrônico Emirates (o mesmo documento traz a volta)",
-        "escopo": "1 viajante inspecionado; os bilhetes dos outros 8 não foram conferidos",
-        "situacao": "Bilhete emitido, conforme a amostra inspecionada",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "escopo": "Conferido o bilhete de 1 viajante; os demais não foram conferidos",
+        "situacao": "Bilhete emitido (no bilhete conferido)",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": "Bilhetes individuais: não ficam no site; cada viajante guarda o seu."
       },
       "bagagem": {
-        "mao": "10 kg (seção da rota no bilhete inspecionado)",
+        "mao": "10 kg",
         "despachada": "2 volumes de até 23 kg cada",
-        "escopo": "Vale para o bilhete inspecionado (1 viajante); conferir os demais bilhetes."
+        "escopo": "Vale para o bilhete conferido; cada viajante confere o seu."
       }
     },
     {
@@ -1567,14 +1700,15 @@ window.VIAGEM = {
       "traslados": [
         {
           "momento": "Saída",
-          "trajeto": "Tai Pan Hotel → Don Mueang (DMK)",
-          "status": "A definir"
+          "trajeto": "ibis Styles Bangkok Sukhumvit 4 → Don Mueang (DMK)",
+          "status": "A definir",
+          "nota": "Não aparece nas anotações do grupo: confirmar."
         },
         {
           "momento": "Chegada",
-          "trajeto": "Aeroporto de Chiang Mai → Doi Suthep → The Empress Hotel",
-          "status": "A contratar",
-          "nota": "Traslado combinado com a visita ao Doi Suthep (planilha)."
+          "trajeto": "Aeroporto de Chiang Mai → The Empress Hotel",
+          "status": "Contratado",
+          "nota": "Traslado contratado, direto ao hotel. As anotações do grupo trazem um “reserva?” ao lado: conferir o voucher."
         }
       ],
       "segmentos": [
@@ -1595,23 +1729,23 @@ window.VIAGEM = {
           },
           "duracao": "1h15",
           "checkin": null,
-          "fonte": "Confirmação Thai AirAsia, p. 1–2",
+          "fonte": "Confirmação Thai AirAsia (24/12/2026), p. 1–2",
           "nota": "Terminal 2 nos dois aeroportos, conforme o comprovante; pode mudar no dia."
         }
       ],
       "conexoes": [],
       "evidencia": {
-        "documento": "Confirmação Thai AirAsia",
+        "documento": "Confirmação Thai AirAsia, gerada em 24/12/2026",
         "escopo": "9 viajantes",
-        "situacao": "Reserva confirmada no comprovante",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "situacao": "Reserva confirmada",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": null
       },
       "bagagem": {
         "mao": "7 kg por pessoa",
-        "despachada": "Não consta no comprovante enviado",
-        "escopo": "Por pessoa, conforme o comprovante."
+        "despachada": "Nenhuma na reserva. Para despachar mala, comprar a franquia antes, no app ou no site da AirAsia.",
+        "escopo": "Por pessoa, conforme a reserva."
       }
     },
     {
@@ -1642,19 +1776,21 @@ window.VIAGEM = {
       "status": "Pago",
       "notas": [
         "Chegada às 15:45: dá tempo para o pôr do sol no Monte Phousi.",
-        "Seleção de assentos a conferir; voo confirmado no comprovante.",
+        "A marcação de assentos não foi concluída na compra: escolham os lugares no check-in.",
         "Entrada no Laos: visto e formulário digital de imigração. Veja [Orientações gerais](#orient-documentos)."
       ],
       "traslados": [
         {
           "momento": "Saída",
           "trajeto": "The Empress Hotel → aeroporto de Chiang Mai",
-          "status": "A definir"
+          "status": "A definir",
+          "nota": "Não aparece nas anotações do grupo: confirmar."
         },
         {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Luang Prabang → La Palm",
-          "status": "A definir"
+          "status": "A contratar",
+          "nota": "Sem traslado contratado: táxi ou van no aeroporto, ou pedir ao hotel."
         }
       ],
       "segmentos": [
@@ -1675,23 +1811,23 @@ window.VIAGEM = {
           },
           "duracao": "50 min",
           "checkin": null,
-          "fonte": "Confirmação Lao Airlines, p. 1–4",
+          "fonte": "Confirmação Lao Airlines (15/08/2026), p. 1–4",
           "nota": "Aeronave indicada no comprovante: ATR 72 (sujeita a mudança operacional)."
         }
       ],
       "conexoes": [],
       "evidencia": {
-        "documento": "Confirmação Lao Airlines (tarifa ECOSILVER)",
+        "documento": "Confirmação Lao Airlines de 15/08/2026 (tarifa ECOSILVER)",
         "escopo": "9 viajantes",
-        "situacao": "Voo confirmado e emitido; seleção de assentos a conferir",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "situacao": "Voo confirmado e emitido; assentos a escolher no check-in",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": null
       },
       "bagagem": {
-        "mao": "Não estabelecida pelo comprovante",
-        "despachada": "Não estabelecida pelo comprovante",
-        "escopo": "A tarifa ECOSILVER, sozinha, não define a franquia."
+        "mao": "Não informada no comprovante",
+        "despachada": "Não informada no comprovante",
+        "escopo": "Conferir a franquia da tarifa ECOSILVER com a Lao Airlines."
       }
     },
     {
@@ -1711,36 +1847,37 @@ window.VIAGEM = {
         "cod": "SAI",
         "aeroporto": "Siem Reap-Angkor"
       },
-      "via": "Conexão em Bangkok Don Mueang (DMK), 5h05",
+      "via": "Conexão em Bangkok Don Mueang (DMK), 5h20",
       "cia": "Thai AirAsia",
       "numero": "FD1033 · FD614",
       "partida": "09:25",
-      "chegada": "16:55",
+      "chegada": "17:10",
       "maisDias": 0,
-      "duracao": "7h30, incluindo a conexão",
+      "duracao": "7h45, incluindo a conexão",
       "duracaoTipo": "calculada",
       "grupo": "9 viajantes",
       "status": "Pago",
       "notas": [
-        "Saída cedo de Luang Prabang: check-out e traslado ao aeroporto no início da manhã (horário a combinar).",
-        "Pouso em Siem Reap às 16:55: depois da imigração e de cerca de 1h de estrada, a noite é para jantar e descansar.",
+        "Saída cedo de Luang Prabang: check-out e ida ao aeroporto no início da manhã. Não há traslado contratado.",
+        "Pouso em Siem Reap às 17:10: depois da imigração e de cerca de 1h de estrada, a noite é para jantar e descansar.",
         "Entrada no Camboja: visto e e-Arrival. Veja [Orientações gerais](#orient-documentos)."
       ],
       "alertas": [
-        "Conexão de **5h05** em Don Mueang, Terminal 1 na chegada e na partida (conforme o comprovante). Conferir com a companhia: despacho da bagagem até Siem Reap, conexão sem passar pela imigração tailandesa e regras de trânsito. Um comprovante conjunto não garante isso, e a espera longa não autoriza sair do aeroporto."
+        "**Horário novo:** o FD614 agora sai de Don Mueang às **16:05** e pousa em Siem Reap às **17:10**. A versão anterior deste guia dizia 15:50 e 16:55.",
+        "Conexão de **5h20** em Don Mueang, Terminal 1 na chegada e na partida. Confirmar com a AirAsia o despacho da bagagem até Siem Reap, a conexão sem passar pela imigração tailandesa e as regras de trânsito. A espera longa não autoriza sair do aeroporto."
       ],
       "traslados": [
         {
           "momento": "Saída",
           "trajeto": "La Palm → aeroporto de Luang Prabang",
-          "status": "A definir",
-          "nota": "No início da manhã, para o voo das 09:25 (horário a combinar)."
+          "status": "A contratar",
+          "nota": "Sem traslado contratado. No início da manhã, para o voo das 09:25: pedir carro ou tuk-tuk ao hotel na véspera."
         },
         {
           "momento": "Chegada",
           "trajeto": "Siem Reap-Angkor (SAI) → The Jungle",
-          "status": "A definir",
-          "nota": "Cerca de 1h de estrada (estimativa)."
+          "status": "Pago",
+          "nota": "Traslado já pago. Cerca de 1h de estrada (estimativa)."
         }
       ],
       "segmentos": [
@@ -1761,7 +1898,7 @@ window.VIAGEM = {
           },
           "duracao": "1h20",
           "checkin": null,
-          "fonte": "Confirmação Thai AirAsia, p. 1–3",
+          "fonte": "Confirmação Thai AirAsia (24/12/2026), p. 1–3",
           "nota": null
         },
         {
@@ -1770,40 +1907,40 @@ window.VIAGEM = {
           "origem": {
             "cod": "DMK",
             "data": "2027-01-05",
-            "hora": "15:50",
+            "hora": "16:05",
             "terminal": "1"
           },
           "destino": {
             "cod": "SAI",
             "data": "2027-01-05",
-            "hora": "16:55",
+            "hora": "17:10",
             "terminal": null
           },
           "duracao": "1h05",
           "checkin": null,
-          "fonte": "Confirmação Thai AirAsia, p. 1–3",
+          "fonte": "Confirmação Thai AirAsia (24/12/2026), p. 1–3",
           "nota": null
         }
       ],
       "conexoes": [
         {
           "aeroporto": "DMK",
-          "duracao": "5h05",
+          "duracao": "5h20",
           "nota": null
         }
       ],
       "evidencia": {
-        "documento": "Confirmação Thai AirAsia com os dois voos",
+        "documento": "Confirmação Thai AirAsia com os dois voos, gerada em 24/12/2026",
         "escopo": "9 viajantes",
-        "situacao": "Reserva confirmada no comprovante",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "situacao": "Reserva confirmada",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": null
       },
       "bagagem": {
         "mao": "7 kg por pessoa em cada voo (não soma entre os voos)",
-        "despachada": "Não consta no comprovante enviado",
-        "escopo": "Por pessoa, conforme o comprovante."
+        "despachada": "Nenhuma na reserva. Para despachar mala, comprar a franquia antes, no app ou no site da AirAsia.",
+        "escopo": "Por pessoa, conforme a reserva."
       }
     },
     {
@@ -1834,7 +1971,6 @@ window.VIAGEM = {
       "status": "Pago",
       "notas": [
         "Voo à noite, o que deixa a manhã livre em Siem Reap.",
-        "O anexo é uma captura anterior à confirmação; obter o e-ticket ou a confirmação final.",
         "Entrada no Vietnã: e-visa aprovado antes do embarque. Veja [Orientações gerais](#orient-documentos)."
       ],
       "alertas": [],
@@ -1842,13 +1978,14 @@ window.VIAGEM = {
         {
           "momento": "Saída",
           "trajeto": "The Jungle → Siem Reap-Angkor (SAI)",
-          "status": "A definir",
-          "nota": "Cerca de 1h de estrada (estimativa)."
+          "status": "A contratar",
+          "nota": "Ainda sem traslado. Cerca de 1h de estrada (estimativa)."
         },
         {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Hanói (Noi Bai) → Le Premier Hotel",
-          "status": "A definir"
+          "status": "Contratado",
+          "nota": "Traslado contratado até o hotel."
         }
       ],
       "segmentos": [
@@ -1869,23 +2006,23 @@ window.VIAGEM = {
           },
           "duracao": "1h45",
           "checkin": null,
-          "fonte": "Captura do Booking.com de 20/09/2026, p. 1",
+          "fonte": "Itinerário VietJet (24/12/2026), p. 1",
           "nota": null
         }
       ],
       "conexoes": [],
       "evidencia": {
-        "documento": "Captura do Booking.com de 20/09/2026 (tarifa Eco)",
+        "documento": "Itinerário VietJet, gerado em 24/12/2026 (tarifa Eco1)",
         "escopo": "9 viajantes",
-        "situacao": "A captura é anterior à confirmação final: não comprova a emissão nem indica pendência atual",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "situacao": "Reserva confirmada e paga",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": null
       },
       "bagagem": {
-        "mao": "Não estabelecida pela captura",
-        "despachada": "Não estabelecida pela captura",
-        "escopo": "Conferir no e-ticket final."
+        "mao": "Não informada no itinerário",
+        "despachada": "Não informada no itinerário",
+        "escopo": "Conferir a franquia da tarifa Eco1 no app ou no site da VietJet."
       }
     },
     {
@@ -1909,11 +2046,11 @@ window.VIAGEM = {
       "duracao": "cerca de 2h por trecho; cerca de 4h de estrada no dia, somando ida e volta",
       "duracaoTipo": "estimativa",
       "grupo": "10 viajantes",
-      "status": "A contratar",
+      "status": "Programado",
       "notas": [
         "**Bate-volta:** ida e volta no mesmo dia, com pernoite em Hanói.",
         "A van acompanha os passeios do dia: Hoa Lu, Bich Dong e Tam Coc.",
-        "Horários de saída e de retorno ainda não estão definidos."
+        "Saída do hotel às 07:30; retorno à noite."
       ],
       "traslados": [],
       "decisao": "ninh-binh-bate-volta"
@@ -1937,15 +2074,15 @@ window.VIAGEM = {
       },
       "cia": "Vietnam Airlines",
       "numero": "VN1549",
-      "partida": "20:00",
+      "partida": "19:55",
       "chegada": "21:20",
       "maisDias": 0,
-      "duracao": "1h20",
+      "duracao": "1h25",
       "duracaoTipo": "calculada",
       "grupo": "10 viajantes",
       "status": "Pago",
       "notas": [
-        "A saída é **do hotel em Hanói**, no fim da tarde (planilha).",
+        "Saída **do hotel em Hanói** no fim da tarde.",
         "Um único voo para os 10 viajantes, em duas reservas (9 + 1).",
         "O trajeto do Old Quarter a Noi Bai leva em torno de 45 min a 1h, conforme o trânsito (estimativa)."
       ],
@@ -1953,14 +2090,14 @@ window.VIAGEM = {
         {
           "momento": "Saída",
           "trajeto": "Le Premier Hotel (Hanói) → aeroporto de Noi Bai",
-          "status": "A definir",
-          "nota": "Saída do hotel no fim da tarde (planilha)."
+          "status": "A contratar",
+          "nota": "Saída do hotel no fim da tarde, com folga para o voo das 19:55. Ainda sem traslado."
         },
         {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Hue (Phu Bai) → The Orchid Premium Hotel",
-          "status": "A definir",
-          "nota": "Chegada às 21:20."
+          "status": "A contratar",
+          "nota": "Chegada às 21:20. Ainda sem traslado."
         }
       ],
       "decisao": "hanoi-13-01-livre",
@@ -1971,7 +2108,7 @@ window.VIAGEM = {
           "origem": {
             "cod": "HAN",
             "data": "2027-01-13",
-            "hora": "20:00",
+            "hora": "19:55",
             "terminal": "1"
           },
           "destino": {
@@ -1980,26 +2117,29 @@ window.VIAGEM = {
             "hora": "21:20",
             "terminal": null
           },
-          "duracao": "1h20",
+          "duracao": "1h25",
           "checkin": null,
-          "fonte": "Duas confirmações Vietnam Airlines (grupo e individual), p. 1",
-          "nota": null
+          "fonte": "Reserva individual consultada em 24/12/2026; confirmação do grupo de 06/09/2026",
+          "nota": "A confirmação do grupo, de 06/09, mostrava saída às 20:00; a consulta de 24/12 mostra 19:55."
         }
       ],
       "conexoes": [],
       "evidencia": {
-        "documento": "Duas confirmações Vietnam Airlines (tarifa Economy Lite)",
+        "documento": "Confirmação do grupo (06/09/2026) e reserva individual (consultada em 24/12/2026), Vietnam Airlines, tarifa Economy Lite",
         "escopo": "10 viajantes em 2 reservas (9 + 1), no mesmo voo",
-        "situacao": "Voo confirmado nos dois comprovantes",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "situacao": "Voo confirmado nas duas reservas",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": null
       },
       "bagagem": {
         "mao": "1 volume por pessoa (peso não informado)",
         "despachada": "1 volume por pessoa (peso não informado)",
-        "escopo": "Conforme os dois comprovantes (9 + 1)."
-      }
+        "escopo": "Conforme a confirmação do grupo (9 viajantes); a reserva individual não mostra a franquia."
+      },
+      "alertas": [
+        "**Horário novo:** o VN1549 agora sai às **19:55**. A versão anterior deste guia dizia 20:00. Confira no app da Vietnam Airlines."
+      ]
     },
     {
       "id": "trecho-08",
@@ -2025,14 +2165,14 @@ window.VIAGEM = {
       "grupo": "10 viajantes",
       "status": "Reservado",
       "notas": [
-        "Reserva confirmada pelo grupo para 14/01. Pagamento não informado.",
+        "Transfer já contratado para 14/01. Saída anotada pelo grupo: **07:00**.",
         "*Horários abaixo são referências do site do operador, não os horários confirmados da nossa coleta.",
-        "Confirmar local de coleta, modalidade privativa ou compartilhada, capacidade para 10 pessoas com malas e desembarque no hotel.",
+        "Confirmar local de coleta, modalidade privativa ou compartilhada e capacidade para 10 pessoas com malas. **Negociar o desembarque no Hoi An Historic Hotel.**",
         "A descrição pública exclui o ingresso das Montanhas de Mármore; conferir a opção adquirida.",
         "Torre Cham de Phu Dien: a descrição de uma foto pública de agosto de 2024 informa que o sítio estava fechado à visitação. Confirmar com o operador o que a parada inclui."
       ],
       "traslados": [],
-      "horarioReferencia": "Coleta 07:30-08:00*",
+      "horarioReferencia": "Coleta às 07:00, pelas anotações do grupo (referência pública: 07:30-08:00*)",
       "alertas": [
         "Cidadela e túmulos de Hue, Ponte do Dragão, Mercado Han, Museu Cham e Golden Bridge não estão incluídos no programa-base."
       ],
@@ -2119,14 +2259,14 @@ window.VIAGEM = {
         {
           "momento": "Saída",
           "trajeto": "Hoi An Historic Hotel → aeroporto de Danang, de carro",
-          "status": "A definir",
-          "nota": "Cerca de 45 min (estimativa da planilha). Sair cedo, com folga para o voo das 12:00."
+          "status": "A contratar",
+          "nota": "Ainda sem traslado. Cerca de 45 min de estrada (estimativa). Sair cedo, com folga para o voo das 12:00."
         },
         {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Phuket → Aurico Kata Resort",
-          "status": "A definir",
-          "nota": "Cerca de 1h de estrada (estimativa)."
+          "status": "Contratado",
+          "nota": "Traslado contratado até o hotel. Cerca de 1h de estrada (estimativa)."
         }
       ],
       "segmentos": [
@@ -2147,7 +2287,7 @@ window.VIAGEM = {
           },
           "duracao": null,
           "checkin": null,
-          "fonte": "Duas confirmações Vietnam Airlines (grupo e individual), p. 1",
+          "fonte": "Duas confirmações Vietnam Airlines (16/08/2026), p. 1",
           "nota": "Horário de chegada a SGN não informado no comprovante."
         },
         {
@@ -2167,7 +2307,7 @@ window.VIAGEM = {
           },
           "duracao": null,
           "checkin": null,
-          "fonte": "Duas confirmações Vietnam Airlines (grupo e individual), p. 1",
+          "fonte": "Duas confirmações Vietnam Airlines (16/08/2026), p. 1",
           "nota": "Horário de saída de SGN não informado no comprovante."
         }
       ],
@@ -2179,17 +2319,17 @@ window.VIAGEM = {
         }
       ],
       "evidencia": {
-        "documento": "Duas confirmações Vietnam Airlines (tarifa Economy Lite)",
+        "documento": "Duas confirmações Vietnam Airlines de 16/08/2026 (tarifa Economy Lite)",
         "escopo": "10 viajantes em 2 reservas (9 + 1), nos mesmos voos",
-        "situacao": "Voos confirmados nos dois comprovantes",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "situacao": "Voos confirmados nas duas reservas",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": null
       },
       "bagagem": {
         "mao": "1 volume por pessoa (peso não informado)",
         "despachada": "1 volume por pessoa (peso não informado)",
-        "escopo": "Conforme os dois comprovantes (9 + 1)."
+        "escopo": "Conforme a confirmação do grupo (9 viajantes); conferir a reserva individual."
       },
       "alertas": [
         "Em SGN o grupo passa de voo doméstico para internacional. Conferir no balcão de Danang o despacho da bagagem até Phuket e onde acontece a saída do Vietnã."
@@ -2230,13 +2370,14 @@ window.VIAGEM = {
         {
           "momento": "Saída",
           "trajeto": "Aurico Kata Resort → aeroporto de Phuket",
-          "status": "A definir",
-          "nota": "Cerca de 1h de estrada (estimativa)."
+          "status": "A contratar",
+          "nota": "Ainda sem traslado. Cerca de 1h de estrada (estimativa)."
         },
         {
           "momento": "Chegada",
           "trajeto": "Suvarnabhumi (BKK) → Moxy Bangkok Ratchaprasong",
-          "status": "A definir"
+          "status": "A definir",
+          "nota": "Não aparece nas anotações do grupo: confirmar."
         }
       ],
       "segmentos": [
@@ -2257,23 +2398,23 @@ window.VIAGEM = {
           },
           "duracao": "1h25",
           "checkin": null,
-          "fonte": "Duas confirmações Thai AirAsia (partes 1 e 2), p. 1–2",
+          "fonte": "Duas confirmações Thai AirAsia (24/12/2026), p. 1–2",
           "nota": null
         }
       ],
       "conexoes": [],
       "evidencia": {
-        "documento": "Duas confirmações Thai AirAsia (partes 1 e 2)",
+        "documento": "Duas confirmações Thai AirAsia, geradas em 24/12/2026",
         "escopo": "10 viajantes em 2 reservas (6 + 4), no mesmo voo",
-        "situacao": "Reservas confirmadas nos comprovantes",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "situacao": "Reservas confirmadas",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": null
       },
       "bagagem": {
         "mao": "7 kg por pessoa",
-        "despachada": "Não consta no comprovante enviado",
-        "escopo": "Por pessoa, conforme o comprovante."
+        "despachada": "Nenhuma na reserva. Para despachar mala, comprar a franquia antes, no app ou no site da AirAsia.",
+        "escopo": "Por pessoa, conforme as duas reservas."
       }
     },
     {
@@ -2305,14 +2446,15 @@ window.VIAGEM = {
       "notas": [
         "O retorno é uma única viagem com dois voos; não há hotel em Bangkok nem em Dubai.",
         "O bilhete indica check-in a partir das 17:45 de 23/01 em Bangkok e das 05:05 de 24/01 em Dubai. São orientações do bilhete, não horários de traslado.",
-        "Chegada ao Rio em **24/01**, documentada no bilhete inspecionado (amostra de 1 viajante)."
+        "Chegada ao Rio em **24/01**, como consta no bilhete."
       ],
       "alertas": [],
       "traslados": [
         {
           "momento": "Saída",
           "trajeto": "Moxy Bangkok Ratchaprasong → Suvarnabhumi (BKK)",
-          "status": "A definir"
+          "status": "A definir",
+          "nota": "Não aparece nas anotações do grupo: confirmar."
         }
       ],
       "segmentos": [
@@ -2366,16 +2508,16 @@ window.VIAGEM = {
       ],
       "evidencia": {
         "documento": "Bilhete eletrônico Emirates (mesmo documento da ida)",
-        "escopo": "1 viajante inspecionado; o retorno planejado é de 10 viajantes",
-        "situacao": "Bilhete emitido, conforme a amostra inspecionada; chegada em 24/01 documentada",
-        "pagamento": "Pago, conforme a planilha",
-        "operacional": "Não verificado em fonte ao vivo da companhia.",
-        "fonte": "Revisão consolidada dos comprovantes enviados pelo grupo; os PDFs não acompanham o site."
+        "escopo": "Conferido o bilhete de 1 viajante; o retorno é de 10 viajantes",
+        "situacao": "Bilhete emitido; chegada em 24/01 confirmada no bilhete conferido",
+        "pagamento": "Pago",
+        "operacional": "Confira o horário no app da companhia na véspera.",
+        "fonte": "Bilhetes individuais: não ficam no site; cada viajante guarda o seu."
       },
       "bagagem": {
-        "mao": "10 kg (seção da rota no bilhete inspecionado)",
+        "mao": "10 kg",
         "despachada": "2 volumes de até 23 kg cada",
-        "escopo": "Vale para o bilhete inspecionado (1 viajante); conferir os demais bilhetes."
+        "escopo": "Vale para o bilhete conferido; cada viajante confere o seu."
       }
     }
   ],
@@ -2385,13 +2527,13 @@ window.VIAGEM = {
       "cidade": "bangkok",
       "nome": "Wat Pho, Grande Palácio e Wat Arun",
       "oQue": "Os três grandes conjuntos religiosos e reais do centro histórico de Bangkok, às margens do rio Chao Phraya. O Wat Pho guarda o Buda reclinado, com cerca de 46 metros; o Grande Palácio, antiga residência dos reis, abriga o templo do Buda de Esmeralda; e o Wat Arun, na outra margem, é a torre revestida de porcelana dos cartões-postais.",
-      "porQue": "É a introdução à Tailândia budista e real, e o primeiro dia inteiro de passeio da viagem.",
-      "esperar": "Muita gente, calor e muito brilho. O percurso combina caminhada, tuk-tuk e um trecho de barco de cauda longa pelos canais de Thonburi.",
-      "duracao": "Dia inteiro",
+      "porQue": "É a introdução à Tailândia budista e real, e o primeiro passeio da viagem.",
+      "esperar": "Muita gente, calor e muito brilho. O passeio parte de um ponto de encontro e combina caminhada e deslocamentos curtos entre os templos; o trecho de barco pelos canais de Thonburi, do plano original, é a conferir.",
+      "duracao": "Manhã",
       "duracaoTipo": "planilha",
       "pratico": [
         "Ombros e joelhos cobertos; no Grande Palácio a regra é aplicada com rigor.",
-        "Levar cópia do passaporte (planilha).",
+        "Levar cópia do passaporte.",
         "Água e chapéu: há pouca sombra nos pátios."
       ],
       "imagens": [
@@ -2404,7 +2546,7 @@ window.VIAGEM = {
       "cidade": "bangkok",
       "nome": "Chinatown: Yaowarat Road e Mercado Talad Kao",
       "oQue": "O bairro chinês de Bangkok, cortado pela Yaowarat Road: letreiros luminosos, ourivesarias e, à noite, uma das maiores concentrações de comida de rua da cidade. O Talad Kao é o mercado antigo, em ruelas cobertas.",
-      "porQue": "É a opção de jantar da noite de chegada, por conta própria, e fecha o dia do city tour.",
+      "porQue": "É a opção de jantar da noite de chegada, por conta própria, e o destino do passeio de tuk-tuk de 27/12.",
       "esperar": "Calçadas cheias, filas nas barracas mais conhecidas e pedidos feitos apontando. Melhor a pé.",
       "pratico": [
         "Levar dinheiro em espécie para as barracas.",
@@ -2425,7 +2567,7 @@ window.VIAGEM = {
       "duracao": "Dia inteiro; cerca de 1h30 de carro por trecho",
       "duracaoTipo": "estimativa",
       "pratico": [
-        "A planilha registra o Bang Pa-In em reforma, com visita só à área externa: confirmar na contratação.",
+        "Há registro de reforma no Bang Pa-In, com visita só à área externa: confirmar na contratação.",
         "Traje de templo: ombros e joelhos cobertos."
       ],
       "imagens": [
@@ -2442,7 +2584,7 @@ window.VIAGEM = {
       "porQue": "Fecha o dia de Ayutthaya vendo os templos a partir da água, na hora de melhor luz.",
       "esperar": "Um trecho curto de tuk-tuk e navegação tranquila pelo rio; depois, retorno a Bangkok.",
       "pratico": [
-        "O barco comporta no máximo 12 pessoas (planilha)."
+        "O barco leva no máximo 12 pessoas."
       ],
       "imagens": []
     },
@@ -2469,7 +2611,7 @@ window.VIAGEM = {
       "porQue": "Sugestão para o fim da tarde livre de 29/12, no pôr do sol.",
       "esperar": "Elevador rápido, área interna e terraço aberto.",
       "pratico": [
-        "Ingresso on-line ou na hora (planilha)."
+        "Ingresso on-line ou na hora."
       ],
       "imagens": []
     },
@@ -2477,7 +2619,7 @@ window.VIAGEM = {
       "id": "atr-bkk-compras",
       "cidade": "bangkok",
       "nome": "Compras e mercados em Bangkok",
-      "oQue": "Os endereços citados na planilha: o Iconsiam, à beira do rio; o Terminal 21, em Asok; o MBK, ao lado do Siam; e o mercado noturno Talad Rot Fai. O hotel da despedida fica em Ratchaprasong, em frente ao CentralWorld e a poucos minutos a pé de Pratunam e do Platinum Fashion Mall.",
+      "oQue": "Os endereços da lista do grupo: o Iconsiam, à beira do rio; o Terminal 21, em Asok; o MBK, ao lado do Siam; e o mercado noturno Talad Rot Fai. O hotel da despedida fica em Ratchaprasong, em frente ao CentralWorld e a poucos minutos a pé de Pratunam e do Platinum Fashion Mall.",
       "porQue": "Os dois últimos dias foram deixados livres para isso.",
       "esperar": "Shoppings grandes e climatizados, mercados de rua e deslocamentos de BTS.",
       "pratico": [
@@ -2514,13 +2656,13 @@ window.VIAGEM = {
       "cidade": "chiang-mai",
       "nome": "Wat Phra That Doi Suthep",
       "oQue": "Templo do século XIV no alto da montanha Doi Suthep, a cerca de 15 km de Chiang Mai. O chedi dourado guarda uma relíquia de Buda e é um dos lugares mais sagrados do norte da Tailândia.",
-      "porQue": "É a primeira parada em Chiang Mai, encaixada no trajeto entre o aeroporto e o hotel.",
+      "porQue": "É uma das ideias para a tarde de chegada a Chiang Mai, em 30/12. Ainda a decidir.",
       "esperar": "Subida por uma escadaria de 309 degraus ladeada por nagas, ou de bondinho; pátio com sinos e vista da cidade em dia claro.",
       "duracao": "Tarde",
       "duracaoTipo": "planilha",
       "pratico": [
         "Ombros e joelhos cobertos; os sapatos ficam fora do pátio interno.",
-        "A visita é combinada com o traslado do aeroporto (planilha)."
+        "Já não está combinada com o traslado do aeroporto: se o grupo for, é um passeio à parte, de carro."
       ],
       "imagens": [
         "cm-suthep1",
@@ -2532,7 +2674,7 @@ window.VIAGEM = {
       "cidade": "chiang-mai",
       "nome": "Cidade velha de Chiang Mai",
       "oQue": "O quadrado murado e cercado por fosso onde Chiang Mai nasceu. Dentro dele ficam o Wat Chedi Luang, com seu grande chedi em ruínas, e o Wat Phra Singh; junto ao fosso norte, o Wat Lok Moli.",
-      "porQue": "É a Chiang Mai histórica, feita a pé e sem reserva. Serve também de alternativa para quem não for a Chiang Rai.",
+      "porQue": "É a Chiang Mai histórica, feita a pé e sem reserva. Cabe na tarde de 30/12 ou na manhã de 31/12, e serve de alternativa para quem não for a Chiang Rai.",
       "esperar": "Ruas calmas, templos de madeira e tijolo, cafés e mercados pelo caminho.",
       "pratico": [
         "Traje de templo.",
@@ -2544,24 +2686,26 @@ window.VIAGEM = {
       "id": "atr-cm-spa",
       "cidade": "chiang-mai",
       "nome": "Spa e massagem tailandesa em Chiang Mai",
-      "oQue": "Chiang Mai é conhecida pelas casas de massagem e pelos spas. A planilha reserva a tarde de 31/12 para isso e mantém, em 01/01, uma versão de “dia relax”, com spa, massagem ou aula de chá.",
+      "oQue": "Chiang Mai é conhecida pelas casas de massagem e pelos spas. O roteiro reserva a tarde de 31/12 para isso e mantém, em 01/01, a opção de “dia relax”, com spa, massagem ou aula de chá.",
       "porQue": "É o contrapeso dos dias de estrada: descanso antes e depois da virada.",
       "esperar": "A massagem tailandesa tradicional é feita com roupa, sem óleo, e envolve alongamentos.",
       "pratico": [
-        "Reservar com antecedência: a virada do ano é época cheia (planilha)."
+        "Reservar com antecedência: a virada do ano é época cheia."
       ],
       "imagens": []
     },
     {
       "id": "atr-reveillon",
       "cidade": "chiang-mai",
-      "nome": "Réveillon no Tha Phae Gate",
-      "oQue": "O Tha Phae Gate é o portão leste da cidade velha e o ponto de encontro tradicional da virada do ano em Chiang Mai.",
-      "porQue": "É onde o grupo passa a meia-noite. O jantar de Ano Novo consta como pago na planilha.",
-      "esperar": "Praça cheia, música e contagem regressiva. A soltura de lanternas é uma tradição local sujeita a regras que mudam de ano para ano: vale tratar como possibilidade, não como certeza.",
+      "nome": "Festa de Réveillon em Chiang Mai",
+      "oQue": "A virada do ano do grupo é em uma festa de Réveillon, com traslado. O planejamento anterior falava na contagem regressiva do Tha Phae Gate, o portão leste da cidade velha; as anotações do grupo indicam uma festa com transporte, traje branco e sem bebida alcoólica.",
+      "porQue": "É onde o grupo passa a meia-noite. Consta como paga.",
+      "esperar": "Noite fria, em torno de 12 °C. A soltura de lanternas é uma tradição local sujeita a regras que mudam de ano para ano: vale tratar como possibilidade, não como certeza.",
       "pratico": [
-        "Local e horário do jantar de Ano Novo não estão detalhados na planilha.",
-        "Combinar um ponto de encontro: a praça fica muito cheia."
+        "Traje branco.",
+        "Não é permitido beber na festa.",
+        "Levar agasalho: cerca de 12 °C à noite.",
+        "Horário e ponto de saída do traslado: conferir no voucher, que está com um integrante do grupo."
       ],
       "imagens": []
     },
@@ -2571,13 +2715,14 @@ window.VIAGEM = {
       "local": "Parque Nacional Doi Inthanon",
       "nome": "Doi Inthanon",
       "oQue": "Parque nacional que abriga o ponto mais alto da Tailândia, a 2.565 metros. O roteiro combina a trilha Pha Dok Siew, entre cachoeiras e arrozais, uma aldeia do povo Karen e os dois chedis reais no alto da montanha.",
-      "porQue": "É a opção A do primeiro dia do ano, para quem quer natureza e caminhada.",
+      "porQue": "É o passeio do primeiro dia do ano para quem quer natureza e caminhada: vai quem quiser.",
       "esperar": "Clima bem mais fresco que o da cidade, trilha de cerca de 5 km e bastante tempo de estrada.",
-      "duracao": "Cerca de 9h no total, com saída por volta das 08h",
+      "duracao": "Cerca de 9h no total, com saída por volta das 07h",
       "duracaoTipo": "planilha",
       "pratico": [
         "Levar agasalho.",
-        "Calçado de trilha."
+        "Calçado de trilha.",
+        "A contratar pelo GetYourGuide: a mesma reserva resolve traslado e passeio."
       ],
       "imagens": [
         "cm-doi1",
@@ -2588,7 +2733,7 @@ window.VIAGEM = {
       "id": "atr-elefantes",
       "cidade": "chiang-mai",
       "nome": "Santuário de elefantes",
-      "oQue": "Visita de meio período a um santuário de elefantes na região de Chiang Mai. A planilha cita o Elephant Jungle Sanctuary.",
+      "oQue": "Visita de meio período a um santuário de elefantes na região de Chiang Mai. O planejamento cita o Elephant Jungle Sanctuary.",
       "porQue": "É a opção C do primeiro dia do ano, ainda em aberto.",
       "esperar": "Contato supervisionado com os animais; os programas variam conforme o santuário.",
       "duracao": "Meio período",
@@ -2606,10 +2751,11 @@ window.VIAGEM = {
       "oQue": "Três obras de artistas tailandeses contemporâneos. O Wat Rong Khun, de Chalermchai Kositpipat, é inteiro branco e espelhado; o Wat Rong Suea Ten é de um azul intenso; e a Baan Dam, de Thawan Duchanee, reúne dezenas de pavilhões escuros de madeira.",
       "porQue": "É o bate-volta mais longo da viagem e um contraponto aos templos antigos.",
       "esperar": "Saída cedo, parada em fontes termais no caminho e retorno por volta das 19h.",
-      "duracao": "Dia inteiro; cerca de 3h30 de estrada por trecho",
+      "duracao": "Dia inteiro; cerca de 3h de estrada por trecho",
       "duracaoTipo": "estimativa",
       "pratico": [
-        "Quem preferir não encarar a estrada tem a alternativa do dia livre em Chiang Mai."
+        "Quem preferir não encarar a estrada tem a alternativa do dia livre em Chiang Mai.",
+        "O Triângulo Dourado não entra no passeio, por decisão do grupo."
       ],
       "imagens": [
         "cr-white",
@@ -2635,7 +2781,7 @@ window.VIAGEM = {
       "cidade": "luang-prabang",
       "nome": "Mercado noturno de Luang Prabang",
       "oQue": "Feira montada todas as noites na rua principal, com tecidos e artesanato dos povos da região, entre eles os hmong.",
-      "porQue": "Fica no caminho do jantar da primeira noite.",
+      "porQue": "Fica ao lado do hotel, no caminho do jantar da primeira noite.",
       "esperar": "Barracas no chão e caminhada tranquila.",
       "pratico": [
         "Levar kip em espécie."
@@ -2647,12 +2793,13 @@ window.VIAGEM = {
       "cidade": "luang-prabang",
       "nome": "Tak Bat: a ronda dos monges",
       "oQue": "Ao amanhecer, os monges dos mosteiros de Luang Prabang percorrem as ruas em fila para receber oferendas de arroz dos moradores. É um rito religioso diário, não uma apresentação.",
-      "porQue": "Um dos momentos que definem a cidade. Acontece antes do café, por conta própria.",
-      "esperar": "Silêncio, pouca luz e alguns minutos de passagem dos monges, por volta das 05h30.",
+      "porQue": "Um dos momentos que definem a cidade. Acontece antes do café; o grupo pretende participar, oferecendo comida aos monges.",
+      "esperar": "Silêncio, pouca luz e alguns minutos de passagem dos monges, ao amanhecer. O grupo combinou começar o dia às 04:30.",
       "pratico": [
-        "Manter distância, falar baixo e não usar flash.",
+        "Quem oferece fica sentado ou ajoelhado, descalço, e não toca nos monges.",
+        "Falar baixo e não usar flash.",
         "Ombros e joelhos cobertos.",
-        "Observar sem se colocar no caminho da fila."
+        "Quem só observa mantém distância e não fica no caminho da fila."
       ],
       "imagens": []
     },
@@ -2667,7 +2814,8 @@ window.VIAGEM = {
       "duracao": "Manhã",
       "duracaoTipo": "planilha",
       "pratico": [
-        "A lanterna do celular ajuda na gruta de cima."
+        "A lanterna do celular ajuda na gruta de cima.",
+        "Reservado, ainda não pago."
       ],
       "imagens": [
         "lp-pakou"
@@ -2684,8 +2832,8 @@ window.VIAGEM = {
       "duracao": "Tarde",
       "duracaoTipo": "planilha",
       "pratico": [
-        "Está reservado só o traslado, sem guia (planilha).",
-        "Levar roupa de banho e toalha.",
+        "Reservado, ainda não pago: só o traslado, sem guia.",
+        "Dá para mergulhar nas piscinas: levar roupa de banho e toalha.",
         "Em 05/01 não há janela para remanejar o passeio: o voo para Siem Reap sai às 09:25."
       ],
       "imagens": [
@@ -2710,7 +2858,7 @@ window.VIAGEM = {
       "id": "atr-angkor-pass",
       "cidade": "siem-reap",
       "nome": "Angkor Pass: o ingresso do parque",
-      "oQue": "Ingresso oficial do parque arqueológico de Angkor, vendido pela Angkor Enterprise. Segundo a planilha, nenhum passeio inclui o ingresso.",
+      "oQue": "Ingresso oficial do parque arqueológico de Angkor, vendido pela Angkor Enterprise. Nenhum passeio previsto inclui o ingresso.",
       "porQue": "Sem ele não se entra em nenhum templo. O grupo precisa do passe antes do nascer do sol de 06/01.",
       "esperar": "Preços e regras no planejamento são referências anteriores; confirmar diretamente no portal oficial antes de comprar.",
       "pratico": [
@@ -2726,7 +2874,7 @@ window.VIAGEM = {
       "porQue": "É o jantar da noite de chegada.",
       "esperar": "Rua de pedestres animada, mercados noturnos por perto.",
       "pratico": [
-        "Dormir cedo: a saída do dia seguinte é por volta das 04h30."
+        "Dormir cedo: a saída do dia seguinte é entre 04:30 e 05:00."
       ],
       "imagens": [
         "sr-city"
@@ -2739,13 +2887,14 @@ window.VIAGEM = {
       "nome": "Angkor Wat ao nascer do sol",
       "oQue": "O maior dos templos de Angkor, erguido no século XII pelo rei Suryavarman II. Cinco torres em forma de botão de lótus, um fosso largo e galerias cobertas de baixos-relevos.",
       "porQue": "É o ponto alto do Camboja no roteiro e a razão do despertar de madrugada.",
-      "esperar": "Saída do hotel por volta das 04h30, espera no escuro diante dos espelhos d’água e o sol aparecendo por trás das torres. Depois, café no hotel.",
+      "esperar": "Saída do hotel entre 04:30 e 05:00, espera no escuro diante dos espelhos d’água e o sol aparecendo por trás das torres. Depois, café no hotel.",
       "duracao": "Madrugada e começo da manhã",
       "duracaoTipo": "planilha",
       "pratico": [
         "Ombros e joelhos cobertos.",
         "Lanterna para o caminho no escuro.",
-        "O Angkor Pass precisa estar comprado na véspera."
+        "O Angkor Pass precisa estar comprado na véspera.",
+        "Passeio com guia em português, com van, almoço e jantar incluídos; bebidas à parte."
       ],
       "imagens": [
         "sr-angkorwat",
@@ -2775,7 +2924,7 @@ window.VIAGEM = {
       "nome": "Gôndola ao pôr do sol em Angkor Thom",
       "oQue": "Passeio em barco tradicional a remo pelo fosso de Angkor Thom, no fim da tarde.",
       "porQue": "Depois da madrugada em Angkor Wat, é um fim de dia sentado, vendo a muralha a partir da água.",
-      "esperar": "Saída por volta das 16h15. A planilha descreve o passeio com bebida e canapés: confirmar na contratação o que está incluído.",
+      "esperar": "Saída por volta das 16h15. O passeio previsto inclui bebida e canapés: confirmar na contratação o que está incluído.",
       "pratico": [
         "Depende das condições do tempo."
       ],
@@ -2788,7 +2937,7 @@ window.VIAGEM = {
       "nome": "Ta Prohm, Srah Srang e Banteay Kdei",
       "oQue": "O Ta Prohm foi deixado em parte como os arqueólogos o encontraram, com raízes de árvores gigantes abraçando as paredes. Ao lado ficam o Srah Srang, antigo reservatório real, e o mosteiro de Banteay Kdei.",
       "porQue": "É a manhã do segundo dia de templos, mais sombreada e tranquila.",
-      "esperar": "Caminhada de 1 a 2 km dentro do Ta Prohm (planilha), em passarelas de madeira.",
+      "esperar": "Caminhada de 1 a 2 km dentro do Ta Prohm, em passarelas de madeira.",
       "duracao": "Manhã",
       "duracaoTipo": "planilha",
       "pratico": [
@@ -2820,10 +2969,10 @@ window.VIAGEM = {
       "cidade": "siem-reap",
       "nome": "Museu Nacional de Angkor",
       "oQue": "Museu em Siem Reap dedicado à civilização khmer, com esculturas retiradas dos templos.",
-      "porQue": "Opcional para o fim da tarde de 07/01; ajuda a organizar o que foi visto nos templos. A planilha também o sugere como alternativa ao Tonlé Sap.",
+      "porQue": "Uma das duas opções para a manhã de 08/01, antes do voo para Hanói; ajuda a organizar o que foi visto nos templos.",
       "esperar": "Visita em ambiente climatizado, de tuk-tuk a partir do hotel.",
       "pratico": [
-        "Previsto para parte do grupo."
+        "A decidir entre o museu e o Tonlé Sap."
       ],
       "imagens": []
     },
@@ -2834,7 +2983,7 @@ window.VIAGEM = {
       "nome": "Tonlé Sap e as vilas flutuantes",
       "oQue": "O maior lago de água doce do Sudeste Asiático, com comunidades que vivem em casas flutuantes ou sobre palafitas.",
       "porQue": "Opção para a manhã de 08/01, antes do voo para Hanói. Ainda a definir.",
-      "esperar": "Em janeiro o lago está em nível baixo. A planilha registra que o passeio não é recomendado nesta época e sugere o museu no lugar.",
+      "esperar": "O lago enche com as águas do Mekong na estação das chuvas e esvazia na seca. Em janeiro o nível já está baixando: perguntar ao guia como está o acesso às vilas antes de decidir.",
       "pratico": [
         "Decidir com antecedência para não comprometer o traslado ao aeroporto."
       ],
@@ -2868,7 +3017,7 @@ window.VIAGEM = {
       "duracao": "Manhã",
       "duracaoTipo": "planilha",
       "pratico": [
-        "O mausoléu tem horário restrito e pode fechar em alguns períodos: confirmar antes (planilha).",
+        "O mausoléu tem horário restrito e pode fechar em alguns períodos: confirmar antes.",
         "Traje discreto, com ombros e joelhos cobertos."
       ],
       "imagens": []
@@ -2914,7 +3063,7 @@ window.VIAGEM = {
       "duracaoTipo": "planilha",
       "pratico": [
         "Chapéu e agasalho: o barco é aberto e o inverno do norte é frio.",
-        "Depois do passeio, retorno a Hanói no fim da tarde."
+        "Depois do passeio, retorno a Hanói, com chegada à noite."
       ],
       "imagens": []
     },
@@ -3027,7 +3176,7 @@ window.VIAGEM = {
       "duracao": "Aproximadamente 8h",
       "duracaoTipo": "referencia",
       "pratico": [
-        "Horários públicos não confirmam a coleta do grupo.",
+        "Saída às 07:00, pelas anotações do grupo; os horários públicos do operador são só referência.",
         "As visitas antigas de Hue e o city tour de Da Nang não estão incluídos.",
         "A foto da Ponte do Dragão é apenas contexto regional, não prova de uma parada."
       ],
@@ -3053,7 +3202,7 @@ window.VIAGEM = {
       "cidade": "hoi-an",
       "nome": "Alfaiataria sob medida",
       "oQue": "Hoi An é conhecida pelas alfaiatarias que fazem roupas sob medida em um ou dois dias.",
-      "porQue": "Com três noites na cidade, dá tempo de encomendar, provar e retirar.",
+      "porQue": "Com três noites na cidade, dá tempo de encomendar, provar e retirar. Os tecidos estão entre as sugestões do grupo para os dias livres.",
       "esperar": "Escolha de tecido e modelo, medidas e uma prova antes da entrega.",
       "pratico": [
         "Encomendar na chegada, em 14/01, para retirar até 16/01."
@@ -3066,7 +3215,7 @@ window.VIAGEM = {
       "local": "Cam Thanh, perto de Hoi An",
       "nome": "Barco-cesta em Cam Thanh",
       "oQue": "Passeio em barcos redondos de bambu trançado pelos canais de um coqueiral alagado.",
-      "porQue": "É uma das duas atividades da manhã de 15/01, quando o grupo se divide.",
+      "porQue": "Sugestão para uma das manhãs livres de Hoi An. A contratar, se o grupo quiser.",
       "esperar": "Barqueiros locais conduzem os barcos.",
       "pratico": [
         "Roupa que possa molhar."
@@ -3077,8 +3226,8 @@ window.VIAGEM = {
       "id": "atr-culinaria",
       "cidade": "hoi-an",
       "nome": "Aula de culinária em fazenda orgânica",
-      "oQue": "Aula prática de cozinha vietnamita. Segundo a planilha, inclui barco-cesta e almoço.",
-      "porQue": "É a outra atividade da manhã de 15/01, quando o grupo se divide.",
+      "oQue": "Aula prática de cozinha vietnamita, com passeio de barco-cesta e almoço incluídos.",
+      "porQue": "Sugestão para uma das manhãs livres de Hoi An. A contratar, se o grupo quiser.",
       "esperar": "Preparo dos pratos em grupo e refeição ao final.",
       "pratico": [
         "Confirmar na contratação o que está incluído.",
@@ -3092,11 +3241,11 @@ window.VIAGEM = {
       "nome": "Cidade antiga de Hoi An",
       "oQue": "Antigo porto comercial dos séculos XV a XIX, preservado quase intacto e reconhecido pela UNESCO. Casas de mercadores, salões de assembleia das comunidades chinesas e a Ponte Coberta Japonesa, do fim do século XVI.",
       "porQue": "É o coração da etapa: o hotel fica a poucos minutos a pé.",
-      "esperar": "Walking tour pela Ponte Japonesa, casas mercantis, salão Chaozhou e mercado.",
+      "esperar": "A pé pela Ponte Japonesa, pelas casas mercantis, pelo salão Chaozhou e pelo mercado. Dá para fazer por conta própria ou com guia.",
       "duracao": "Tarde",
       "duracaoTipo": "planilha",
       "pratico": [
-        "O ingresso vale para 5 pontos de visita em 24h: guardar (planilha)."
+        "O ingresso vale para 5 pontos de visita em 24h: guardar."
       ],
       "imagens": [
         "ha-street",
@@ -3123,7 +3272,7 @@ window.VIAGEM = {
       "local": "A cerca de 1h de carro de Hoi An",
       "nome": "My Son",
       "oQue": "Conjunto de templos-torre de tijolo do reino Champa, erguidos ao longo de vários séculos em um vale cercado de montanhas. É Patrimônio Mundial da UNESCO; parte foi destruída na Guerra do Vietnã.",
-      "porQue": "Opcional para a manhã do dia livre. Ainda a definir.",
+      "porQue": "Sugestão para a manhã de 16/01. Ainda a definir.",
       "esperar": "Caminhada entre grupos de ruínas, em área aberta.",
       "duracao": "Manhã; cerca de 1h de carro por trecho",
       "duracaoTipo": "estimativa",
@@ -3137,7 +3286,7 @@ window.VIAGEM = {
       "cidade": "hoi-an",
       "nome": "Tempo livre em Hoi An e praia An Bang",
       "oQue": "A praia de An Bang fica a cerca de 5 km do centro. O tempo livre também serve para compras e para as provas na alfaiataria.",
-      "porQue": "O roteiro reserva um dia inteiro sem programa fixo em Hoi An.",
+      "porQue": "Os dois dias de Hoi An são meio livres: sobra tempo para praia, compras e alfaiataria.",
       "esperar": "Em janeiro o mar pode estar agitado e o tempo, instável.",
       "pratico": [
         "Bicicleta ou táxi até a praia."
@@ -3149,7 +3298,7 @@ window.VIAGEM = {
       "cidade": "phuket",
       "nome": "Praias de Kata e Karon",
       "oQue": "As duas praias vizinhas do sudoeste de Phuket. O hotel fica a menos de 10 minutos a pé de ambas.",
-      "porQue": "São o descanso do fim da viagem.",
+      "porQue": "São o descanso do fim da viagem, e a alternativa para quem preferir pular um dos dias de lancha.",
       "esperar": "Alta temporada: mar em geral calmo e praias cheias.",
       "pratico": [
         "Observar as bandeiras de sinalização do mar."
@@ -3164,7 +3313,7 @@ window.VIAGEM = {
       "local": "Ilhas Phi Phi",
       "nome": "Phi Phi, Maya Bay e Bamboo Island",
       "oQue": "Arquipélago de ilhas de calcário dentro de um parque nacional marinho. Maya Bay, em Phi Phi Leh, é a enseada do filme A Praia; Bamboo Island é plana, de areia branca.",
-      "porQue": "É o grande dia de mar da viagem, em lancha privativa.",
+      "porQue": "É o último dos três dias de mar, em 20/01. Ainda precisa ser contratado.",
       "esperar": "Travessias de lancha rápida, paradas para snorkel e tempo de praia. Em Maya Bay o desembarque é por um píer nos fundos da ilha e a visita dura cerca de 1h.",
       "duracao": "Dia inteiro",
       "duracaoTipo": "planilha",
@@ -3172,7 +3321,7 @@ window.VIAGEM = {
         "Não é permitido nadar em Maya Bay: só molhar os pés na beira (regra do parque, conferida em novembro de 2026).",
         "Taxa do parque nacional: cerca de 400 THB por adulto estrangeiro. Confirmar se está incluída no passeio.",
         "Protetor solar sem oxibenzona e substâncias afins, que são vetadas nos parques marinhos.",
-        "Almoço incluído se for contratado; preço calculado para 10 pagantes (planilha)."
+        "Almoço incluído se for contratado; preço calculado para 10 pagantes."
       ],
       "imagens": [
         "pk-phiphi"
@@ -3184,23 +3333,42 @@ window.VIAGEM = {
       "local": "Baía de Phang Nga",
       "nome": "Baía de Phang Nga e James Bond Island",
       "oQue": "Baía rasa ao norte de Phuket, pontilhada de ilhas de calcário cobertas de mata. A mais conhecida é Khao Phing Kan, com o rochedo Ko Tapu à frente: a “ilha de James Bond”, cenário de um filme da série em 1974.",
-      "porQue": "É o segundo dia de mar, com outra paisagem.",
+      "porQue": "É o primeiro dos três dias de mar, em 18/01, com uma paisagem de baía e manguezal.",
       "esperar": "Lancha entre as ilhas e trechos de canoa (sea canoe) por grutas e lagoas internas.",
       "duracao": "Dia inteiro",
       "duracaoTipo": "planilha",
       "pratico": [
-        "Almoço incluído se for contratado; preço calculado para 10 pagantes (planilha)."
+        "Almoço incluído se for contratado; preço calculado para 10 pagantes."
       ],
       "imagens": [
         "pk-phangnga"
       ]
     },
     {
+      "id": "atr-similan",
+      "cidade": "phuket",
+      "local": "Parque Nacional das Ilhas Similan, mar de Andaman",
+      "nome": "Ilhas Similan",
+      "oQue": "Arquipélago de ilhas de granito no mar de Andaman, a cerca de 70 km da costa de Khao Lak, protegido como parque nacional marinho. É conhecido pela água muito transparente, pelas praias de areia branca e pelos grandes blocos de pedra arredondada, como a Sail Rock.",
+      "porQue": "Entrou no roteiro pelas anotações do grupo, em 19/01, entre a baía de Phang Nga e Phi Phi. É o dia de snorkel da viagem.",
+      "esperar": "O dia mais longo de Phuket: coleta no hotel ainda de madrugada, cerca de 2h de estrada até o píer de Thap Lamu, mais de uma hora de lancha rápida em mar aberto, paradas para snorkel e praia, e volta ao hotel no começo da noite. São os horários típicos dos passeios de um dia, não os do voucher do grupo.",
+      "duracao": "Dia inteiro: de 10 a 12 horas, de hotel a hotel",
+      "duracaoTipo": "estimativa",
+      "pratico": [
+        "Confirmar com quem organizou se o passeio já está contratado, o horário de coleta e o que está incluído.",
+        "Taxa do parque nacional: cerca de 500 THB por adulto estrangeiro, segundo operadores. Confirmar se está incluída.",
+        "A travessia é em mar aberto e balança: quem enjoa deve se preparar.",
+        "Protetor solar adequado a parques marinhos; não tocar nos corais nem alimentar os peixes.",
+        "O parque fecha na estação das chuvas, mais ou menos de maio a outubro; em janeiro está aberto."
+      ],
+      "imagens": []
+    },
+    {
       "id": "atr-big-buddha",
       "cidade": "phuket",
       "nome": "Big Buddha e Phuket Old Town",
       "oQue": "O Big Buddha é uma estátua de 45 metros revestida de mármore branco, no alto de um morro com vista para o sul da ilha. A cidade velha de Phuket tem sobrados em estilo sino-português, cafés e lojas.",
-      "porQue": "Alternativa ao dia de praia de 20/01. Ainda a definir.",
+      "porQue": "Alternativa para quem preferir ficar em terra em um dos dias de lancha. Ainda a definir.",
       "esperar": "Meio período de carro, com duas paradas.",
       "pratico": [
         "Opcional e sujeito à confirmação de acesso antes da visita. Uma fotografia não comprova que o local esteja aberto."
@@ -3220,23 +3388,23 @@ window.VIAGEM = {
     },
     {
       "dia": 3,
-      "periodo": "Dia inteiro",
-      "nome": "City tour: Wat Pho, Grande Palácio, canais de Thonburi e Wat Arun",
+      "periodo": "Manhã",
+      "nome": "Passeio pelos templos: Wat Pho, Grande Palácio e Wat Arun",
       "atr": "atr-bangkok-templos",
       "papel": "planejado",
-      "status": "Em cotação",
+      "status": "Programado",
       "pessoas": 9,
-      "nota": "Guia privativo e duas vans (planilha)."
+      "nota": "Tem ponto de encontro: conferir local e horário no voucher."
     },
     {
       "dia": 3,
-      "periodo": "Noite",
-      "nome": "Chinatown: Yaowarat Road e Mercado Talad Kao",
+      "periodo": "Tarde e noite",
+      "nome": "Passeio de tuk-tuk: Chinatown, Yaowarat Road e Mercado Talad Kao",
       "atr": "atr-yaowarat",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 9,
-      "nota": "De tuk-tuk, com comida de rua. Fecha o dia do city tour."
+      "nota": "De tuk-tuk, com comida de rua. Começa à tarde e entra pela noite."
     },
     {
       "dia": 4,
@@ -3244,7 +3412,7 @@ window.VIAGEM = {
       "nome": "Ayutthaya: Bang Pa-In, Wat Phra Si Sanphet, Wat Mahathat e Wat Chai Watthanaram",
       "atr": "atr-ayutthaya",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 9
     },
     {
@@ -3253,9 +3421,9 @@ window.VIAGEM = {
       "nome": "Tuk-tuk “cabeça de sapo” e barco de arroz ao pôr do sol",
       "atr": "atr-ayutthaya-barco",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "A definir",
       "pessoas": 9,
-      "nota": "Barco para até 12 pessoas."
+      "nota": "Barco para até 12 pessoas. Confirmar se faz parte do passeio do dia."
     },
     {
       "dia": 5,
@@ -3263,7 +3431,7 @@ window.VIAGEM = {
       "nome": "Mae Klong Railway Market e mercado flutuante de Damnoen Saduak",
       "atr": "atr-mae-klong",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 9,
       "nota": "Meio período; a tarde fica livre."
     },
@@ -3280,12 +3448,21 @@ window.VIAGEM = {
     {
       "dia": 6,
       "periodo": "Tarde",
-      "nome": "Wat Phra That Doi Suthep, no caminho do aeroporto ao hotel",
+      "nome": "Cidade velha a pé: Wat Chedi Luang e Wat Phra Singh",
+      "atr": "atr-cm-cidade-velha",
+      "papel": "opcional",
+      "status": "Livre",
+      "nota": "A outra ideia para a tarde: não exige reserva."
+    },
+    {
+      "dia": 6,
+      "periodo": "Tarde",
+      "nome": "Wat Phra That Doi Suthep",
       "atr": "atr-doi-suthep",
-      "papel": "planejado",
-      "status": "A contratar",
+      "papel": "opcional",
+      "status": "A definir",
       "pessoas": 9,
-      "nota": "Combinar com o traslado do aeroporto."
+      "nota": "Uma das duas ideias para a tarde. Já não está combinado com o traslado do aeroporto."
     },
     {
       "dia": 7,
@@ -3308,12 +3485,12 @@ window.VIAGEM = {
     {
       "dia": 7,
       "periodo": "Noite",
-      "nome": "Réveillon no Tha Phae Gate e jantar de Ano Novo",
+      "nome": "Festa de Réveillon, com traslado",
       "atr": "atr-reveillon",
       "papel": "planejado",
       "status": "Pago",
       "pessoas": 9,
-      "nota": "Jantar consta como pago no planejamento. Local e horário a confirmar; soltura de lanternas não garantida."
+      "nota": "Consta como pago no planejamento. Traje branco, sem bebida alcoólica e cerca de 12 °C à noite. Horário e ponto de saída do traslado no voucher."
     },
     {
       "dia": 8,
@@ -3323,8 +3500,8 @@ window.VIAGEM = {
       "papel": "alternativa",
       "rotulo": "Opção A",
       "status": "A contratar",
-      "pessoas": 6,
-      "nota": "Cerca de 9h; trilha de 5 km."
+      "nota": "Vai quem quiser. Saída por volta das 07h; cerca de 9h; trilha de 5 km. A reserva pelo GetYourGuide cobre traslado e passeio.",
+      "provedor": "GetYourGuide"
     },
     {
       "dia": 8,
@@ -3353,9 +3530,9 @@ window.VIAGEM = {
       "nome": "Chiang Rai: Templo Branco, Templo Azul e Casa Negra",
       "atr": "atr-chiang-rai",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Em negociação",
       "pessoas": 9,
-      "nota": "Cerca de 3h30 de estrada por trecho."
+      "nota": "Cerca de 3h de estrada por trecho. Sem o Triângulo Dourado."
     },
     {
       "dia": 9,
@@ -3390,7 +3567,7 @@ window.VIAGEM = {
       "atr": "atr-tak-bat",
       "papel": "livre",
       "status": "Livre",
-      "nota": "Por volta das 05h30."
+      "nota": "Início às 04:30, para oferecer comida aos monges."
     },
     {
       "dia": 11,
@@ -3399,7 +3576,8 @@ window.VIAGEM = {
       "atr": "atr-pak-ou",
       "papel": "planejado",
       "status": "Reservado",
-      "pessoas": 9
+      "pessoas": 9,
+      "nota": "Reservado, ainda não pago."
     },
     {
       "dia": 11,
@@ -3409,7 +3587,7 @@ window.VIAGEM = {
       "papel": "planejado",
       "status": "Reservado",
       "pessoas": 9,
-      "nota": "Só o traslado, sem guia."
+      "nota": "Reservado, ainda não pago. Só o traslado, sem guia. Dá para mergulhar."
     },
     {
       "dia": 11,
@@ -3437,7 +3615,7 @@ window.VIAGEM = {
       "atr": "atr-pub-street",
       "papel": "livre",
       "status": "Livre",
-      "nota": "Pouso às 16:55; depois do traslado e do check-in, só jantar."
+      "nota": "Pouso às 17:10; depois do traslado e do check-in, só jantar."
     },
     {
       "dia": 13,
@@ -3445,9 +3623,9 @@ window.VIAGEM = {
       "nome": "Angkor Wat ao nascer do sol",
       "atr": "atr-angkor-wat",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 9,
-      "nota": "Saída por volta das 04h30."
+      "nota": "Saída entre 04:30 e 05:00, com guia em português."
     },
     {
       "dia": 13,
@@ -3455,7 +3633,7 @@ window.VIAGEM = {
       "nome": "Angkor Thom: Bayon, Terraço dos Elefantes e do Rei Leproso",
       "atr": "atr-angkor-thom",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 9
     },
     {
@@ -3474,8 +3652,9 @@ window.VIAGEM = {
       "nome": "Ta Prohm, Srah Srang e Banteay Kdei",
       "atr": "atr-ta-prohm",
       "papel": "planejado",
-      "status": "A contratar",
-      "pessoas": 9
+      "status": "Programado",
+      "pessoas": 9,
+      "nota": "Saída às 08:30."
     },
     {
       "dia": 14,
@@ -3483,18 +3662,18 @@ window.VIAGEM = {
       "nome": "Banteay Srei e Butterfly Centre",
       "atr": "atr-banteay-srei",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 9,
       "nota": "Cerca de 40 min de carro."
     },
     {
-      "dia": 14,
-      "periodo": "Fim de tarde",
-      "nome": "Museu Nacional de Angkor, de tuk-tuk",
+      "dia": 15,
+      "periodo": "Manhã",
+      "nome": "Museu Nacional de Angkor",
       "atr": "atr-museu-angkor",
       "papel": "opcional",
-      "status": "A contratar",
-      "pessoas": 4
+      "status": "A definir",
+      "nota": "Uma das duas opções da manhã; de tuk-tuk a partir do hotel."
     },
     {
       "dia": 15,
@@ -3503,8 +3682,7 @@ window.VIAGEM = {
       "atr": "atr-tonle-sap",
       "papel": "opcional",
       "status": "A definir",
-      "pessoas": 6,
-      "nota": "Não recomendado na seca de janeiro (planilha). Alternativa: museu."
+      "nota": "Casas de palafita e vilas flutuantes. Em janeiro o lago já está baixando: perguntar ao guia antes de decidir."
     },
     {
       "dia": 16,
@@ -3522,7 +3700,9 @@ window.VIAGEM = {
       "atr": "atr-ho-chi-minh",
       "papel": "planejado",
       "status": "A contratar",
-      "pessoas": 10
+      "pessoas": 10,
+      "provedor": "GetYourGuide",
+      "nota": "A contratar pelo GetYourGuide."
     },
     {
       "dia": 17,
@@ -3531,7 +3711,9 @@ window.VIAGEM = {
       "atr": "atr-etnologia",
       "papel": "planejado",
       "status": "A contratar",
-      "pessoas": 10
+      "pessoas": 10,
+      "provedor": "GetYourGuide",
+      "nota": "A contratar pelo GetYourGuide."
     },
     {
       "dia": 17,
@@ -3549,7 +3731,7 @@ window.VIAGEM = {
       "nome": "Hoa Lu e pagode Bich Dong",
       "atr": "atr-hoa-lu",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 10
     },
     {
@@ -3558,7 +3740,7 @@ window.VIAGEM = {
       "nome": "Tam Coc: barco pelas cavernas",
       "atr": "atr-tam-coc",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 10,
       "nota": "Cerca de 2h. Depois, retorno a Hanói."
     },
@@ -3590,7 +3772,7 @@ window.VIAGEM = {
       "papel": "planejado",
       "status": "A contratar",
       "pessoas": 9,
-      "nota": "A cerca de 40 km de Hanói."
+      "nota": "A cerca de 40 km de Hanói. Ainda precisa ser contratada."
     },
     {
       "dia": 19,
@@ -3598,7 +3780,7 @@ window.VIAGEM = {
       "nome": "Tour gastronômico de rua, a pé",
       "atr": "atr-food-tour",
       "papel": "planejado",
-      "status": "A contratar",
+      "status": "Programado",
       "pessoas": 10,
       "nota": "Cerca de 3h."
     },
@@ -3669,41 +3851,47 @@ window.VIAGEM = {
     {
       "dia": 22,
       "periodo": "Manhã",
+      "nome": "Tecidos e alfaiatarias",
+      "atr": "atr-alfaiataria",
+      "papel": "livre",
+      "status": "Livre",
+      "nota": "Sugestão do grupo. Encomendar cedo para provar e retirar até 16/01."
+    },
+    {
+      "dia": 22,
+      "periodo": "Manhã",
       "nome": "Barco-cesta em Cam Thanh",
       "atr": "atr-barco-cesta",
-      "papel": "alternativa",
-      "rotulo": "Grupo dividido",
-      "status": "A contratar",
-      "pessoas": 5
+      "papel": "opcional",
+      "status": "A definir",
+      "nota": "Sugestão para a manhã; contratar na véspera, se o grupo quiser."
     },
     {
       "dia": 22,
       "periodo": "Manhã",
       "nome": "Aula de culinária em fazenda orgânica",
       "atr": "atr-culinaria",
-      "papel": "alternativa",
-      "rotulo": "Grupo dividido",
-      "status": "A contratar",
-      "pessoas": 5,
-      "nota": "Inclui barco-cesta e almoço (planilha)."
+      "papel": "opcional",
+      "status": "A definir",
+      "nota": "Inclui barco-cesta e almoço. Contratar na véspera, se o grupo quiser."
     },
     {
       "dia": 22,
       "periodo": "Tarde",
-      "nome": "Walking tour pela cidade antiga",
+      "nome": "Cidade antiga a pé: o antigo entreposto comercial",
       "atr": "atr-hoian-antiga",
-      "papel": "planejado",
-      "status": "A contratar",
-      "pessoas": 10
+      "papel": "livre",
+      "status": "Livre",
+      "nota": "Por conta própria, com o ingresso da cidade antiga. Um walking tour guiado é opcional, a contratar."
     },
     {
       "dia": 22,
       "periodo": "Noite",
       "nome": "Barquinho com lanternas no rio Thu Bon",
       "atr": "atr-lanternas",
-      "papel": "planejado",
-      "status": "A contratar",
-      "pessoas": 9
+      "papel": "opcional",
+      "status": "A definir",
+      "nota": "Em geral se contrata na hora, na margem do rio."
     },
     {
       "dia": 23,
@@ -3712,8 +3900,7 @@ window.VIAGEM = {
       "atr": "atr-my-son",
       "papel": "opcional",
       "status": "A definir",
-      "pessoas": 9,
-      "nota": "Cerca de 1h de carro."
+      "nota": "Sugestão do grupo. Cerca de 1h de carro; contratar na véspera."
     },
     {
       "dia": 23,
@@ -3734,40 +3921,51 @@ window.VIAGEM = {
     {
       "dia": 25,
       "periodo": "Dia inteiro",
-      "nome": "Phi Phi e Bamboo Island de lancha privativa, com Maya Bay",
-      "atr": "atr-phi-phi",
-      "papel": "planejado",
-      "status": "A contratar",
-      "pessoas": 10,
-      "nota": "Preço calculado para 10 pagantes."
-    },
-    {
-      "dia": 26,
-      "periodo": "Dia inteiro",
       "nome": "James Bond Island e sea canoe na baía de Phang Nga",
       "atr": "atr-phang-nga",
       "papel": "planejado",
       "status": "A contratar",
       "pessoas": 10,
-      "nota": "Preço calculado para 10 pagantes."
+      "nota": "Reservado, mas ainda não contratado: falta fechar. Preço calculado para 10 pagantes."
+    },
+    {
+      "dia": 26,
+      "periodo": "Dia inteiro",
+      "nome": "Ilhas Similan de lancha, com snorkel",
+      "atr": "atr-similan",
+      "papel": "planejado",
+      "status": "Programado",
+      "pessoas": 10,
+      "nota": "Entrou no roteiro pelas anotações do grupo. Confirmar a contratação e o horário de coleta."
+    },
+    {
+      "dia": 26,
+      "periodo": "Dia inteiro",
+      "nome": "Praia em Kata e Karon",
+      "atr": "atr-kata",
+      "papel": "alternativa",
+      "status": "Livre",
+      "rotulo": "Para quem não for às Similan"
     },
     {
       "dia": 27,
-      "periodo": "Manhã",
-      "nome": "Praia",
-      "atr": "atr-kata",
-      "papel": "livre",
-      "status": "Livre"
+      "periodo": "Dia inteiro",
+      "nome": "Phi Phi e Bamboo Island de lancha, com Maya Bay",
+      "atr": "atr-phi-phi",
+      "papel": "planejado",
+      "status": "A contratar",
+      "pessoas": 10,
+      "nota": "Ainda a contratar: é a prioridade. Preço calculado para 10 pagantes."
     },
     {
       "dia": 27,
       "periodo": "Tarde",
       "nome": "Big Buddha e Phuket Old Town",
       "atr": "atr-big-buddha",
-      "papel": "opcional",
+      "papel": "alternativa",
       "status": "A definir",
-      "pessoas": 10,
-      "nota": "Alternativa ao dia de praia."
+      "nota": "Meio período, de carro. Alternativa ao dia de lancha.",
+      "rotulo": "Para quem preferir ficar em terra"
     },
     {
       "dia": 28,
@@ -3851,46 +4049,46 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Tarde",
-          "texto": "Imigração, traslado ao hotel e check-in a partir das 15h. Descanso."
+          "texto": "Imigração, **traslado contratado** até o hotel e check-in a partir das 14h. Descanso."
         },
         {
           "rotulo": "Noite",
           "texto": "Jantar livre: **Chinatown (Yaowarat)** ou **Khao San Road**, sem reserva."
         }
       ],
-      "notas": [],
-      "pendencias": [
-        "Traslado do aeroporto ao hotel: a definir (van ou aplicativo)."
-      ]
+      "notas": [
+        "Traslado do aeroporto ao hotel: **contratado**. O check-in a partir das 14h é o horário da listagem pública do hotel."
+      ],
+      "pendencias": []
     },
     {
       "n": 3,
       "data": "2026-12-27",
       "local": "Bangkok",
-      "curto": "Wat Pho, Grande Palácio, canais e Wat Arun; Chinatown à noite",
+      "curto": "Templos pela manhã, com ponto de encontro; tuk-tuk à tarde e à noite",
       "titulo": "Bangkok dos templos e dos canais",
-      "resumo": "O dia clássico de Bangkok: os três grandes templos à beira do rio Chao Phraya, com um desvio de barco pelos canais de Thonburi, e a noite em Chinatown.",
+      "resumo": "O dia clássico de Bangkok: os três grandes templos à beira do rio Chao Phraya pela manhã, em um passeio que parte de um ponto de encontro, e um passeio de tuk-tuk que começa à tarde e entra pela noite, em Chinatown.",
       "etiquetas": [],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "[**Wat Pho**](#atr-bangkok-templos) e o Buda reclinado; de tuk-tuk até o [**Grande Palácio**](#atr-bangkok-templos); barco de cauda longa pelos **canais de Thonburi**; [**Wat Arun**](#atr-bangkok-templos)."
+          "texto": "**Passeio pelos templos**, a partir de um **ponto de encontro**: [**Wat Pho**](#atr-bangkok-templos) e o Buda reclinado, [**Grande Palácio**](#atr-bangkok-templos) e [**Wat Arun**](#atr-bangkok-templos). O plano original incluía um trecho de barco pelos **canais de Thonburi**: conferir se ele continua no passeio."
         },
         {
           "rotulo": "Tarde",
-          "texto": "Continuação do city tour e almoço. Fim de tarde livre."
+          "texto": "Almoço e descanso. No fim da tarde começa o **passeio de tuk-tuk**."
         },
         {
           "rotulo": "Noite",
-          "texto": "[**Chinatown**](#atr-yaowarat): Yaowarat Road e Mercado Talad Kao, com comida de rua."
+          "texto": "De tuk-tuk por [**Chinatown**](#atr-yaowarat): Yaowarat Road e Mercado Talad Kao, com comida de rua."
         }
       ],
       "notas": [
-        "No Grande Palácio: ombros e joelhos cobertos. Levar cópia do passaporte."
+        "No Grande Palácio: ombros e joelhos cobertos. Levar cópia do passaporte.",
+        "O passeio dos templos tem **ponto de encontro**: o grupo vai até lá por conta própria. Local e horário estão no voucher; sair com folga, por causa do trânsito."
       ],
       "pendencias": [
-        "City tour em cotação.",
-        "Noite em Chinatown a contratar."
+        "Conferir no voucher o ponto de encontro e o horário do passeio dos templos e do tuk-tuk."
       ],
       "foto": "bkk-arun"
     },
@@ -3919,11 +4117,11 @@ window.VIAGEM = {
         }
       ],
       "notas": [
-        "A planilha registra o Bang Pa-In em reforma, com visita só à área externa.",
-        "O tempo de estrada é uma estimativa da planilha."
+        "Há registro de reforma no Bang Pa-In, com visita só à área externa.",
+        "O tempo de estrada é uma estimativa."
       ],
       "pendencias": [
-        "Passeios de Ayutthaya a contratar."
+        "Conferir no voucher o horário de saída e se o dia inclui o tuk-tuk e o barco ao pôr do sol."
       ],
       "foto": "ayutthaya-2"
     },
@@ -3953,27 +4151,27 @@ window.VIAGEM = {
         "Última noite deste hotel: o voo do dia seguinte sai às 09:45."
       ],
       "pendencias": [
-        "Passeio da manhã a contratar."
+        "Conferir no voucher o horário de saída: o plano é sair por volta das 07h."
       ]
     },
     {
       "n": 6,
       "data": "2026-12-30",
       "local": "Bangkok → Chiang Mai",
-      "curto": "Voo para Chiang Mai; Doi Suthep",
-      "titulo": "Voo para Chiang Mai e o templo no alto da montanha",
-      "resumo": "Manhã de deslocamento para o norte. Do aeroporto, a ideia é subir direto ao Doi Suthep antes do check-in.",
+      "curto": "Voo para Chiang Mai; templos à tarde, a decidir",
+      "titulo": "Voo para Chiang Mai e uma tarde de templos, a decidir",
+      "resumo": "Manhã de deslocamento para o norte, com traslado contratado do aeroporto ao hotel. A tarde ficou em aberto: a ideia é ver templos de Chiang Mai, na cidade velha ou no alto do Doi Suthep, mas nada está reservado.",
       "etiquetas": [
         "voo"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Check-out, traslado ao aeroporto e voo **Bangkok → Chiang Mai**, das **09:45** às **11:00**."
+          "texto": "Check-out, traslado ao aeroporto e voo **Bangkok → Chiang Mai**, das **09:45** às **11:00**. Na chegada, **traslado contratado** até o [The Empress Hotel](#hotel-chiang-mai)."
         },
         {
           "rotulo": "Tarde",
-          "texto": "[**Wat Phra That Doi Suthep**](#atr-doi-suthep), no caminho do aeroporto ao hotel. Check-in."
+          "texto": "Em aberto. Duas ideias: a [**cidade velha**](#atr-cm-cidade-velha) a pé, com o Wat Chedi Luang e o Wat Phra Singh, ou o [**Wat Phra That Doi Suthep**](#atr-doi-suthep), a cerca de 15 km, de carro."
         },
         {
           "rotulo": "Noite",
@@ -3981,12 +4179,13 @@ window.VIAGEM = {
         }
       ],
       "notas": [
-        "Doi Suthep: visita combinada com o traslado, ainda a contratar.",
-        "Voo sai de Don Mueang (DMK), conforme confirmação do grupo."
+        "O voo sai de Don Mueang (DMK), Terminal 2.",
+        "O Doi Suthep deixou de estar combinado com o traslado do aeroporto: se o grupo quiser subir, é um passeio à parte."
       ],
       "pendencias": [
-        "Doi Suthep a contratar, junto com o traslado do aeroporto.",
-        "Traslado do hotel ao aeroporto, em Bangkok: a definir."
+        "Tarde: decidir entre a cidade velha e o Doi Suthep. Nada reservado.",
+        "Traslado de chegada contratado, mas as anotações do grupo trazem um “reserva?” ao lado: conferir o voucher antes do voo.",
+        "Traslado do hotel ao aeroporto, em Bangkok: não aparece nas anotações do grupo; confirmar."
       ],
       "foto": "cm-suthep1"
     },
@@ -3994,50 +4193,54 @@ window.VIAGEM = {
       "n": 7,
       "data": "2026-12-31",
       "local": "Chiang Mai",
-      "curto": "Cidade velha, spa e réveillon no Tha Phae Gate",
-      "titulo": "Cidade velha, spa e a virada no Tha Phae Gate",
-      "resumo": "Último dia do ano em ritmo tranquilo: templos da cidade murada pela manhã, tarde de descanso e a virada no portão histórico.",
+      "curto": "Dia livre; festa de Réveillon com traslado, de branco",
+      "titulo": "Último dia do ano: cidade velha, descanso e festa de Réveillon",
+      "resumo": "Último dia do ano em ritmo tranquilo: manhã e tarde livres em Chiang Mai e, à noite, a festa de Réveillon, com traslado. O traje é branco, não é permitido beber e a noite deve ficar em torno de 12 °C.",
       "etiquetas": [],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "A pé pela cidade velha: **Wat Chedi Luang**, **Wat Phra Singh** e **Wat Lok Moli**."
+          "texto": "Livre. A [**cidade velha**](#atr-cm-cidade-velha) a pé (**Wat Chedi Luang**, **Wat Phra Singh** e **Wat Lok Moli**) cabe aqui, se não tiver sido feita na tarde de 30/12."
         },
         {
           "rotulo": "Tarde",
-          "texto": "**Spa ou massagem tailandesa** para parte do grupo, e descanso."
+          "texto": "**Spa ou massagem tailandesa** para quem quiser, e descanso antes da festa."
         },
         {
           "rotulo": "Noite",
-          "texto": "**Réveillon no Tha Phae Gate** e jantar de Ano Novo, que consta como pago na planilha."
+          "texto": "**Traslado** para a [**festa de Réveillon**](#atr-reveillon), já paga. Ir **de branco** e levar agasalho."
         }
       ],
       "notas": [
+        "A festa pede **traje branco**.",
+        "Pelas anotações do grupo, **não pode beber** na festa: sem bebida alcoólica.",
+        "Faz cerca de **12 °C à noite**: levar um casaco por cima do branco.",
+        "O voucher do Réveillon não está com os demais: fica com outra pessoa do grupo. O horário e o ponto de saída do traslado constam nele.",
         "A soltura de lanternas depende das regras locais de cada ano: é uma possibilidade, não um programa garantido."
       ],
       "pendencias": [
-        "Spa a contratar, com antecedência.",
-        "Local e horário do jantar de Ano Novo não estão detalhados na planilha."
+        "Spa: a contratar com antecedência, para quem quiser.",
+        "Conferir no voucher o horário e o ponto de saída do traslado para a festa."
       ]
     },
     {
       "n": 8,
       "data": "2027-01-01",
       "local": "Chiang Mai",
-      "curto": "Doi Inthanon ou dia relax",
+      "curto": "Doi Inthanon para quem quiser, saída por volta das 07h; ou dia relax",
       "titulo": "Primeiro dia do ano: montanha ou descanso",
-      "resumo": "O grupo se divide conforme o fôlego depois da virada. Há um passeio de dia inteiro ao ponto mais alto da Tailândia e uma versão de descanso na cidade.",
+      "resumo": "O grupo se divide conforme o fôlego depois da virada. A trilha do Doi Inthanon, no ponto mais alto da Tailândia, é para quem quiser e sai por volta das 07h; quem ficar tem um dia de descanso na cidade.",
       "etiquetas": [
         "divide"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "**Opção A, Doi Inthanon:** saída por volta das 08h; trilha Pha Dok Siew, aldeia Karen e os chedis reais."
+          "texto": "**Doi Inthanon, para quem quiser:** saída por volta das **07h**; trilha Pha Dok Siew, aldeia Karen e os chedis reais. A contratar pelo **GetYourGuide**, que resolve o traslado e o passeio na mesma reserva."
         },
         {
           "rotulo": "Tarde",
-          "texto": "A opção A segue até cerca de 17h30. **Opção B, dia relax:** spa, massagem ou aula de chá."
+          "texto": "O Doi Inthanon ocupa o dia: são cerca de 9h no total. **Para quem ficar:** spa, massagem ou aula de chá."
         },
         {
           "rotulo": "Noite",
@@ -4046,10 +4249,12 @@ window.VIAGEM = {
       ],
       "notas": [
         "Doi Inthanon: cerca de 9h no total e trilha de 5 km. Levar agasalho.",
+        "A saída é por volta das 07h, poucas horas depois da festa de Réveillon: decidir na véspera quem vai.",
         "Combinar horário e lugar de reencontro."
       ],
       "pendencias": [
-        "Doi Inthanon e dia relax a contratar.",
+        "Doi Inthanon: contratar pelo GetYourGuide (traslado e passeio), para quem for.",
+        "Dia relax: a contratar, para quem ficar.",
         "O santuário de elefantes segue como opção C, a definir."
       ]
     },
@@ -4059,7 +4264,7 @@ window.VIAGEM = {
       "local": "Chiang Mai ↔ Chiang Rai",
       "curto": "Bate-volta a Chiang Rai: três templos e casas de artista",
       "titulo": "Chiang Rai: o branco, o azul e o negro",
-      "resumo": "Dia longo de estrada, cerca de 3h30 por trecho, para ver três obras de arte contemporânea tailandesa em forma de templo e de casa-museu.",
+      "resumo": "Dia longo de estrada, cerca de 3h por trecho, para ver três obras de arte contemporânea tailandesa em forma de templo e de casa-museu. O Triângulo Dourado ficou de fora, por decisão do grupo.",
       "etiquetas": [
         "bate-volta",
         "cheio"
@@ -4079,11 +4284,12 @@ window.VIAGEM = {
         }
       ],
       "notas": [
+        "O grupo decidiu **não incluir o Triângulo Dourado**: o dia fica nos três pontos de Chiang Rai.",
         "Alternativa: dia livre em Chiang Mai, entre cafés e mercados.",
         "Última noite em Chiang Mai."
       ],
       "pendencias": [
-        "Passeio a Chiang Rai a contratar."
+        "Passeio a Chiang Rai **em negociação**: ainda não fechado. Pedir o roteiro sem o Triângulo Dourado."
       ],
       "foto": "cr-white"
     },
@@ -4108,14 +4314,15 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Noite",
-          "texto": "[**Monte Phousi**](#atr-phousi) ao pôr do sol, [**mercado noturno**](#atr-lp-mercado) e jantar."
+          "texto": "[**Monte Phousi**](#atr-phousi) ao pôr do sol: a subida vale a pena. Depois, o [**mercado noturno**](#atr-lp-mercado), ao lado do hotel, e jantar."
         }
       ],
       "notas": [
         "Entrada no Laos: visto e formulário digital de imigração. Veja [Orientações gerais](#orient-documentos)."
       ],
       "pendencias": [
-        "Traslados de aeroporto em Chiang Mai e em Luang Prabang: a definir."
+        "Chegada a Luang Prabang: **sem traslado contratado**. Pegar táxi ou van no aeroporto, ou pedir ao hotel.",
+        "Traslado do hotel ao aeroporto de Chiang Mai: não aparece nas anotações do grupo; confirmar."
       ],
       "foto": "lp-city"
     },
@@ -4123,7 +4330,7 @@ window.VIAGEM = {
       "n": 11,
       "data": "2027-01-04",
       "local": "Luang Prabang",
-      "curto": "Tak Bat, cavernas de Pak Ou e Kuang Si",
+      "curto": "Tak Bat às 04:30, cavernas de Pak Ou e Kuang Si",
       "titulo": "Mekong, cavernas e cachoeiras",
       "resumo": "O dia mais cheio do Laos começa antes do sol, com a ronda dos monges, segue de barco pelo Mekong e termina nas piscinas turquesa de Kuang Si.",
       "etiquetas": [
@@ -4133,11 +4340,11 @@ window.VIAGEM = {
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Por volta das **05h30**, [**Tak Bat**](#atr-tak-bat). Café e barco pelo Mekong até as [**cavernas de Pak Ou**](#atr-pak-ou)."
+          "texto": "O dia começa às **04:30**, para o [**Tak Bat**](#atr-tak-bat): desta vez o grupo participa, oferecendo comida aos monges. Depois, café e barco pelo Mekong até as [**cavernas de Pak Ou**](#atr-pak-ou)."
         },
         {
           "rotulo": "Tarde",
-          "texto": "[**Kuang Si Falls**](#atr-kuang-si), a cerca de 30 km: piscinas naturais e santuário de ursos."
+          "texto": "[**Kuang Si Falls**](#atr-kuang-si), a cerca de 30 km: piscinas naturais, onde **dá para mergulhar**, e santuário de ursos."
         },
         {
           "rotulo": "Noite",
@@ -4145,45 +4352,48 @@ window.VIAGEM = {
         }
       ],
       "notas": [
-        "No Tak Bat: distância, silêncio e nada de flash.",
+        "No Tak Bat, quem oferece fica sentado ou ajoelhado, descalço, com ombros e joelhos cobertos, em silêncio e sem flash; mulheres não tocam nos monges. Vale pedir ao hotel o arroz da oferenda.",
+        "Kuang Si: levar roupa de banho e toalha.",
         "Dia longo e sem como remanejar: em 05/01 o voo para Siem Reap sai às 09:25."
       ],
-      "pendencias": [],
+      "pendencias": [
+        "Pak Ou e Kuang Si estão **reservados, mas ainda não pagos**: acertar o pagamento."
+      ],
       "foto": "lp-kuangsi"
     },
     {
       "n": 12,
       "data": "2027-01-05",
       "local": "Luang Prabang → Siem Reap",
-      "curto": "Check-out cedo; voo via Bangkok (DMK), Siem Reap às 16:55",
+      "curto": "Check-out cedo; voo via Bangkok (DMK), Siem Reap às 17:10",
       "titulo": "Saída cedo do Laos e chegada ao Camboja",
-      "resumo": "Dia de deslocamento: check-out cedo em Luang Prabang, voo às 09:25 com conexão de 5h05 em Bangkok (Don Mueang) e pouso em Siem Reap às 16:55. A noite é para jantar e descansar.",
+      "resumo": "Dia de deslocamento: check-out cedo em Luang Prabang, voo às 09:25 com conexão de 5h20 em Bangkok (Don Mueang) e pouso em Siem Reap às 17:10. A noite é para jantar e descansar.",
       "etiquetas": [
         "voo"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "**Check-out cedo** e traslado ao aeroporto de Luang Prabang (horário a combinar). Voo **FD1033**, das **09:25** às **10:45**, até **Bangkok Don Mueang (DMK)**."
+          "texto": "**Check-out cedo** e ida ao aeroporto de Luang Prabang: **não há traslado contratado**, pedir carro ou tuk-tuk ao hotel na véspera. Voo **FD1033**, das **09:25** às **10:45**, até **Bangkok Don Mueang (DMK)**."
         },
         {
           "rotulo": "Tarde",
-          "texto": "Conexão de **5h05** em DMK, no Terminal 1. Voo **FD614**, das **15:50** às **16:55**, até **Siem Reap (SAI)**."
+          "texto": "Conexão de **5h20** em DMK, no Terminal 1. Voo **FD614**, das **16:05** às **17:10**, até **Siem Reap (SAI)**."
         },
         {
           "rotulo": "Noite",
-          "texto": "Imigração, cerca de 1h de estrada e check-in. Jantar na região da [**Pub Street**](#atr-pub-street) e do Old Market, se houver disposição."
+          "texto": "Imigração, **traslado já pago** (cerca de 1h de estrada) e check-in. Jantar na região da [**Pub Street**](#atr-pub-street) e do Old Market, se houver disposição."
         }
       ],
       "notas": [
-        "O **Angkor Pass** precisa estar comprado antes do nascer do sol do dia seguinte. Com o pouso às 16:55 e o traslado, a compra on-line continua sendo o caminho prático; não conte com a bilheteria sem conferir o horário.",
+        "O **Angkor Pass** precisa estar comprado antes do nascer do sol do dia seguinte. Com o pouso às 17:10 e o traslado, a compra on-line continua sendo o caminho prático; não conte com a bilheteria sem conferir o horário.",
         "Entrada no Camboja: visto e e-Arrival. Veja [Orientações gerais](#orient-documentos).",
         "O aeroporto de Siem Reap fica a cerca de 1h do centro (estimativa)."
       ],
       "pendencias": [
         "Angkor Pass a contratar: US$ 62 por pessoa.",
         "Conexão em DMK: confirmar o despacho da bagagem até Siem Reap e se é preciso passar pela imigração tailandesa.",
-        "Horário do traslado do La Palm ao aeroporto: a combinar."
+        "Ida do La Palm ao aeroporto de Luang Prabang: **sem traslado contratado**. Combinar com o hotel na véspera."
       ],
       "logistica": "Sem manhã livre: o voo sai às **09:25**. A conexão em Don Mueang é longa, mas não autoriza sair do aeroporto sem confirmar trânsito, imigração e bagagem."
     },
@@ -4200,11 +4410,11 @@ window.VIAGEM = {
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Saída por volta das **04h30**. **Nascer do sol em Angkor Wat**, café no hotel e [**Angkor Thom**](#atr-angkor-thom): Bayon, Terraço dos Elefantes e Terraço do Rei Leproso."
+          "texto": "Saída entre **04:30 e 05:00**, com **guia em português**. **Nascer do sol em Angkor Wat**, café no hotel e [**Angkor Thom**](#atr-angkor-thom): Bayon, Terraço dos Elefantes e Terraço do Rei Leproso."
         },
         {
           "rotulo": "Tarde",
-          "texto": "Descanso. Por volta das **16h15**, **gôndola ao pôr do sol** no fosso de Angkor Thom."
+          "texto": "Descanso. Por volta das **16h15**, **gôndola ao pôr do sol** no fosso de Angkor Thom, se o grupo contratar."
         },
         {
           "rotulo": "Noite",
@@ -4212,11 +4422,13 @@ window.VIAGEM = {
         }
       ],
       "notas": [
+        "Passeio com **guia em português**. Valores anotados pelo grupo: **US$ 70** (guia) + **US$ 62** (Angkor Pass) = **US$ 132**. Inclui van, almoço e jantar; **bebidas à parte**.",
         "Ombros e joelhos cobertos nos templos.",
         "Água e chapéu: o calor aperta no fim da manhã."
       ],
       "pendencias": [
-        "Passeios de Angkor a contratar. A planilha registra, em análise, um pacote de dois dias com operador local."
+        "Confirmar com quem negociou se os US$ 70 são por pessoa e se cobrem também o dia 07/01.",
+        "Gôndola ao pôr do sol: a contratar, se o grupo quiser."
       ],
       "foto": "sr-bayon"
     },
@@ -4224,18 +4436,18 @@ window.VIAGEM = {
       "n": 14,
       "data": "2027-01-07",
       "local": "Siem Reap",
-      "curto": "Ta Prohm, Srah Srang e Banteay Srei",
+      "curto": "Saída às 08:30: Ta Prohm, Srah Srang e Banteay Srei",
       "titulo": "Raízes, lagos e o templo cor-de-rosa",
       "resumo": "Segundo dia de templos, em outro ritmo: o Ta Prohm tomado pelas árvores, o espelho d’água de Srah Srang e os relevos delicados de Banteay Srei.",
       "etiquetas": [],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "[**Ta Prohm**](#atr-ta-prohm), **Srah Srang** e **Banteay Kdei**."
+          "texto": "Saída às **08:30** para os outros templos do complexo: [**Ta Prohm**](#atr-ta-prohm), **Srah Srang** e **Banteay Kdei**."
         },
         {
           "rotulo": "Tarde",
-          "texto": "[**Banteay Srei**](#atr-banteay-srei), a cerca de 40 min de carro, e o Butterfly Centre. Opcional: **Museu Nacional de Angkor**, de tuk-tuk."
+          "texto": "[**Banteay Srei**](#atr-banteay-srei), a cerca de 40 min de carro, e o Butterfly Centre."
         },
         {
           "rotulo": "Noite",
@@ -4243,10 +4455,11 @@ window.VIAGEM = {
         }
       ],
       "notas": [
+        "O Museu Nacional de Angkor, antes pensado para o fim desta tarde, passou a ser uma das opções da manhã de 08/01.",
         "Última noite em Siem Reap."
       ],
       "pendencias": [
-        "Passeios do dia a contratar."
+        "Confirmar com o guia quais templos entram neste dia: o plano tem Ta Prohm, Srah Srang, Banteay Kdei e Banteay Srei."
       ],
       "foto": "sr-banteaysrei"
     },
@@ -4254,34 +4467,36 @@ window.VIAGEM = {
       "n": 15,
       "data": "2027-01-08",
       "local": "Siem Reap → Hanói",
-      "curto": "Manhã livre; voo noturno para Hanói",
+      "curto": "Museu Nacional ou Tonlé Sap, a decidir; voo noturno para Hanói",
       "titulo": "Despedida de Siem Reap e voo noturno para Hanói",
-      "resumo": "Dia de transição. A manhã é livre, com o passeio ao Tonlé Sap ainda em aberto, e o voo para o Vietnã sai no começo da noite.",
+      "resumo": "Dia de transição. A manhã tem duas opções ainda em aberto, o Museu Nacional de Angkor ou as vilas flutuantes do Tonlé Sap, e o voo para o Vietnã sai no começo da noite.",
       "etiquetas": [
         "voo"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Livre, ou **Tonlé Sap** para quem quiser. A opção ainda está a definir."
+          "texto": "A decidir entre o [**Museu Nacional de Angkor**](#atr-museu-angkor) e o [**Tonlé Sap**](#atr-tonle-sap), o lago que enche com as águas do Mekong, com casas de palafita e vilas flutuantes."
         },
         {
           "rotulo": "Tarde",
-          "texto": "Check-out, tempo livre e traslado ao aeroporto."
+          "texto": "Check-out, malas no **guarda-volumes** (a negociar com o hotel) e saída para o aeroporto, a cerca de **1h de estrada**."
         },
         {
           "rotulo": "Noite",
-          "texto": "Voo **Siem Reap → Hanói**, das **19:05** às **20:50**. Check-in em Hanói."
+          "texto": "Voo **Siem Reap → Hanói**, das **19:05** às **20:50**. Em Hanói, **traslado contratado** até o hotel e check-in."
         }
       ],
       "notas": [
-        "A planilha registra que o Tonlé Sap não é recomendado na seca de janeiro e sugere o museu no lugar.",
+        "No check-in do [Le Premier](#hotel-hanoi), **avisar que a reserva foi negociada até o dia 13/01**.",
+        "Em janeiro o Tonlé Sap já está baixando. O planejamento anterior não recomendava o passeio nesta época e sugeria o museu: perguntar ao guia como está o acesso às vilas antes de decidir.",
         "Sair para o aeroporto com folga: cerca de 1h de estrada (estimativa).",
         "Entrada no Vietnã: e-visa aprovado antes do embarque. Veja [Orientações gerais](#orient-documentos)."
       ],
       "pendencias": [
-        "Como o voo é à noite, combinar com o hotel de Siem Reap o guarda-volumes ou a saída tardia: não há registro na planilha.",
-        "Traslados de aeroporto: a definir."
+        "**Traslado ao aeroporto de Siem Reap: a contratar.** É cerca de 1h de estrada.",
+        "Negociar o guarda-volumes com o hotel de Siem Reap: o voo é só à noite.",
+        "Decidir o programa da manhã: Museu Nacional ou Tonlé Sap."
       ]
     },
     {
@@ -4308,7 +4523,9 @@ window.VIAGEM = {
           "texto": "Jantar no Old Quarter."
         }
       ],
-      "notas": [],
+      "notas": [
+        "Sem passeio marcado: o dia é para descansar e olhar as sugestões de Hanói com calma."
+      ],
       "pendencias": [
         "Traslado do aeroporto ao hotel para quem chega neste dia: a definir."
       ]
@@ -4339,14 +4556,14 @@ window.VIAGEM = {
         "O mausoléu pode fechar em alguns períodos: confirmar antes."
       ],
       "pendencias": [
-        "Passeios do dia a contratar."
+        "Passeios do dia **a contratar pelo GetYourGuide**: Templo da Literatura, Museu de Etnologia e Mausoléu de Ho Chi Minh."
       ]
     },
     {
       "n": 18,
       "data": "2027-01-11",
       "local": "Hanói ↔ Ninh Binh",
-      "curto": "Bate-volta a Ninh Binh: Hoa Lu, Bich Dong e Tam Coc",
+      "curto": "Bate-volta a Ninh Binh, saída às 07:30: Hoa Lu, Bich Dong e Tam Coc",
       "titulo": "Ninh Binh: bate-volta entre paisagens e templos",
       "resumo": "Um dia inteiro fora da capital, entre montanhas de calcário, arrozais e rios. De manhã, a antiga capital Hoa Lu e um pagode na encosta; à tarde, um passeio de barco.",
       "logistica": "Saída de Hanói e retorno no mesmo dia. Pernoite em Hanói.",
@@ -4357,7 +4574,7 @@ window.VIAGEM = {
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Saída cedo de van para [**Ninh Binh**](#bv-ninh-binh), a cerca de 2h de estrada. [**Hoa Lu**](#atr-hoa-lu), a antiga capital, e o [**pagode Bich Dong**](#atr-hoa-lu)."
+          "texto": "Saída do hotel às **07:30**, de van, para [**Ninh Binh**](#bv-ninh-binh), a cerca de 2h de estrada. [**Hoa Lu**](#atr-hoa-lu), a antiga capital, e o [**pagode Bich Dong**](#atr-hoa-lu)."
         },
         {
           "rotulo": "Tarde",
@@ -4365,17 +4582,17 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Noite",
-          "texto": "Retorno a **Hanói**, em cerca de 2h. Noite livre."
+          "texto": "Retorno a **Hanói** à noite, em cerca de 2h de estrada."
         }
       ],
       "notas": [
-        "Dia longo: cerca de 4h de estrada, somando ida e volta. Os tempos são estimativas da planilha.",
-        "Os horários de saída e de retorno ainda não estão definidos.",
+        "Saída do hotel às **07:30**; a volta é à noite.",
+        "Levar **roupa de banho**, como anotado pelo grupo.",
+        "Dia longo: cerca de 4h de estrada, somando ida e volta (estimativa).",
         "O pagode Bai Dinh é opcional e só entra se sobrar tempo."
       ],
       "pendencias": [
-        "Van privativa de ida e volta a contratar.",
-        "Passeios de Ninh Binh a contratar. Definir quem prefere Trang An no lugar de Tam Coc."
+        "Definir quem prefere Trang An no lugar de Tam Coc."
       ],
       "decisao": "ninh-binh-bate-volta",
       "foto": "nb-city"
@@ -4404,10 +4621,10 @@ window.VIAGEM = {
       ],
       "notas": [
         "Calçado confortável.",
-        "Noite de 12/01 no Le Premier reservada; extensão resolvida."
+        "Noite de 12/01 no Le Premier garantida: a reserva foi negociada com o hotel até a saída, em 13/01."
       ],
       "pendencias": [
-        "Passeios do dia a contratar."
+        "Vila do incenso: **ainda precisa ser contratada**."
       ],
       "decisao": "hanoi-12-01"
     },
@@ -4415,10 +4632,10 @@ window.VIAGEM = {
       "n": 20,
       "data": "2027-01-13",
       "local": "Hanói → Hue",
-      "curto": "Tempo livre em Hanói; voo para Hue às 20:00",
+      "curto": "Tempo livre em Hanói; voo para Hue às 19:55",
       "titulo": "Hanói no seu ritmo e voo para Hue",
       "resumo": "Dia sem passeio marcado. O tempo é livre em Hanói até a hora de sair para o aeroporto; o voo para Hue decola à noite e a hospedagem já é em Hue.",
-      "logistica": "Livre de passeios obrigatórios, não de compromissos: o check-out, o traslado ao aeroporto de Hanói e o voo das 20:00 continuam valendo.",
+      "logistica": "Livre de passeios obrigatórios, não de compromissos: o check-out, o traslado ao aeroporto de Hanói e o voo das 19:55 continuam valendo.",
       "etiquetas": [
         "livre",
         "voo"
@@ -4434,7 +4651,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Noite",
-          "texto": "Voo **VN1549** **Hanói → Hue**, das **20:00** às **21:20**. Traslado e check-in em Hue."
+          "texto": "Voo **VN1549** **Hanói → Hue**, das **19:55** às **21:20**. Traslado e check-in em Hue."
         }
       ],
       "notas": [
@@ -4443,7 +4660,7 @@ window.VIAGEM = {
       ],
       "pendencias": [
         "Horário de check-out, guarda-volumes ou saída tardia no hotel de Hanói: nada disso está confirmado. Combinar com o hotel.",
-        "Traslados de aeroporto em Hanói e em Hue: a definir.",
+        "**Traslados a contratar:** do hotel ao aeroporto, em Hanói, e do aeroporto ao hotel, em Hue.",
         "Spa ou manhã livre: confirmar quem faz o quê."
       ],
       "decisao": "hanoi-13-01-livre"
@@ -4452,16 +4669,16 @@ window.VIAGEM = {
       "n": 21,
       "data": "2027-01-14",
       "local": "Hue → Hoi An",
-      "curto": "Transfer reservado: rota costeira via Hai Van e Montanhas de Mármore",
+      "curto": "Transfer contratado, saída às 07:00: rota costeira via Hai Van e Montanhas de Mármore",
       "titulo": "Pela costa: de Hue a Hoi An",
-      "resumo": "O programa do dia é o transfer turístico já reservado. Entre Hue e Hoi An, a rota combina uma torre Cham, o cemitério An Bang, lagoa, praia, estrada de montanha e Montanhas de Mármore.",
+      "resumo": "O programa do dia é o transfer turístico já contratado, com saída às 07:00. Entre Hue e Hoi An, a rota combina uma torre Cham, o cemitério An Bang, lagoa, praia, estrada de montanha e Montanhas de Mármore.",
       "etiquetas": [
         "estrada"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Check-out no [The Orchid Premium](#hotel-hue) e saída com o [transfer reservado](#trecho-08). Referência pública de coleta: **07:30-08:00**, ainda a confirmar. Torre Cham/Phu Dien e cemitério An Bang no programa-base."
+          "texto": "Check-out no [The Orchid Premium](#hotel-hue) e saída às **07:00** com o [transfer contratado](#trecho-08). É o horário anotado pelo grupo; o programa público do operador fala em coleta entre 07:30 e 08:00. Torre Cham/Phu Dien e cemitério An Bang no programa-base."
         },
         {
           "rotulo": "Pelo caminho",
@@ -4469,7 +4686,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Chegada",
-          "texto": "Referência pública: **15:30-16:00** em Hoi An; não é horário confirmado. Check-in no [Hoi An Historic Hotel](#hotel-hoi-an), descanso e noite livre. Alfaiataria é opcional."
+          "texto": "Referência pública: **15:30-16:00** em Hoi An; não é horário confirmado. Desembarque no [Hoi An Historic Hotel](#hotel-hoi-an), **a negociar com o operador**, check-in, descanso e noite livre. Alfaiataria é opcional."
         }
       ],
       "notas": [
@@ -4477,30 +4694,31 @@ window.VIAGEM = {
         "Cidadela, museu, túmulos e Thien Mu ficam como interesses a reavaliar, sem agenda confirmada. Nenhuma reserva foi cancelada por esta revisão."
       ],
       "pendencias": [
-        "Confirmar coleta, modalidade e capacidade para 10 pessoas com malas.",
+        "Confirmar a coleta às 07:00, a modalidade e a capacidade para 10 pessoas com malas.",
+        "**Negociar o desembarque no Hoi An Historic Hotel.**",
         "Verificar inclusões e ingresso das Montanhas de Mármore no voucher."
       ],
-      "logistica": "Serviço reservado. O cronograma público é referencial; coleta, modalidade e inclusões devem ser conferidas no voucher.",
+      "logistica": "Transfer já contratado. O cronograma público é referencial; coleta, modalidade e inclusões devem ser conferidas no voucher.",
       "foto": "tr-haivan"
     },
     {
       "n": 22,
       "data": "2027-01-15",
       "local": "Hoi An",
-      "curto": "Barco-cesta ou culinária; cidade antiga; lanternas no rio",
-      "titulo": "Hoi An: do rio à cidade antiga iluminada",
-      "resumo": "Manhã em dois grupos, tarde a pé pelas ruas amarelas da cidade antiga e noite de lanternas no rio Thu Bon.",
+      "curto": "Dia meio livre: cidade antiga, alfaiatarias e lanternas no rio",
+      "titulo": "Hoi An sem pressa: cidade antiga, tecidos e lanternas",
+      "resumo": "Os dois dias de Hoi An ficaram **meio livres**: não há passeio fechado, só sugestões. Para o primeiro, a cidade antiga a pé, que foi um entreposto comercial da Ásia, os tecidos e as alfaiatarias, e a noite de lanternas no rio Thu Bon.",
       "etiquetas": [
-        "divide"
+        "livre"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "O grupo se divide: [**barco-cesta em Cam Thanh**](#atr-barco-cesta) ou [**aula de culinária**](#atr-culinaria) em fazenda orgânica."
+          "texto": "Livre. Sugestões: os **tecidos e as alfaiatarias** (encomendar cedo dá tempo de provar e retirar até 16/01) ou, para quem quiser um passeio, o [**barco-cesta em Cam Thanh**](#atr-barco-cesta) ou a [**aula de culinária**](#atr-culinaria), a contratar."
         },
         {
           "rotulo": "Tarde",
-          "texto": "[**Walking tour pela cidade antiga**](#atr-hoian-antiga): Ponte Japonesa, casas mercantis, salão Chaozhou e mercado."
+          "texto": "[**Cidade antiga**](#atr-hoian-antiga) a pé: o antigo entreposto comercial, com a Ponte Japonesa, as casas mercantis, o salão Chaozhou e o mercado."
         },
         {
           "rotulo": "Noite",
@@ -4508,10 +4726,11 @@ window.VIAGEM = {
         }
       ],
       "notas": [
+        "Nada está reservado para 15 e 16/01: o grupo decide no lugar, olhando as sugestões.",
         "O ingresso da cidade antiga vale para 5 pontos em 24h: guardar."
       ],
       "pendencias": [
-        "Passeios do dia a contratar."
+        "Sem passeio fechado. Barco-cesta, aula de culinária ou walking tour guiado: contratar na véspera, se o grupo quiser."
       ],
       "foto": "ha-street"
     },
@@ -4519,20 +4738,20 @@ window.VIAGEM = {
       "n": 23,
       "data": "2027-01-16",
       "local": "Hoi An",
-      "curto": "Dia livre; My Son opcional",
-      "titulo": "Dia livre em Hoi An",
-      "resumo": "Sem programa fixo. Quem quiser história vai às ruínas de My Son; quem quiser descanso tem praia, compras e a retirada das roupas na alfaiataria.",
+      "curto": "Dia meio livre: My Son ou praia, a decidir",
+      "titulo": "Hoi An: My Son, praia ou mais um dia de cidade",
+      "resumo": "Segundo dia meio livre. As sugestões são as ruínas de My Son, pela manhã, e a praia; o resto do tempo fica para as últimas compras e a retirada das roupas na alfaiataria.",
       "etiquetas": [
         "livre"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Livre, ou [**My Son**](#atr-my-son), a cerca de 1h de carro. Opcional e ainda a definir."
+          "texto": "Livre, ou [**My Son**](#atr-my-son), a cerca de 1h de carro: as ruínas do reino Champa. A contratar, se o grupo quiser."
         },
         {
           "rotulo": "Tarde",
-          "texto": "Livre: [**praia An Bang**](#atr-an-bang), compras e retirada das roupas na alfaiataria."
+          "texto": "Livre: [**praia An Bang**](#atr-an-bang), a cerca de 5 km, compras e retirada das roupas na alfaiataria. Em janeiro o mar pode estar agitado."
         },
         {
           "rotulo": "Noite",
@@ -4540,9 +4759,11 @@ window.VIAGEM = {
         }
       ],
       "notas": [
-        "Última noite em Hoi An."
+        "Última noite em Hoi An. Em 17/01 a saída para o aeroporto de Danang é pela manhã: deixar as malas prontas."
       ],
-      "pendencias": []
+      "pendencias": [
+        "My Son: contratar na véspera, se o grupo quiser ir."
+      ]
     },
     {
       "n": 24,
@@ -4557,7 +4778,7 @@ window.VIAGEM = {
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Check-out e **carro até o aeroporto de Danang**, a cerca de 45 min. Sem passeio: o voo sai às **12:00**."
+          "texto": "Check-out e **carro até o aeroporto de Danang**, a cerca de 45 min; o traslado ainda precisa ser contratado. Sem passeio: o voo sai às **12:00**."
         },
         {
           "rotulo": "Tarde",
@@ -4565,7 +4786,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Noite",
-          "texto": "Imigração, bagagem e cerca de 1h de estrada até o hotel, em Kata: chegada à noite (estimativa). Jantar perto do hotel."
+          "texto": "Imigração, bagagem e **traslado contratado** até o [Aurico Kata Resort](#hotel-phuket), a cerca de 1h de estrada: chegada à noite (estimativa). Jantar perto do hotel."
         }
       ],
       "notas": [
@@ -4573,50 +4794,18 @@ window.VIAGEM = {
         "Reentrada na Tailândia: novo TDAC nos 3 dias anteriores. Veja [Orientações gerais](#orient-documentos)."
       ],
       "pendencias": [
-        "Carro de Hoi An a Danang e traslado do aeroporto ao hotel, em Phuket: a definir.",
+        "**Traslado de Hoi An ao aeroporto de Danang: a contratar.**",
+        "**Confirmar o horário do voo** no app da Vietnam Airlines, na véspera: o comprovante mostra 12:00 → 17:50.",
         "No balcão de Danang: confirmar o despacho da bagagem até Phuket e a saída do Vietnã na conexão em SGN."
       ]
     },
     {
       "n": 25,
       "data": "2027-01-18",
-      "local": "Phuket ↔ Phi Phi",
-      "curto": "Phi Phi, Maya Bay e Bamboo Island de lancha",
-      "titulo": "Phi Phi e Bamboo: o dia das ilhas",
-      "resumo": "Dia inteiro de lancha privativa pelo arquipélago de Phi Phi, com parada em Maya Bay e snorkel.",
-      "etiquetas": [
-        "bate-volta"
-      ],
-      "periodos": [
-        {
-          "rotulo": "Manhã",
-          "texto": "[**Phi Phi**](#atr-phi-phi) de lancha privativa: [**Maya Bay**](#atr-phi-phi) e paradas para snorkel."
-        },
-        {
-          "rotulo": "Tarde",
-          "texto": "[**Bamboo Island**](#atr-phi-phi), almoço (se for contratado) e retorno no fim da tarde."
-        },
-        {
-          "rotulo": "Noite",
-          "texto": "Livre."
-        }
-      ],
-      "notas": [
-        "Em Maya Bay não é permitido nadar: só molhar os pés na beira.",
-        "Protetor solar adequado a parques marinhos."
-      ],
-      "pendencias": [
-        "Passeio a contratar."
-      ],
-      "foto": "pk-phiphi"
-    },
-    {
-      "n": 26,
-      "data": "2027-01-19",
       "local": "Phuket ↔ Phang Nga",
       "curto": "Baía de Phang Nga: James Bond Island e canoa",
       "titulo": "Phang Nga: a baía de James Bond, de canoa",
-      "resumo": "Segundo dia de mar, agora para o norte: os paredões de calcário da baía de Phang Nga, a ilha de James Bond e canoa pelas grutas.",
+      "resumo": "Primeiro dia de mar, para o norte de Phuket: os paredões de calcário da baía de Phang Nga, a ilha de James Bond e canoa pelas grutas.",
       "etiquetas": [
         "bate-volta"
       ],
@@ -4634,41 +4823,82 @@ window.VIAGEM = {
           "texto": "Livre."
         }
       ],
-      "notas": [],
+      "notas": [
+        "Primeiro de três dias seguidos de lancha: protetor solar, chapéu e uma muda seca."
+      ],
       "pendencias": [
-        "Passeio a contratar."
+        "Passeio **reservado, mas ainda não contratado**: fechar a contratação e o pagamento."
       ],
       "foto": "pk-phangnga"
     },
     {
-      "n": 27,
-      "data": "2027-01-20",
-      "local": "Phuket",
-      "curto": "Praia; Big Buddha e Old Town opcionais",
-      "titulo": "Phuket livre: praia ou Big Buddha",
-      "resumo": "Último dia de praia, sem compromisso. Para quem quiser sair, a alternativa é o Big Buddha e a cidade velha de Phuket.",
+      "n": 26,
+      "data": "2027-01-19",
+      "local": "Phuket ↔ Ilhas Similan",
+      "curto": "Ilhas Similan de lancha; saída de madrugada",
+      "titulo": "Ilhas Similan: o dia mais longo de mar",
+      "resumo": "Dia inteiro no arquipélago das Similan, parque nacional marinho no mar de Andaman: água muito clara, snorkel e praias de areia branca. É o passeio mais longo de Phuket, com saída ainda de madrugada.",
       "etiquetas": [
-        "livre"
+        "bate-volta",
+        "cedo",
+        "cheio"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Livre: praia."
+          "texto": "Saída do hotel ainda de madrugada e estrada até o píer de **Thap Lamu**, na região de Khao Lak. De lá, lancha rápida até as [**ilhas Similan**](#atr-similan)."
         },
         {
           "rotulo": "Tarde",
-          "texto": "Praia, ou **Big Buddha e Phuket Old Town**. Opcional e ainda a definir."
+          "texto": "Paradas para snorkel, praia e mirante; almoço, se estiver incluído. Retorno ao píer no meio da tarde."
         },
         {
           "rotulo": "Noite",
-          "texto": "Livre."
+          "texto": "Chegada ao hotel no começo da noite (estimativa). Livre."
         }
       ],
       "notas": [
+        "Os horários acima são os típicos dos passeios de um dia a partir de Phuket, não os do voucher do grupo.",
+        "Segundo de três dias seguidos de lancha, e o mais puxado. Quem preferir pode ficar na praia.",
+        "Protetor solar adequado a parques marinhos; não tocar nos corais nem alimentar os peixes."
+      ],
+      "pendencias": [
+        "Confirmar com quem organizou se o passeio já está contratado e o horário de coleta no hotel."
+      ]
+    },
+    {
+      "n": 27,
+      "data": "2027-01-20",
+      "local": "Phuket ↔ Phi Phi",
+      "curto": "Phi Phi, Maya Bay e Bamboo Island de lancha; a contratar",
+      "titulo": "Phi Phi e Bamboo: o último dia de ilhas",
+      "resumo": "Último dia de mar: lancha pelo arquipélago de Phi Phi, com parada em Maya Bay e snorkel. **O passeio ainda precisa ser contratado.**",
+      "etiquetas": [
+        "bate-volta"
+      ],
+      "periodos": [
+        {
+          "rotulo": "Manhã",
+          "texto": "[**Phi Phi**](#atr-phi-phi) de lancha: [**Maya Bay**](#atr-phi-phi) e paradas para snorkel."
+        },
+        {
+          "rotulo": "Tarde",
+          "texto": "[**Bamboo Island**](#atr-phi-phi), almoço (se for contratado) e retorno no fim da tarde."
+        },
+        {
+          "rotulo": "Noite",
+          "texto": "Livre. Deixar as malas prontas."
+        }
+      ],
+      "notas": [
+        "Em Maya Bay não é permitido nadar: só molhar os pés na beira.",
+        "Protetor solar adequado a parques marinhos.",
         "Última noite em Phuket. O voo do dia seguinte é às 10:00: deixar as malas prontas."
       ],
-      "pendencias": [],
-      "foto": "pk-kata"
+      "pendencias": [
+        "**Contratar o passeio a Phi Phi.** É a pendência mais urgente de Phuket."
+      ],
+      "foto": "pk-phiphi"
     },
     {
       "n": 28,
@@ -4699,7 +4929,8 @@ window.VIAGEM = {
         "O hotel fica em Ratchaprasong, em frente ao CentralWorld. O Iconsiam fica à beira do rio, a alguns quilômetros."
       ],
       "pendencias": [
-        "Traslados de aeroporto em Phuket e Bangkok a definir. Chegada confirmada em Suvarnabhumi (BKK)."
+        "**Traslado do hotel ao aeroporto de Phuket: a contratar.** A saída é bem cedo.",
+        "Traslado de Suvarnabhumi (BKK) ao hotel, em Bangkok: não aparece nas anotações do grupo; confirmar."
       ]
     },
     {
@@ -4855,14 +5086,15 @@ window.VIAGEM = {
     "nacionalidade": "Orientações para verificar antes do embarque, considerando passaportes brasileiros. Regras migratórias e sanitárias não foram revalidadas nesta revisão visual; os portais oficiais e a companhia prevalecem.",
     "passaporte": [
       "Conferir validade exigida do passaporte, páginas livres, elegibilidade para entrada e documentos de retorno nos canais oficiais.",
-      "Guardar passaportes, bilhetes e comprovantes fora do repositório público."
+      "Passaportes e bilhetes individuais não ficam neste site. Os comprovantes dos voos regionais ficam em [Voos e transfers](#voos-resumo), protegidos pela senha do grupo.",
+      "Levar **duas vias impressas de tudo**, a começar pelos vistos, além das cópias digitais."
     ],
     "entradas": [
       {
         "pais": "th",
-        "quando": "Entradas por via aérea em 26/12 (Bangkok) e 17/01 (Phuket). Em 05/01 há conexão de 5h05 em Bangkok Don Mueang: conferir se ela exige entrada no país e formulário.",
+        "quando": "Entradas por via aérea em 26/12 (Bangkok) e 17/01 (Phuket). Em 05/01 há conexão de 5h20 em Bangkok Don Mueang: conferir se ela exige entrada no país e formulário.",
         "visto": "Conferir exigência de visto ou isenção, validade e aeroportos aceitos para o passaporte de cada viajante no portal oficial abaixo.",
-        "formulario": "Verificar se há formulário digital exigido, a janela de envio e as regras de reentrada. Não foi feita nova validação regulatória nesta versão.",
+        "formulario": "Verificar se há formulário digital exigido, a janela de envio e as regras de reentrada. O grupo anotou: é preciso fazer um **novo TDAC (Arrival Card) para voltar à Tailândia**, em 17/01. Não foi feita nova validação regulatória nesta versão.",
         "extra": "Verificar exigências sanitárias e documentais nos canais oficiais antes da viagem.",
         "links": [
           {
@@ -4928,6 +5160,7 @@ window.VIAGEM = {
           "Conferir seguro para todo o período e países, incluindo conexões.",
           "Verificar documentos sanitários, eventual CIVP e orientação individual com profissional de saúde.",
           "Conferir regras para medicamentos e itens restritos nos canais oficiais de cada país.",
+          "Levar a **lista das substâncias dos remédios controlados** (nome genérico e dose), junto com a receita.",
           "Estas notas organizam a preparação; não substituem avaliação médica nem regras oficiais."
         ]
       },
@@ -4974,6 +5207,7 @@ window.VIAGEM = {
           "**Traje de templo:** ombros e joelhos cobertos, para todos. Um lenço grande ou uma canga resolve. Sapatos fáceis de tirar.",
           "No Grande Palácio de Bangkok a regra é aplicada com rigor.",
           "Calçado fechado e confortável para Angkor, para a trilha do Doi Inthanon e para os dias a pé.",
+          "Para o Réveillon em Chiang Mai: **roupa branca** e um casaco, porque a noite fica em torno de 12 °C.",
           "Para os dias de lancha em Phuket: roupa de banho, chapéu, protetor solar adequado a parques marinhos e uma muda seca.",
           "As temperaturas e chuvas citadas neste guia são o padrão da época, não uma previsão: conferir o tempo na semana da viagem."
         ]
@@ -4983,10 +5217,11 @@ window.VIAGEM = {
         "titulo": "Grupo e transporte",
         "itens": [
           "O grupo tem **9 pessoas até 08/01** e **10 a partir de 09/01**, em Hanói.",
-          "Quartos, segundo a planilha: 4 até Siem Reap e 5 a partir de Hanói.",
-          "Há deslocamentos privativos planejados, ainda sujeitos à contratação. O transfer de 14/01 está reservado, mas sua modalidade precisa ser confirmada.",
-          "Os traslados entre aeroportos e hotéis ainda não estão contratados: decidir entre vans reservadas e aplicativos, e definir quem cuida de cada chegada.",
-          "Nos dias em que o grupo se divide, 01/01 em Chiang Mai e 15/01 em Hoi An, combinar horário e lugar de reencontro.",
+          "Quartos: 4 até Siem Reap e 5 a partir de Hanói.",
+          "O transfer de 14/01, de Hue a Hoi An, já está contratado, com saída às 07:00. Falta negociar o desembarque no hotel.",
+          "**Traslados de aeroporto:** contratados nas chegadas a Bangkok (26/12), Chiang Mai (30/12), Siem Reap (05/01, já pago), Hanói (08/01) e Phuket (17/01). Faltam a chegada e a saída de Luang Prabang, a saída de Siem Reap, os dois traslados de 13/01 (Hanói e Hue), a ida de Hoi An a Danang e a saída de Phuket. [Ver cada trecho](#voos).",
+          "**Vouchers:** os dos passeios estão com um dos viajantes e o do Réveillon, com outra pessoa do grupo. Na dúvida, perguntar no grupo de mensagens antes de sair do hotel.",
+          "Em 01/01, quando o grupo se divide em Chiang Mai, e nos dias livres, combinar horário e lugar de reencontro.",
           "Para cada passeio contratado: confirmar data, horário de saída e ponto de encontro, e guardar o comprovante no celular.",
           "Lanchas rápidas balançam e exigem subir e descer do barco. Quem preferir pode ficar na praia nesses dias."
         ]
@@ -5001,7 +5236,7 @@ window.VIAGEM = {
       {
         "id": "c-civp",
         "grupo": "Antes de sair do Brasil",
-        "texto": "Exigências sanitárias e CIVP verificados"
+        "texto": "Certificado de vacinação contra febre amarela (CIVP) em mãos; demais exigências sanitárias verificadas"
       },
       {
         "id": "c-seguro",
@@ -5046,7 +5281,7 @@ window.VIAGEM = {
       {
         "id": "c-copias",
         "grupo": "Antes de sair do Brasil",
-        "texto": "Cópias impressas e digitais de passaporte, vistos e reservas"
+        "texto": "Duas vias impressas de tudo (vistos, passaporte e reservas) e cópias digitais"
       },
       {
         "id": "c-dolar",
@@ -5059,9 +5294,19 @@ window.VIAGEM = {
         "texto": "Remédios de uso contínuo e farmácia básica na bagagem de mão"
       },
       {
-        "id": "c-vj914",
+        "id": "c-remedios-lista",
         "grupo": "Antes de sair do Brasil",
-        "texto": "E-ticket ou confirmação final do VJ914 (Siem Reap → Hanói, 08/01)"
+        "texto": "Lista das substâncias dos remédios controlados, junto com a receita"
+      },
+      {
+        "id": "c-vouchers",
+        "grupo": "Antes de sair do Brasil",
+        "texto": "Vouchers dos passeios e traslados: saber quem do grupo está com cada um"
+      },
+      {
+        "id": "c-bagagem-airasia",
+        "grupo": "Antes de sair do Brasil",
+        "texto": "Bagagem despachada comprada na AirAsia (30/12, 05/01 e 21/01), para quem vai despachar mala"
       },
       {
         "id": "c-dmk",
@@ -5091,21 +5336,27 @@ window.VIAGEM = {
       {
         "id": "c-tdac-2",
         "grupo": "Durante a viagem",
-        "texto": "Reentrada na Tailândia e formulários verificados"
+        "texto": "Novo TDAC (Arrival Card) enviado antes de voltar à Tailândia, em 17/01"
       }
     ]
   },
   "fontes": [
     {
       "tema": "Roteiro, voos, hotéis e passeios",
-      "texto": "Planilha de planejamento v12 e confirmações do grupo.",
+      "texto": "Planejamento do grupo e reservas confirmadas.",
       "consultado": "2026-11-15",
       "herdada": false
     },
     {
+      "tema": "Programa dia a dia, traslados e passeios",
+      "texto": "Anotações do grupo sobre a viagem, incorporadas em 24/12/2026. Onde diferem do planejamento anterior, vale a anotação; os horários de voo seguem os comprovantes das companhias.",
+      "consultado": "2026-12-24",
+      "herdada": false
+    },
+    {
       "tema": "Voos: números, horários, terminais e bagagem",
-      "texto": "Revisão consolidada dos comprovantes de voo enviados pelo grupo; os PDFs não acompanham o site. Não é status operacional ao vivo.",
-      "consultado": "2026-11-15",
+      "texto": "Comprovantes das companhias aéreas, gerados entre 15/08 e 24/12/2026 e conferidos em 24/12/2026. Os PDFs ficam no site protegidos pela senha do grupo. Não substituem a consulta ao app da companhia na véspera do voo.",
+      "consultado": "2026-12-24",
       "herdada": false
     },
     {
@@ -5180,6 +5431,13 @@ window.VIAGEM = {
       "texto": "Programa público usado como referência. O voucher define retirada, modalidade e inclusões efetivas.",
       "url": "https://connecttravel.vn/en/tour/deluxe-transfer-hue-to-hoi-an-with-sightseeing-stops",
       "consultado": "2026-11-15",
+      "herdada": false
+    },
+    {
+      "tema": "Ilhas Similan",
+      "texto": "Páginas públicas de operadores de passeio, usadas para os horários típicos, o píer de saída e a taxa do parque. Não são o voucher do grupo.",
+      "url": "https://www.headout.com/similan-islands/similan-islands-day-trip-by-speedboat-e-58770/",
+      "consultado": "2026-12-24",
       "herdada": false
     }
   ],
@@ -6266,7 +6524,161 @@ window.VIAGEM = {
     "pk-kata",
     "pk-phiphi",
     "pk-phangnga"
-  ]
+  ],
+  "comprovantes": {
+    "versao": 1,
+    "cifra": "AES-256-GCM",
+    "kdf": {
+      "nome": "PBKDF2",
+      "hash": "SHA-256",
+      "iteracoes": 600000,
+      "sal": "dUFOLSp347M1bwHBdhAzTw=="
+    },
+    "aad": "viagem-indochina:",
+    "formato": "pin",
+    "localizadores": "LvcptZcFOrQBHVRZAdtl5hkyba+1CcCk02ukUNIY4Mugfw7PWW0WKSqgzt0pXJJrB70s9PoqERyiSK+xicpAhEeAYJQhc6y2sPXdhJmiCoZbmJRPGv7TKd05fYvP/r/dJMuSkTIOhNX2XGpTRYFpKSIjSSuBG+dlUbr6GM7SIOnct3DY/Mks9nEdAG0QT70xEY2hZWH5mrWLGdhVbn2aXJeV/0rOTu9TxkQLkC5IaEMfH3cEOlwAuIP2gPC/ItIHilqS2UdMcF6Nfc2443fgFRkKg1I4+MIs6UHRoBDpTBdWD+gIb4SZkQZalBWmSazz+DtxkdvHmYDipEHguFqyT355XgTYsIuh6Cf6YrxY",
+    "individuais": [
+      "trecho-01",
+      "trecho-11"
+    ],
+    "arquivos": {
+      "trecho-02": [
+        {
+          "chave": "trecho-02",
+          "arquivo": "docs/trecho-02.bin",
+          "nome": "2026-12-30_DMK-CNX_FD3443",
+          "documento": "Confirmação Thai AirAsia",
+          "pessoas": 9,
+          "gerado": "2026-12-24",
+          "paginas": 2,
+          "bytesPdf": 301552,
+          "bytes": 301580,
+          "gz": false
+        }
+      ],
+      "trecho-03": [
+        {
+          "chave": "trecho-03",
+          "arquivo": "docs/trecho-03.bin",
+          "nome": "2027-01-03_CNX-LPQ_QV636",
+          "documento": "Confirmação Lao Airlines",
+          "pessoas": 9,
+          "gerado": "2026-08-15",
+          "paginas": 4,
+          "bytesPdf": 568313,
+          "bytes": 568341,
+          "gz": false
+        }
+      ],
+      "trecho-04": [
+        {
+          "chave": "trecho-04",
+          "arquivo": "docs/trecho-04.bin",
+          "nome": "2027-01-05_LPQ-DMK-SAI_FD1033-FD614",
+          "documento": "Confirmação Thai AirAsia (FD1033 e FD614)",
+          "pessoas": 9,
+          "gerado": "2026-12-24",
+          "paginas": 3,
+          "bytesPdf": 120795,
+          "bytes": 88280,
+          "gz": true
+        }
+      ],
+      "trecho-05": [
+        {
+          "chave": "trecho-05",
+          "arquivo": "docs/trecho-05.bin",
+          "nome": "2027-01-08_SAI-HAN_VJ914",
+          "documento": "Itinerário VietJet",
+          "pessoas": 9,
+          "gerado": "2026-12-24",
+          "paginas": 1,
+          "bytesPdf": 17162617,
+          "bytes": 175477,
+          "gz": true
+        }
+      ],
+      "trecho-07": [
+        {
+          "chave": "trecho-07-a",
+          "arquivo": "docs/trecho-07-a.bin",
+          "nome": "2027-01-13_HAN-HUI_VN1549_reserva-9",
+          "documento": "Confirmação Vietnam Airlines do grupo",
+          "pessoas": 9,
+          "gerado": "2026-09-06",
+          "paginas": 6,
+          "bytesPdf": 3524864,
+          "bytes": 1279309,
+          "gz": true
+        },
+        {
+          "chave": "trecho-07-b",
+          "arquivo": "docs/trecho-07-b.bin",
+          "nome": "2027-01-13_HAN-HUI_VN1549_reserva-1",
+          "documento": "Reserva individual Vietnam Airlines",
+          "pessoas": 1,
+          "gerado": "2026-12-24",
+          "paginas": 7,
+          "bytesPdf": 996687,
+          "bytes": 996715,
+          "gz": false
+        }
+      ],
+      "trecho-09": [
+        {
+          "chave": "trecho-09-a",
+          "arquivo": "docs/trecho-09-a.bin",
+          "nome": "2027-01-17_DAD-SGN-HKT_VN123-VN621_reserva-9",
+          "documento": "Confirmação Vietnam Airlines do grupo",
+          "pessoas": 9,
+          "gerado": "2026-08-16",
+          "paginas": 7,
+          "bytesPdf": 3985282,
+          "bytes": 1702070,
+          "gz": true
+        },
+        {
+          "chave": "trecho-09-b",
+          "arquivo": "docs/trecho-09-b.bin",
+          "nome": "2027-01-17_DAD-SGN-HKT_VN123-VN621_reserva-1",
+          "documento": "Confirmação Vietnam Airlines individual",
+          "pessoas": 1,
+          "gerado": "2026-08-16",
+          "paginas": 5,
+          "bytesPdf": 2114172,
+          "bytes": 1013497,
+          "gz": true
+        }
+      ],
+      "trecho-10": [
+        {
+          "chave": "trecho-10-a",
+          "arquivo": "docs/trecho-10-a.bin",
+          "nome": "2027-01-21_HKT-BKK_FD4125_reserva-6",
+          "documento": "Confirmação Thai AirAsia (reserva de 6)",
+          "pessoas": 6,
+          "gerado": "2026-12-24",
+          "paginas": 2,
+          "bytesPdf": 114735,
+          "bytes": 90111,
+          "gz": true
+        },
+        {
+          "chave": "trecho-10-b",
+          "arquivo": "docs/trecho-10-b.bin",
+          "nome": "2027-01-21_HKT-BKK_FD4125_reserva-4",
+          "documento": "Confirmação Thai AirAsia (reserva de 4)",
+          "pessoas": 4,
+          "gerado": "2026-12-24",
+          "paginas": 2,
+          "bytesPdf": 110711,
+          "bytes": 110739,
+          "gz": false
+        }
+      ]
+    },
+    "digitos": 4
+  }
 };
 </script>
 <script>
@@ -6373,6 +6785,15 @@ window.VIAGEM = {
   TOK = { dias: N.dias, noites: N.noites, estadias: N.estadias, voos: N.voos, segmentos: N.segmentos, trocas: N.estadias - 1 };
   var INICIO = V.dias[0].data, FIM = V.dias[V.dias.length - 1].data;
   var ORDEM_CID = V.estadias.map(function (e) { return e.cidade; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+  /* Comprovantes: aqui só há metadados públicos; PDFs e localizadores vêm cifrados e exigem a senha do grupo (seção 9b) */
+  var COMP = (V.comprovantes && V.comprovantes.arquivos) ? V.comprovantes : null;
+  var ARQ = {};
+  if (COMP) {
+    Object.keys(COMP.arquivos).forEach(function (tid) {
+      var arr = COMP.arquivos[tid];
+      arr.forEach(function (a) { ARQ[a.chave] = { a: a, t: TR[tid], varios: arr.length > 1 }; });
+    });
+  }
 
   /* Conferência silenciosa dos dados (aparece só no console do navegador) */
   (function conferir() {
@@ -6401,6 +6822,9 @@ window.VIAGEM = {
   var ST = {
     'Pago': ['pago', 'pago', 'Pago'],
     'Reservado': ['res', 'check', 'Reservado'],
+    'Contratado': ['res', 'check', 'Contratado'],
+    'Programado': ['prog', 'cal', 'Programado'],
+    'Em negociação': ['cot', 'relogio', 'Em negociação'],
     'Em cotação': ['cot', 'relogio', 'Em cotação'],
     'A contratar': ['con', 'alerta', 'A contratar'],
     'A definir': ['def', 'duvida', 'A definir'],
@@ -6511,22 +6935,34 @@ window.VIAGEM = {
 
     var tras = []; V.transportes.forEach(function (x) { (x.traslados || []).forEach(function (y) { tras.push(y); }); });
     var stt = contarStatus(tras);
-    itens.push('<strong>Traslados de aeroporto:</strong> ' + lista(Object.keys(stt).map(function (k) { return stt[k] + ' ' + k.toLowerCase(); })) + '. Veja em <a href="#voos">Voos e transfers</a>.');
+    var PLT = { 'Pago': ['já pago', 'já pagos'], 'Contratado': ['contratado', 'contratados'], 'Reservado': ['reservado', 'reservados'] };
+    itens.push('<strong>Traslados de aeroporto:</strong> ' + lista(['Pago', 'Contratado', 'Reservado', 'A contratar', 'A definir'].filter(function (k) { return stt[k]; }).map(function (k) {
+      return PLT[k] ? plural(stt[k], PLT[k][0], PLT[k][1]) : stt[k] + ' ' + k.toLowerCase();
+    })) + '. Veja em <a href="#voos">Voos e transfers</a>.');
 
     var sa = contarStatus(V.atividades.filter(function(a){return !a.foraPrograma && !a.reservaId;}));
     var fechados = (sa['Pago'] || 0) + (sa['Reservado'] || 0);
-    itens.push('<strong>Passeios:</strong> ' + (sa['A contratar'] || 0) + ' a contratar, ' + (sa['Em cotação'] || 0) + ' em cotação e ' + (sa['A definir'] || 0) + ' a definir; ' + fechados + ' já fechados. O status de cada um está em <a href="#atracoes">Principais atrações</a>.');
+    var abertosP = [['A contratar', 'a contratar'], ['Em negociação', 'em negociação'], ['Em cotação', 'em cotação'], ['A definir', 'a definir']]
+      .filter(function (x) { return sa[x[0]]; }).map(function (x) { return sa[x[0]] + ' ' + x[1]; });
+    itens.push('<strong>Passeios:</strong> ' + (abertosP.length ? lista(abertosP) : 'nada em aberto') + '; ' + plural(sa['Programado'] || 0, 'programado', 'programados') +
+      ' e ' + plural(fechados, 'reservado ou pago', 'reservados ou pagos') + '. O status de cada um está em <a href="#atracoes">Principais atrações</a>.');
 
     (V.meta.atencao || []).forEach(function (x) { itens.push(fmt(x)); });
     return '<ul class="falta">' + itens.map(function (x) { return '<li>' + ic('relogio') + '<span>' + x + '</span></li>'; }).join('') + '</ul>';
   }
 
+  /* contagem pela data e hora deste aparelho (no celular, o fuso acompanha o país em que o grupo está) */
   function htmlContagem() {
     var agora = new Date();
     var hoje = agora.getFullYear() + '-' + dois(agora.getMonth() + 1) + '-' + dois(agora.getDate());
-    if (hoje < INICIO) { var f = dif(hoje, INICIO); return 'Faltam ' + plural(f, 'dia', 'dias') + ' para o embarque, pela data deste aparelho.'; }
-    if (hoje <= FIM && DIA_DATA[hoje]) { var d = DIA_DATA[hoje]; return 'Hoje é o ' + linkDia(d.n, 'dia ' + d.n + ': ' + d.titulo) + '.'; }
-    return '';
+    var hora = dois(agora.getHours()) + ':' + dois(agora.getMinutes());
+    var txt = '';
+    if (hoje < INICIO) { var f = dif(hoje, INICIO); txt = f === 1 ? 'O embarque é amanhã.' : 'Faltam ' + f + ' dias para o embarque.'; }
+    else if (hoje <= FIM && DIA_DATA[hoje]) { var d = DIA_DATA[hoje]; txt = 'Hoje é o ' + linkDia(d.n, 'dia ' + d.n + ': ' + d.titulo) + '.'; }
+    else { return ''; }
+    var p = V.transportes.filter(function (t) { return t.aereo && (t.data > hoje || (t.data === hoje && (!t.partida || t.partida > hora))); })[0];
+    if (p) { txt += ' Próximo voo: <a href="#' + p.id + '">' + (p.data === hoje ? 'hoje' : dSem(p.data)) + (p.partida ? ', às ' + esc(p.partida) : '') + ', ' + esc(p.rotulo) + (p.numero ? ' (' + esc(p.numero) + ')' : '') + '</a>.'; }
+    return txt;
   }
 
   /* v12: image registry, contextual navigation and booked-program presentation. */
@@ -6580,7 +7016,7 @@ window.VIAGEM = {
         '<div class="seg-pontos">' + segPonto(s.origem, 'Saída') + segPonto(s.destino, 'Chegada', s.origem.data) + '</div>' +
         (s.checkin ? '<p class="seg-nota">Check-in: ' + esc(s.checkin) + '.</p>' : '') + (s.nota ? '<p class="seg-nota">' + esc(s.nota) + '</p>' : '') + '</li>';
     });
-    return h + '</ol><p class="seg-fonte">Horários locais de cada aeroporto; durações calculadas com os fusos. Fonte: ' + esc(t.segmentos[0].fonte) + ', na revisão consolidada.</p></section>';
+    return h + '</ol><p class="seg-fonte">Horários locais de cada aeroporto; durações calculadas com os fusos. Fonte: ' + esc(t.segmentos[0].fonte) + '.</p></section>';
   }
   function galeria() {
     return '<details class="acervo"><summary>Acervo visual · '+V.galeria.length+' fotos</summary><p>Imagens de referência, não comprovantes de passeios, eventos ou reservas. A Ponte do Dragão não integra o transfer contratado; as lanternas ilustrativas não garantem um evento no Réveillon. Autoria, licenças e direitos em <a href="creditos.html">Créditos das imagens</a>.</p><div class="galeria-fotos">'+V.galeria.map(function(id){return foto(id,'foto-acervo',false);}).join('')+'</div></details>';
@@ -6594,7 +7030,7 @@ window.VIAGEM = {
   }
   function pVisaoGeral() {
     var contagem = htmlContagem();
-    var h='<section class="capa"><div class="capa-texto"><p class="sobretitulo">O nosso caderno de viagem</p><h2>Viagem<br><em>Indochina</em></h2><p class="capa-paises">'+esc(V.paises.map(function(p){return p.nome;}).join(' · '))+'</p><p class="vg-datas">'+dMes(INICIO)+' '+pd(INICIO).y+' · '+dMes(FIM)+' '+pd(FIM).y+'</p><p class="capa-desc">'+fmt(V.meta.descricao)+'</p>'+(contagem ? '<p class="contagem">'+contagem+'</p>' : '')+'<dl class="numeros"><div><dt>dias, do embarque à chegada</dt><dd>'+N.dias+'</dd></div><div><dt>noites em hotel</dt><dd>'+N.noites+'</dd></div><div><dt>países no roteiro</dt><dd>'+N.paises+'</dd></div><div><dt>estadias em '+N.bases+' cidades-base</dt><dd>'+N.estadias+'</dd></div></dl><nav class="atalhos" aria-label="Atalhos"><a class="btn" href="#calendario">'+ic('cal')+'Calendário</a><a class="btn btn-leve" href="#roteiro">'+ic('pin')+'Dia a dia</a><a class="btn btn-leve" href="#voos">'+ic('aviao')+'Voos</a><a class="btn btn-leve" href="#trecho-08">Transfer de 14/01</a></nav></div><div class="capa-imagem">'+foto(V.meta.capa || 'bkk-city','foto-capa',true)+'</div></section>';
+    var h='<section class="capa"><div class="capa-texto"><p class="sobretitulo">O nosso caderno de viagem</p><h2>Viagem<br><em>Indochina</em></h2><p class="capa-paises">'+esc(V.paises.map(function(p){return p.nome;}).join(' · '))+'</p><p class="vg-datas">'+dMes(INICIO)+' '+pd(INICIO).y+' · '+dMes(FIM)+' '+pd(FIM).y+'</p><p class="capa-desc">'+fmt(V.meta.descricao)+'</p>'+(contagem ? '<p class="contagem">'+contagem+'</p>' : '')+'<dl class="numeros"><div><dt>dias, do embarque à chegada</dt><dd>'+N.dias+'</dd></div><div><dt>noites em hotel</dt><dd>'+N.noites+'</dd></div><div><dt>países no roteiro</dt><dd>'+N.paises+'</dd></div><div><dt>estadias em '+N.bases+' cidades-base</dt><dd>'+N.estadias+'</dd></div></dl><nav class="atalhos" aria-label="Atalhos"><a class="btn" href="#calendario">'+ic('cal')+'Calendário</a><a class="btn btn-leve" href="#roteiro">'+ic('pin')+'Dia a dia</a><a class="btn btn-leve" href="#voos-resumo">'+ic('aviao')+'Voos e PDFs</a><a class="btn btn-leve" href="#trecho-08">Transfer de 14/01</a></nav></div><div class="capa-imagem">'+foto(V.meta.capa || 'bkk-city','foto-capa',true)+'</div></section>';
     h+='<nav class="rota-compacta" aria-label="Nossas bases">'+V.estadias.map(function(e,i){return '<a href="#'+e.id+'"><small>'+dois(i+1)+'</small>'+esc(CID[e.cidade].nome)+'<span>'+e.noites.length+' noites</span></a>';}).join('')+'</nav>';
     h+='<div class="overview-bottom"><section><header class="secao-editorial"><p class="sobretitulo">O que dá o tom</p><h3>Entre cidades, templos e paisagens</h3></header><div class="experiencias">';
     V.meta.destaques.forEach(function(id){var a=ATR[id];if(!a)return;var img=(a.imagens||[])[0];h+='<a class="experiencia" href="#'+a.id+'">'+(img?foto(img,'foto-experiencia',false):'')+'<span class="experiencia-texto"><small>'+esc(CID[a.cidade].nome)+'</small><strong>'+esc(a.nome)+'</strong><span>'+(id==='atr-trang-an'?'Alternativa no bate-volta de 11/01':'Ver a experiência →')+'</span></span></a>';});
@@ -6796,7 +7232,7 @@ window.VIAGEM = {
         h += botaoMais('mais-' + a.id, 'Mais sobre a atração', a.nome);
         h += '<div class="atr-mais" id="mais-' + a.id + '" hidden><div><h5>Por que entra no roteiro</h5><p>' + fmt(a.porQue) + '</p></div><div><h5>O que esperar</h5><p>' + fmt(a.esperar) + '</p></div>';
         if (a.imagens && a.imagens.length > 1) { h += foto(a.imagens[1],'foto-secundaria',false); }
-        if (a.duracao) { h += '<div><h5>Duração</h5><p>' + fmt(a.duracao) + ' (' + (a.duracaoTipo === 'estimativa' ? 'estimativa' : (a.duracaoTipo === 'referencia' ? 'referência do operador' : 'conforme a planilha')) + ')</p></div>'; }
+        if (a.duracao) { h += '<div><h5>Duração</h5><p>' + fmt(a.duracao) + ' (' + (a.duracaoTipo === 'estimativa' ? 'estimativa' : (a.duracaoTipo === 'referencia' ? 'referência do operador' : 'previsto no roteiro')) + ')</p></div>'; }
         if (provs.length) { h += '<div><h5>Provedor</h5><p>' + esc(provs.join(', ')) + '</p></div>'; }
         if (a.pratico && a.pratico.length) { h += '<div><h5>Na prática</h5><ul class="lista">' + a.pratico.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>'; }
         h += '</div></li>';
@@ -6817,7 +7253,7 @@ window.VIAGEM = {
   }
   function evidencia(t) {
     var e = t.evidencia; if (!e) { return ''; }
-    return '<section class="evidencia"><h4>Comprovação</h4><dl><dt>Documento</dt><dd>' + esc(e.documento) + '</dd><dt>Abrange</dt><dd>' + esc(e.escopo) + '</dd><dt>Situação</dt><dd>' + esc(e.situacao) + '</dd><dt>Pagamento</dt><dd>' + esc(e.pagamento) + '</dd><dt>Ao vivo</dt><dd>' + esc(e.operacional) + '</dd></dl><p class="seg-fonte">' + esc(e.fonte) + '</p></section>';
+    return '<section class="evidencia"><h4>Comprovação</h4><dl><dt>Documento</dt><dd>' + esc(e.documento) + '</dd><dt>Abrange</dt><dd>' + esc(e.escopo) + '</dd><dt>Situação</dt><dd>' + esc(e.situacao) + '</dd><dt>Pagamento</dt><dd>' + esc(e.pagamento) + '</dd>' + (e.operacional ? '<dt>Antes do voo</dt><dd>' + esc(e.operacional) + '</dd>' : '') + '</dl>' + (e.fonte ? '<p class="seg-fonte">' + esc(e.fonte) + '</p>' : '') + '</section>';
   }
   function bagagemTrecho(t) {
     var b = t.bagagem; if (!b) { return ''; }
@@ -6831,14 +7267,74 @@ window.VIAGEM = {
         return '<li><span class="bag-tit"><a href="#' + t.id + '">' + esc(t.rotulo) + '</a><br><small>' + dCurta(t.data) + ' · ' + esc(t.numero || '') + ' · ' + esc(t.cia) + '</small></span><dl><dt>Mão</dt><dd>' + esc(t.bagagem.mao) + '</dd><dt>Despachada</dt><dd>' + esc(t.bagagem.despachada) + '</dd><dt>Abrange</dt><dd>' + esc(t.bagagem.escopo) + '</dd></dl></li>';
       }).join('') + '</ul></section>';
   }
+  /* resumo em tabela e comprovantes de cada trecho */
+  function numTrecho(t) { return parseInt(t.id.replace(/\D+/g, ''), 10); }
+  function rotaCodigos(t) {
+    var s = t.segmentos || [];
+    return (s.length ? [s[0].origem.cod].concat(s.map(function (x) { return x.destino.cod; })) : [t.de.cod, t.para.cod]).filter(Boolean);
+  }
+  function arquivosDe(t) { return (COMP && COMP.arquivos[t.id]) || []; }
+  function individual(t) { return !!(COMP && (COMP.individuais || []).indexOf(t.id) >= 0); }
+  function tipoCurto(t) { var x = nomeTipo(t).replace(/^Voo /, ''); return x.charAt(0).toUpperCase() + x.slice(1); }
+  /* espaço preenchido por atualizarCofre(): cadeado antes da senha, localizadores depois */
+  function celLoc(t) { return '<span class="loc-cel" data-loc="' + t.id + '" tabindex="-1"></span>'; }
+  function botaoPdfMini(a, varios, t) {
+    return '<button type="button" class="pdf-mini" data-pdf="' + esc(a.chave) + '">' + ic('doc') + '<span>' + (varios ? plural(a.pessoas, 'pessoa', 'pessoas') : 'PDF') + '</span><span class="vh">: ' + (varios ? 'PDF da reserva, ' : '') + esc(a.documento) + ', trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) + '</span></button>';
+  }
+  /* na tabela: um voo por linha e o "+1 dia" embaixo, para caber sem rolagem lateral */
+  function horaTabela(t) {
+    if (!t.partida) { return '—'; }
+    return esc(t.partida) + (t.chegada ? ' → ' + esc(t.chegada) : '') + (t.maisDias ? '<small class="tv-mais">+' + t.maisDias + ' dia</small>' : '');
+  }
+  function docsTrecho(t) {
+    var arqs = arquivosDe(t);
+    if (!arqs.length) {
+      return individual(t) ? '<div class="doc-bloco"><h4>Comprovante</h4><p class="doc-nota">' + ic('info') + '<span>Bilhete eletrônico individual: cada viajante guarda o seu. Esse documento não fica no site.</span></p></div>' : '';
+    }
+    var varios = arqs.length > 1;
+    return '<div class="doc-bloco"><h4>' + (varios ? 'Comprovantes em PDF, um por reserva' : 'Comprovante em PDF') + '</h4><div class="doc-btns">' + arqs.map(function (a) {
+      return '<button type="button" class="doc-btn" data-pdf="' + esc(a.chave) + '">' + ic('doc') + '<span><strong>' + (varios ? 'Reserva de ' + plural(a.pessoas, 'pessoa', 'pessoas') : 'Abrir o comprovante') + '</strong><small>' + esc(a.documento) + (a.paginas ? ' · ' + plural(a.paginas, 'página', 'páginas') : '') + '</small></span>' + ic('cadeado', 'ic-trava') + '</button>';
+    }).join('') + '</div><p class="doc-loc">' + (varios ? 'Localizadores' : 'Localizador') + ': ' + celLoc(t) + '</p></div>';
+  }
+  function resumoVoos() {
+    var aereos = V.transportes.filter(function (t) { return t.aereo; }), terra = V.transportes.filter(function (t) { return !t.aereo; });
+    var cab = ['Nº', 'Data', 'Dia', 'Tipo', 'Trecho', 'Companhia', 'Voo', 'Horário', 'Duração', 'Localizador', 'PDF'];
+    var h = '<section class="resumo-voos" data-ancora="voos-resumo" aria-labelledby="resumo-voos-tit"><h3 id="resumo-voos-tit" tabindex="-1">Resumo dos voos</h3>' +
+      '<p>Os ' + plural(N.voos, 'trecho aéreo', 'trechos aéreos') + ' em uma tabela, com horários locais. Toque na rota para ver conexões, bagagem e traslados' + (COMP ? '; os botões PDF abrem o comprovante de cada reserva' : '') + '.</p>';
+    if (COMP) { h += '<div class="cofre-barra" data-cofre-barra tabindex="-1"></div>'; }
+    h += '<div class="tabela-rola"><table class="tab-voos" role="table"><caption class="vh">Resumo dos ' + N.voos + ' trechos aéreos da viagem</caption><thead role="rowgroup"><tr role="row">' + cab.map(function (c, i) {
+      return '<th scope="col" role="columnheader"' + (i === cab.length - 1 ? ' class="col-pdf"' : '') + '>' + c + '</th>';
+    }).join('') + '</tr></thead><tbody role="rowgroup">';
+    aereos.forEach(function (t) {
+      var arqs = arquivosDe(t), ds = dsem(t.data), n = numTrecho(t), tipo = tipoCurto(t);
+      h += '<tr role="row">' +
+        '<td role="cell" class="tv-n" data-rot="Nº">' + n + '</td>' +
+        '<td role="cell" class="tv-data" data-rot="Data"><time datetime="' + t.data + '">' + dCurta(t.data) + '</time></td>' +
+        '<td role="cell" class="tv-dia" data-rot="Dia"><abbr title="' + DSL[ds] + '">' + DS[ds] + '</abbr></td>' +
+        '<td role="cell" class="tv-tipo" data-rot="Tipo">' + esc(tipo) + '</td>' +
+        '<th role="rowheader" scope="row" class="tv-trecho"><span class="tv-cab">Trecho ' + n + ' · ' + dSem(t.data) + ' · ' + esc(tipo.toLowerCase()) + '</span><a href="#' + t.id + '">' + esc(rotaCodigos(t).join(' → ')) + '</a><small>' + esc(t.rotulo) + '</small></th>' +
+        '<td role="cell" data-rot="Companhia">' + esc(t.cia) + '</td>' +
+        '<td role="cell" class="tv-voo" data-rot="Voo">' + String(t.numero || '—').split(' · ').map(function (x) { return '<span class="tv-num">' + esc(x) + '</span>'; }).join('<span class="tv-sep"> · </span>') + '</td>' +
+        '<td role="cell" class="tv-hora" data-rot="Horário">' + horaTabela(t) + '</td>' +
+        '<td role="cell" data-rot="Duração">' + esc(String(t.duracao || '—').split(',')[0]) + '</td>' +
+        '<td role="cell" class="col-loc" data-rot="Localizador">' + (individual(t) ? 'Individuais' : (arqs.length ? celLoc(t) : '—')) + '</td>' +
+        '<td role="cell" class="col-pdf" data-rot="PDF">' + (arqs.length ? arqs.map(function (a) { return botaoPdfMini(a, arqs.length > 1, t); }).join('') : '<span class="tv-nao">' + (individual(t) ? 'Bilhete de cada viajante' : '—') + '</span>') + '</td>' +
+        '</tr>';
+    });
+    h += '</tbody></table></div>';
+    if (terra.length) { h += '<p class="nota-geral">Por terra, fora da tabela: ' + lista(terra.map(function (t) { return '<a href="#' + t.id + '">trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) + ' (' + dCurta(t.data) + ')</a>'; })) + '. “+1 dia” indica chegada no dia seguinte.</p>'; }
+    return h + '</section>';
+  }
   function pVoos() {
     var st = contarStatus(V.transportes), pag = [];
     if (st['Pago']) { pag.push(plural(st['Pago'], 'pago', 'pagos')); }
     if (st['Reservado']) { pag.push(plural(st['Reservado'], 'reservado', 'reservados')); }
+    if (st['Programado']) { pag.push(plural(st['Programado'], 'programado', 'programados')); }
     if (st['A contratar']) { pag.push(st['A contratar'] + ' a contratar'); }
     if (st['A definir']) { pag.push(st['A definir'] + ' a definir'); }
-    var h = '<header class="painel-cab"><h2>Voos e transfers</h2><p>Os ' + V.transportes.length + ' deslocamentos entre cidades, em ordem: ' + plural(N.voos, 'trecho aéreo', 'trechos aéreos') + ' (' + plural(N.segmentos, 'voo', 'voos') + ') e ' + plural(N.terrestres, 'trecho por terra', 'trechos por terra') + '. Horários locais de cada aeroporto. Pagamento: ' + lista(pag) + '. <a href="#voos-bagagem">Ver o quadro de bagagem</a>.</p></header>';
+    var h = '<header class="painel-cab"><h2>Voos e transfers</h2><p>Os ' + V.transportes.length + ' deslocamentos entre cidades, em ordem: ' + plural(N.voos, 'trecho aéreo', 'trechos aéreos') + ' (' + plural(N.segmentos, 'voo', 'voos') + ') e ' + plural(N.terrestres, 'trecho por terra', 'trechos por terra') + '. Horários locais de cada aeroporto. Situação: ' + lista(pag) + '. <a href="#voos-bagagem">Ver o quadro de bagagem</a>.</p></header>';
     h += '<ul class="lista notas-topo">' + (V.meta.notasTransporte || []).map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
+    h += resumoVoos();
     h += '<div class="barra"><div class="barra-grupo" role="group" aria-label="Filtrar trechos por tipo"><span class="barra-rot">Mostrar</span>' + chips('fv-tipo', [{ v: 'todos', t: 'Todos' }, { v: 'aereo', t: 'Voos' }, { v: 'terrestre', t: 'Por terra' }], estado.fv.tipo) + '</div></div>';
     h += '<p class="conta" id="fv-conta" role="status" aria-live="polite"></p><div class="vazio" id="fv-vazio" hidden><p>Nenhum trecho corresponde a esse filtro.</p><button type="button" class="btn" data-limpar="fv">Limpar filtros</button></div>';
     h += '<ul class="trechos">';
@@ -6856,6 +7352,7 @@ window.VIAGEM = {
       else { h += '<div><dt>Horário</dt><dd>' + esc(t.horarioReferencia || 'A definir') + '</dd></div>'; }
       h += '<div><dt>' + (t.duracaoTipo === 'estimativa' ? 'Duração (estimativa)' : (t.duracaoTipo === 'calculada' ? 'Duração programada' : 'Duração')) + '</dt><dd>' + esc(t.duracao) + '</dd></div><div><dt>Grupo</dt><dd>' + esc(t.grupo) + '</dd></div></dl>';
       h += '<p class="tr-resumo">' + selo(t.status) + (t.evidencia ? '<span class="evid">Comprovante: ' + esc(t.evidencia.situacao) + '.</span>' : '') + '</p>';
+      h += docsTrecho(t);
       if (nSeg) {
         h += botaoMais('det-' + t.id, nSeg > 1 ? 'Ver voos, conexão e bagagem' : 'Ver detalhes do voo e bagagem', 'do trecho ' + t.rotulo);
         h += '<div class="tr-det" id="det-' + t.id + '" hidden>' + segmentos(t) + evidencia(t) + bagagemTrecho(t) + '</div>';
@@ -6901,7 +7398,7 @@ window.VIAGEM = {
       } else { h += '<span class="hotel-nota">Link a confirmar</span>'; }
       h += '<a class="btn btn-leve" href="#cidade-' + e.cidade + '">Ver cidade</a>' + linkMapa(e.hotel + ' ' + c.nome + ' ' + PAIS[e.pais].nome) + '</div></li>';
     });
-    h += '</ul><p class="nota-geral">Links públicos informados pelo grupo: servem de referência, não comprovam reserva ou disponibilidade. Localização por busca no mapa; conferir a propriedade. Descrições herdadas não foram integralmente revalidadas.</p>';
+    h += '</ul><p class="nota-geral">Links públicos informados pelo grupo: servem de referência, não comprovam reserva ou disponibilidade. Localização por busca no mapa; conferir a propriedade.</p>';
     return h;
   }
 
@@ -6929,7 +7426,7 @@ window.VIAGEM = {
     });
     h += '</div><p><button type="button" class="btn btn-leve nao-imprime" id="limpar-check">Limpar marcações</button></p></section>';
     h += '<section class="ori-sec" data-ancora="orient-fontes"><h3 tabindex="-1">Fontes e datas de consulta</h3><ul class="fontes">' + V.fontes.map(function (f) {
-      return '<li><strong>' + esc(f.tema) + '.</strong> ' + fmt(f.texto) + (f.url ? ' <a class="url" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '<span class="vh"> (abre em nova aba)</span></a>.' : '') + (f.herdada ? ' Data de consulta registrada na versão anterior, não revalidada aqui: ' : ' Consultado em ') + dCurta(f.consultado) + '/' + pd(f.consultado).y + '.</li>';
+      return '<li><strong>' + esc(f.tema) + '.</strong> ' + fmt(f.texto) + (f.url ? ' <a class="url" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '<span class="vh"> (abre em nova aba)</span></a>.' : '') + ' Consultado em ' + dCurta(f.consultado) + '/' + pd(f.consultado).y + (f.herdada ? ', na versão anterior do guia' : '') + '.</li>';
     }).join('') + '</ul></section></div>';
     return h;
   }
@@ -6947,7 +7444,7 @@ window.VIAGEM = {
   }).join('');
   $('#topo-datas').textContent = dMes(INICIO) + ' ' + pd(INICIO).y + ' a ' + dMes(FIM) + ' ' + pd(FIM).y;
   $('#cab-impressao').textContent = V.meta.titulo + ': ' + dLonga(INICIO) + ' a ' + dLonga(FIM) + '. Guia impresso, atualizado em ' + dLonga(V.meta.atualizadoEm) + '; confira horários e reservas nos documentos originais.';
-  $('#rodape-texto').innerHTML = 'Guia montado a partir da ' + esc(V.meta.fonteDados.charAt(0).toLowerCase() + V.meta.fonteDados.slice(1)) + '. Atualizado em ' + dLonga(V.meta.atualizadoEm) + '. Reservas, horários e regras de entrada mudam: vale sempre o que consta nos bilhetes, nas confirmações e nos portais oficiais.';
+  $('#rodape-texto').innerHTML = 'Fontes: ' + esc(V.meta.fonteDados.charAt(0).toLowerCase() + V.meta.fonteDados.slice(1)) + '. Atualizado em ' + dLonga(V.meta.atualizadoEm) + '. Reservas, horários e regras de entrada mudam: vale sempre o que consta nos bilhetes, nas confirmações e nos portais oficiais.';
   document.title = V.meta.titulo;
 
   /* ======================================================================
@@ -7123,6 +7620,10 @@ window.VIAGEM = {
       if (href === location.hash) { ev.preventDefault(); rota(); }
       return;
     }
+    var bPdf = ev.target.closest('[data-pdf]');
+    if (bPdf) { pedirPdf(bPdf.getAttribute('data-pdf'), bPdf); return; }
+    var bCofre = ev.target.closest('[data-cofre]');
+    if (bCofre) { if (bCofre.getAttribute('data-cofre') === 'bloquear') { bloquearCofre(); } else { pedirDesbloqueio(bCofre); } return; }
     var chip = ev.target.closest('.chip[data-filtro]');
     if (chip) {
       var f = chip.getAttribute('data-filtro'), v = chip.getAttribute('data-valor');
@@ -7169,8 +7670,10 @@ window.VIAGEM = {
     ind('Voos e transfers', t.id, nomeTipo(t) + ': ' + t.rotulo + (t.numero ? ' (' + t.numero + ')' : ''), dSem(t.data) + (t.partida ? ', ' + horaTrecho(t) : '') + ', ' + t.cia,
       [t.de.cod, t.de.aeroporto, t.para.cod, t.para.aeroporto, t.via, t.status, t.duracao].concat(codigos, (t.conexoes || []).map(function (c) { return 'conexão ' + c.aeroporto + ' ' + nomeAero(c.aeroporto); }),
         t.notas || [], t.alertas || [], (t.traslados || []).map(function (x) { return x.trajeto; }), (t.programa || []).map(function (p) { return p.titulo + ' ' + p.texto; }),
-        t.bagagem ? ['bagagem franquia mala', t.bagagem.mao, t.bagagem.despachada] : []).join(' '));
+        t.bagagem ? ['bagagem franquia mala', t.bagagem.mao, t.bagagem.despachada] : [], arquivosDe(t).length ? ['comprovante pdf localizador reserva'] : []).join(' '));
   });
+  ind('Voos e transfers', 'voos-resumo', 'Resumo dos voos', 'Tabela dos ' + N.voos + ' trechos aéreos, com localizadores e PDFs',
+    'resumo tabela voos localizador localizadores pdf comprovante comprovantes reserva reservas senha ' + V.transportes.filter(function (t) { return t.aereo; }).map(function (t) { return t.numero + ' ' + t.cia; }).join(' '));
   ind('Voos e transfers', 'voos-bagagem', 'Bagagem: o que os comprovantes mostram', 'Quadro de franquias por trecho',
     'bagagem mala franquia despachada mão kg ' + V.transportes.filter(function (t) { return t.bagagem; }).map(function (t) { return t.numero + ' ' + t.bagagem.mao + ' ' + t.bagagem.despachada; }).join(' '));
   var RE_VOO = new RegExp('\\b(' + (Object.keys(PREF_VOO).join('|') || 'zz') + ')\\s+(\\d{2,4})\\b', 'g');
@@ -7262,6 +7765,260 @@ window.VIAGEM = {
   (function carregarCheck() { var o = {}; try { o = JSON.parse(ler(CH_CHECK) || '{}') || {}; } catch (e) { o = {}; } $$('[data-check]').forEach(function (c) { c.checked = !!o[c.getAttribute('data-check')]; }); })();
 
   /* ======================================================================
+     9b. Comprovantes cifrados: PDFs e localizadores (AES-256-GCM)
+     A senha do grupo é conferida só neste aparelho: a chave sai dela por PBKDF2
+     e decifra arquivos baixados deste mesmo site. Nada é enviado a servidor algum.
+     ====================================================================== */
+  var CH_COFRE = 'viagem-indochina:cofre';
+  var PIN = !!(COMP && COMP.formato === 'pin'); /* senha numérica: teclado de números no celular */
+  var cofre = { chave: null, locs: null, urls: {} };
+  var dlg = null, dlgOrigem = null, dlgCel = null, pedido = null, tAnuncio = null;
+  function temCripto() { return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder && window.fetch && window.Promise && window.URL && URL.createObjectURL); }
+  function b64Bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) { u[i] = b.charCodeAt(i); } return u; }
+  function bytesB64(buf) { var u = new Uint8Array(buf), s = ''; for (var i = 0; i < u.length; i += 32768) { s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); } return btoa(s); }
+  /* igual à normalização do script que cifrou: sem acentos, minúsculas, separadores viram "-" */
+  function normSenha(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/[\s\-_.]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function decifrar(chave, blob, ctx) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.subarray(0, 12), additionalData: new TextEncoder().encode(COMP.aad + ctx), tagLength: 128 }, chave, blob.subarray(12));
+  }
+  function derivar(senha) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(normSenha(senha)), { name: 'PBKDF2' }, false, ['deriveBits']).then(function (base) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: b64Bytes(COMP.kdf.sal), iterations: COMP.kdf.iteracoes, hash: 'SHA-256' }, base, 256);
+    });
+  }
+  /* a chave só vale se decifrar o bloco dos localizadores: a autenticação do GCM recusa senha errada */
+  function testarChave(raw) {
+    return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['decrypt']).then(function (k) {
+      return decifrar(k, b64Bytes(COMP.localizadores), 'localizadores').then(function (txt) {
+        return { chave: k, locs: JSON.parse(new TextDecoder().decode(txt)) };
+      });
+    });
+  }
+  function esquecerCofre() {
+    try { window.localStorage.removeItem(CH_COFRE); } catch (e) { /* indisponível */ }
+    try { window.sessionStorage.removeItem(CH_COFRE); } catch (e) { /* indisponível */ }
+  }
+  function lerCofre() {
+    var s = null, o = null;
+    try { s = window.localStorage.getItem(CH_COFRE); } catch (e) { s = null; }
+    if (!s) { try { s = window.sessionStorage.getItem(CH_COFRE); } catch (e) { s = null; } }
+    try { o = JSON.parse(s || 'null'); } catch (e) { o = null; }
+    if (o && (o.sal !== COMP.kdf.sal || !o.k)) { esquecerCofre(); o = null; } /* senha trocada: pede de novo */
+    return o;
+  }
+  /* "lembrar" guarda a chave derivada (nunca a senha) até o botão Bloquear; sem "lembrar", só até fechar a aba */
+  function gravarCofre(raw, lembrar) {
+    esquecerCofre();
+    try { (lembrar ? window.localStorage : window.sessionStorage).setItem(CH_COFRE, JSON.stringify({ sal: COMP.kdf.sal, k: bytesB64(raw) })); } catch (e) { /* vale só enquanto a página estiver aberta */ }
+  }
+  function htmlBarra(aberto) {
+    if (!temCripto()) { return '<p>' + ic('alerta') + '<span>Este navegador não consegue abrir os comprovantes cifrados. Use um navegador atualizado e o endereço https:// do site.</span></p>'; }
+    return aberto
+      ? '<p>' + ic('aberto') + '<span>Desbloqueado neste aparelho: localizadores à mostra e PDFs liberados.</span></p><button type="button" class="btn btn-leve" data-cofre="bloquear">' + ic('cadeado') + 'Bloquear</button>'
+      : '<p>' + ic('cadeado') + '<span>Localizadores e PDFs ficam protegidos pela senha do grupo, pedida uma vez em cada aparelho.</span></p><button type="button" class="btn btn-cheio" data-cofre="abrir">' + ic('aberto') + 'Desbloquear</button>';
+  }
+  function atualizarCofre() {
+    if (!COMP) { return; }
+    var aberto = !!cofre.locs;
+    document.documentElement.classList.toggle('cofre-aberto', aberto);
+    $$('[data-loc]').forEach(function (el) {
+      var tid = el.getAttribute('data-loc'), arqs = COMP.arquivos[tid] || [], t = TR[tid];
+      if (!aberto) {
+        el.innerHTML = '<button type="button" class="loc-trava" data-cofre="abrir">' + ic('cadeado') + '<span aria-hidden="true">••••••</span><span class="vh">Mostrar ' + (arqs.length > 1 ? 'os localizadores' : 'o localizador') + (t ? ' do trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) : '') + ' (pede a senha do grupo)</span></button>';
+        return;
+      }
+      el.innerHTML = arqs.map(function (a) {
+        var c = cofre.locs[a.chave];
+        return c ? '<span class="loc"><b>' + esc(c) + '</b>' + (arqs.length > 1 ? ' <small>' + plural(a.pessoas, 'pessoa', 'pessoas') + '</small>' : '') + '</span>' : '';
+      }).join('');
+    });
+    $$('[data-cofre-barra]').forEach(function (el) { el.innerHTML = htmlBarra(aberto); });
+  }
+  function focar(el) { if (!el) { return; } try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+  function anunciar(msg) {
+    if (!copyStatus) { return; }
+    copyStatus.textContent = msg; copyStatus.hidden = false;
+    clearTimeout(tAnuncio); tAnuncio = setTimeout(function () { copyStatus.hidden = true; }, 3200);
+  }
+  function dialogo() {
+    if (dlg) { return dlg; }
+    dlg = document.createElement('dialog');
+    dlg.className = 'cofre'; dlg.id = 'cofre';
+    dlg.setAttribute('aria-labelledby', 'cofre-tit');
+    dlg.innerHTML = '<div class="cofre-caixa">' +
+      '<div class="cofre-cab"><h2 id="cofre-tit">Comprovantes do grupo</h2><button type="button" class="cofre-x" data-fechar aria-label="Fechar">×</button></div>' +
+      '<p class="cofre-doc" id="cofre-doc" hidden></p>' +
+      '<form class="cofre-form" id="cofre-form" novalidate>' +
+        '<p>Os PDFs e os localizadores ficam cifrados no site. A senha do grupo é conferida neste aparelho e não é enviada a lugar nenhum.</p>' +
+        '<label for="cofre-senha">Senha do grupo</label>' +
+        '<input id="cofre-senha" name="senha" type="password" ' + (PIN ? 'inputmode="numeric" pattern="[0-9]*" autocomplete="off"' : 'autocomplete="current-password"') + ' autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="cofre-dica cofre-erro">' +
+        '<p class="cofre-dica" id="cofre-dica">' + (PIN ? 'Senha numérica de ' + (COMP.digitos || 4) + ' dígitos.' : 'Cinco palavras. Maiúsculas, acentos, espaços ou hífens não fazem diferença.') + '</p>' +
+        '<label class="cofre-check"><input type="checkbox" id="cofre-mostrar">Mostrar a senha</label>' +
+        '<label class="cofre-check"><input type="checkbox" id="cofre-lembrar" checked>Lembrar neste aparelho<small>Em computador compartilhado, desmarque: a liberação vale só até fechar a aba.</small></label>' +
+        '<p class="cofre-erro" id="cofre-erro" role="alert"></p>' +
+        '<div class="cofre-acoes"><button type="submit" class="btn btn-cheio">' + ic('aberto') + 'Desbloquear</button><button type="button" class="btn btn-leve" data-fechar>Cancelar</button></div>' +
+      '</form>' +
+      '<div class="cofre-prog" id="cofre-prog" role="status" aria-live="polite" tabindex="-1" hidden><span class="giro" aria-hidden="true"></span><span id="cofre-prog-txt"></span></div>' +
+      '<div class="cofre-falha" id="cofre-falha" hidden><p class="cofre-erro" id="cofre-falha-txt" role="alert"></p><div class="cofre-acoes"><button type="button" class="btn" id="cofre-de-novo">Tentar de novo</button><button type="button" class="btn btn-leve" data-fechar>Fechar</button></div></div>' +
+      '<div class="cofre-pronto" id="cofre-pronto" hidden><p class="cofre-ok">' + ic('check') + '<span>Comprovante pronto.</span></p>' +
+        '<div class="cofre-acoes"><a class="btn btn-cheio" id="cofre-abrir" target="_blank">' + ic('doc') + 'Abrir o PDF<span class="vh"> (abre em nova aba)</span></a><a class="btn btn-leve" id="cofre-baixar">Baixar o PDF</a></div>' +
+        '<p class="cofre-nota">Decifrado neste aparelho. Se o PDF não abrir no celular, use Baixar.</p></div>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    var abaixo = null; /* fecha ao tocar fora da caixa, mas não ao arrastar uma seleção de dentro para fora */
+    dlg.addEventListener('mousedown', function (ev) { abaixo = ev.target; });
+    dlg.addEventListener('click', function (ev) { if (ev.target.closest('[data-fechar]') || (ev.target === dlg && abaixo === dlg)) { fecharDialogo(); } });
+    dlg.addEventListener('close', aoFechar);
+    $('#cofre-form', dlg).addEventListener('submit', enviarSenha);
+    $('#cofre-mostrar', dlg).addEventListener('change', function () { $('#cofre-senha', dlg).type = this.checked ? 'text' : 'password'; });
+    $('#cofre-de-novo', dlg).addEventListener('click', function () {
+      if (!temCripto()) { fecharDialogo(); return; }
+      if (pedido && cofre.chave) { carregarPdf(pedido); } else { estadoDialogo('senha'); focar($('#cofre-senha', dlg)); }
+    });
+    return dlg;
+  }
+  function dialogoAberto() { return !!dlg && (dlg.open || dlg.hasAttribute('open')); }
+  function estadoDialogo(s, txt) {
+    var d = dialogo();
+    $('#cofre-form', d).hidden = s !== 'senha';
+    $('#cofre-prog', d).hidden = s !== 'prog';
+    $('#cofre-falha', d).hidden = s !== 'falha';
+    $('#cofre-pronto', d).hidden = s !== 'pronto';
+    if (s === 'senha') { $('#cofre-erro', d).textContent = txt || ''; }
+    if (s === 'prog') { $('#cofre-prog-txt', d).textContent = txt || 'Abrindo…'; focar($('#cofre-prog', d)); }
+    if (s === 'falha') { $('#cofre-falha-txt', d).textContent = txt || ''; focar($('#cofre-de-novo', d)); }
+  }
+  function abrirDialogo(origem) {
+    var d = dialogo();
+    dlgOrigem = origem || document.activeElement;
+    dlgCel = origem && origem.closest ? origem.closest('[data-loc], [data-cofre-barra]') : null;
+    if (!dialogoAberto()) {
+      if (typeof d.showModal === 'function') { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } } else { d.setAttribute('open', ''); }
+    }
+    return d;
+  }
+  function fecharDialogo() {
+    if (!dialogoAberto()) { return; }
+    if (typeof dlg.close === 'function') { dlg.close(); } else { dlg.removeAttribute('open'); }
+    aoFechar(); /* não espera o evento "close", que só chega no próximo quadro desenhado */
+  }
+  function aoFechar() {
+    if (dialogoAberto()) { return; } /* o evento "close" chega depois: se a caixa já foi reaberta, não desfaz o novo pedido */
+    var campo = $('#cofre-senha', dlg);
+    campo.value = ''; campo.type = 'password'; $('#cofre-mostrar', dlg).checked = false; $('#cofre-erro', dlg).textContent = '';
+    pedido = null;
+    /* devolve o foco a quem abriu; se o botão sumiu (virou localizador), ao espaço que o continha */
+    var volta = dlgOrigem && document.contains(dlgOrigem) ? dlgOrigem : (dlgCel && document.contains(dlgCel) ? dlgCel : null);
+    dlgOrigem = null; dlgCel = null;
+    focar(volta);
+  }
+  function msgSemCripto() {
+    return location.protocol === 'http:' ? 'Neste endereço sem https:// o navegador desativa a criptografia. Abra o site pelo endereço https://.' : 'Este navegador não oferece a criptografia necessária. Use um navegador atualizado.';
+  }
+  function descreverDoc(chave) {
+    var el = $('#cofre-doc', dlg), x = chave && ARQ[chave];
+    if (!x) { el.hidden = true; el.innerHTML = ''; return; }
+    var t = x.t, a = x.a;
+    el.innerHTML = 'Trecho ' + numTrecho(t) + ' · ' + dCurta(t.data) + ' · ' + esc(t.rotulo) + (t.numero ? ' · ' + esc(t.numero) : '') +
+      '<small>' + esc(a.documento) + ' · ' + (x.varios ? 'reserva de ' : '') + plural(a.pessoas, 'pessoa', 'pessoas') + (a.paginas ? ' · ' + plural(a.paginas, 'página', 'páginas') : '') + '</small>';
+    el.hidden = false;
+  }
+  function pedirPdf(chave, origem) {
+    if (!ARQ[chave]) { return; }
+    var d = abrirDialogo(origem);
+    pedido = chave;
+    descreverDoc(chave);
+    if (!temCripto()) { estadoDialogo('falha', msgSemCripto()); return; }
+    if (cofre.chave) { carregarPdf(chave); } else { estadoDialogo('senha'); focar($('#cofre-senha', d)); }
+  }
+  function pedirDesbloqueio(origem) {
+    if (cofre.chave) { atualizarCofre(); return; }
+    var d = abrirDialogo(origem);
+    pedido = null;
+    descreverDoc(null);
+    if (!temCripto()) { estadoDialogo('falha', msgSemCripto()); return; }
+    estadoDialogo('senha'); focar($('#cofre-senha', d));
+  }
+  function enviarSenha(ev) {
+    ev.preventDefault();
+    var campo = $('#cofre-senha', dlg), senha = campo.value, lembrar = $('#cofre-lembrar', dlg).checked;
+    if (normSenha(senha).length < 3) { estadoDialogo('senha', 'Digite a senha do grupo.'); focar(campo); return; }
+    estadoDialogo('prog', 'Conferindo a senha…');
+    derivar(senha).then(function (raw) {
+      return testarChave(raw).then(function (r) {
+        cofre.chave = r.chave; cofre.locs = r.locs;
+        gravarCofre(raw, lembrar);
+        campo.value = '';
+        atualizarCofre();
+        if (pedido) { carregarPdf(pedido); } else { fecharDialogo(); anunciar('Desbloqueado neste aparelho.'); }
+      }, function () {
+        estadoDialogo('senha', 'Senha incorreta. Confira com o grupo e tente de novo.');
+        focar(campo); try { campo.select(); } catch (e) { /* sem seleção */ }
+      });
+    }).catch(function () { estadoDialogo('senha', 'Não foi possível conferir a senha neste navegador. Tente um navegador atualizado.'); });
+  }
+  function descomprimir(buf) {
+    if (typeof window.DecompressionStream !== 'function' || !window.Blob || !Blob.prototype.stream) { return Promise.reject(new Error('sem-gzip')); }
+    return new Response(new Blob([buf]).stream().pipeThrough(new window.DecompressionStream('gzip'))).arrayBuffer();
+  }
+  function msgFalha(e) {
+    var m = (e && e.message) || '';
+    if (m === 'sem-gzip') { return 'Este navegador é antigo demais para abrir este arquivo. Atualize o navegador ou use outro aparelho.'; }
+    if (m === 'decifrar') { return 'O arquivo não abriu com a senha guardada neste aparelho. Recarregue a página; se continuar, toque em Bloquear e digite a senha de novo.'; }
+    if (m === 'tamanho') { return 'O arquivo chegou incompleto ou desatualizado. Recarregue a página e tente de novo.'; }
+    if (location.protocol === 'file:') { return 'Aberto direto do disco, o navegador não deixa ler os comprovantes. Use o endereço publicado do site ou um servidor local.'; }
+    if (/^http /.test(m) || (e && e.name === 'TypeError')) { return 'Não foi possível baixar o arquivo. Confira a conexão e tente de novo.'; }
+    return 'Não foi possível abrir o arquivo neste navegador.';
+  }
+  function carregarPdf(chave) {
+    var x = ARQ[chave]; if (!x) { return; }
+    var a = x.a, k = cofre.chave;
+    if (cofre.urls[chave]) { pronto(chave); return; }
+    estadoDialogo('prog', 'Baixando o comprovante…');
+    fetch(a.arquivo, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) { throw new Error('http ' + r.status); }
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      if (a.bytes && buf.byteLength !== a.bytes) { throw new Error('tamanho'); }
+      if (pedido === chave && dialogoAberto()) { estadoDialogo('prog', 'Decifrando…'); }
+      return decifrar(k, new Uint8Array(buf), a.chave).then(null, function () { throw new Error('decifrar'); });
+    }).then(function (dados) {
+      return a.gz ? descomprimir(dados) : dados;
+    }).then(function (pdf) {
+      if (String.fromCharCode.apply(null, new Uint8Array(pdf, 0, 5)) !== '%PDF-') { throw new Error('formato'); }
+      if (cofre.chave !== k) { return; } /* bloqueado enquanto baixava */
+      cofre.urls[chave] = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+      if (pedido === chave && dialogoAberto()) { pronto(chave); }
+    }).catch(function (e) {
+      if (pedido === chave && dialogoAberto()) { estadoDialogo('falha', msgFalha(e)); }
+    });
+  }
+  function pronto(chave) {
+    var x = ARQ[chave], url = cofre.urls[chave], abrir = $('#cofre-abrir', dlg), baixar = $('#cofre-baixar', dlg);
+    abrir.href = url; baixar.href = url; baixar.setAttribute('download', x.a.nome + '.pdf');
+    estadoDialogo('pronto');
+    focar(abrir);
+  }
+  function bloquearCofre() {
+    cofre.chave = null; cofre.locs = null;
+    Object.keys(cofre.urls).forEach(function (k) { try { URL.revokeObjectURL(cofre.urls[k]); } catch (e) { /* já liberado */ } });
+    cofre.urls = {};
+    esquecerCofre();
+    atualizarCofre();
+    focar($('[data-cofre-barra] [data-cofre]'));
+    anunciar('Bloqueado neste aparelho. A senha será pedida de novo.');
+  }
+  function iniciarCofre() {
+    if (!COMP) { return; }
+    atualizarCofre();
+    if (!temCripto()) { return; }
+    var o = lerCofre(), raw = null;
+    if (!o) { return; }
+    try { raw = b64Bytes(o.k); } catch (e) { esquecerCofre(); return; }
+    testarChave(raw).then(function (r) { cofre.chave = r.chave; cofre.locs = r.locs; atualizarCofre(); }, function () { esquecerCofre(); });
+  }
+
+  /* ======================================================================
      10. Partida
      ====================================================================== */
   var contextoDia = null;
@@ -7284,7 +8041,7 @@ window.VIAGEM = {
   var copyStatus=document.createElement('div');copyStatus.className='status-copia nao-imprime';copyStatus.setAttribute('role','status');copyStatus.setAttribute('aria-live','polite');copyStatus.hidden=true;document.body.appendChild(copyStatus);
   document.addEventListener('click',function(ev){var b=ev.target.closest('.copiar-link');if(!b)return;var url=location.href.split('#')[0]+'#'+b.dataset.link;function done(ok){copyStatus.textContent=ok?'Link copiado.':'Copie o link na barra de endereços.';copyStatus.hidden=false;setTimeout(function(){copyStatus.hidden=true;},2600);}function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();done(ok);}if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(url).then(function(){done(true);},fallback);}else fallback();});
 
-  aplicarTema(); aplicarRoteiro(); aplicarAtracoes(); aplicarVoos();
+  aplicarTema(); aplicarRoteiro(); aplicarAtracoes(); aplicarVoos(); iniciarCofre();
   medirTopo(); rota(); medirTopo();
   /* quando as fontes terminam de carregar o texto muda de altura: reposiciona o item aberto por link direto */
   function reposicionar() { medirTopo(); if (alvoEl && Date.now() - t0 < 6000 && location.hash) { alvoEl.scrollIntoView({ block: 'start' }); } }
