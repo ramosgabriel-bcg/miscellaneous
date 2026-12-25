@@ -404,6 +404,21 @@ h3.sec{font-size:clamp(1.25rem,3vw,1.55rem);font-weight:750;margin:0 0 12px}
 .traslados{list-style:none;display:grid;gap:8px;font:500 .88rem/1.35 var(--f-tit)}
 .traslados li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
 .traslados .tt{font-weight:650}
+/* v16 | vouchers dos traslados: dados da coleta, botão do PDF e número da reserva */
+.tl-det{flex:1 0 100%;display:grid;gap:4px;margin:2px 0 0;padding:2px 0 2px 12px;border-left:2px solid var(--linha-2);font-weight:500}
+.tl-det>div{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:8px}
+.tl-det dt{font-size:.76rem;font-weight:650;color:var(--tinta-2);padding-top:.12em}
+.tl-det dd{margin:0}
+.tl-aviso{flex:1 0 100%;margin:0;display:flex;gap:7px;align-items:flex-start;padding:7px 10px;border:1px solid var(--alerta);border-radius:10px;background:var(--alerta-f);font-weight:600}
+.tl-aviso .ic{flex:none;margin-top:.1em;color:var(--alerta)}
+.tl-doc{flex:1 0 100%;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-weight:600;color:var(--tinta-2)}
+.tl-doc .pdf-mini{margin:0}
+.tl-res{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.tl-res .loc{display:inline-block;color:var(--tinta)}
+.bil-tras{list-style:none;display:grid;gap:6px;margin:2px 0 0;padding:8px 0 0;border-top:1px dashed var(--linha-2);font-size:.86rem;font-weight:500;color:var(--tinta-2)}
+.bil-tras li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+.bil-tras .tt{font-weight:650;color:var(--tinta)}
+.bil-tras .pdf-mini{margin:0}
 
 .hoteis{list-style:none;display:grid;gap:16px;margin-top:18px}
 .hotel{background:var(--folha);border:1px solid var(--linha-2);border-top:4px solid var(--p);border-radius:6px 6px 14px 14px;padding:16px 16px 16px;box-shadow:var(--sombra);display:grid;gap:12px}
@@ -712,6 +727,15 @@ summary{font-family:var(--f-tit);font-weight:650;cursor:pointer;line-height:1.4;
 .tv-n{font-weight:800;color:var(--tinta-2)}
 .tv-data,.tv-voo,.tv-hora{white-space:nowrap}
 .tv-nao{font-size:.8rem;color:var(--tinta-2)}
+/* v16 | resumo dos transfers: a mesma tabela, com o trajeto em mais de uma linha */
+.resumo-transfers{margin-top:-6px}
+.tab-transf .tv-trecho a{white-space:normal}
+.tab-transf td small{display:block;margin-top:1px;font-size:.76rem;font-weight:500;line-height:1.3;color:var(--tinta-2)}
+@media print,screen and (min-width:960px){
+  .tab-transf .tv-trecho{width:28%}
+  .tab-transf .tt-col{width:22%}
+  .tab-transf .tt-vei{width:17%}
+}
 .loc{display:block;white-space:nowrap;line-height:1.5}
 .loc b{font:750 .92rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em}
 .loc small{font-size:.76rem;color:var(--tinta-2)}
@@ -741,6 +765,14 @@ summary{font-family:var(--f-tit);font-weight:650;cursor:pointer;line-height:1.4;
   .tab-voos td::before{content:attr(data-rot);display:block;font-size:.68rem;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-3);margin-bottom:2px}
   .tab-voos .col-loc,.tab-voos .col-pdf{grid-column:1/-1}
   .tab-voos .col-loc{padding-top:10px;border-top:1px solid var(--linha)}
+  .tab-transf tr{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .tab-transf .tv-trecho{grid-column:1;font-size:1rem}
+  .tab-transf .tt-sit{grid-column:2;grid-row:1;justify-self:end}
+  .tab-transf .tt-sit::before{display:none}
+  .tab-transf .tt-col{grid-column:1/-1}
+  .tab-transf .tt-vei,.tab-transf .sem{display:none}
+  .tab-transf .col-loc{grid-column:1}
+  .tab-transf .col-pdf{grid-column:2;padding-top:10px;border-top:1px solid var(--linha)}
 }
 @media screen and (min-width:640px) and (max-width:959px){.tab-voos tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .doc-bloco{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--linha)}
@@ -790,8 +822,9 @@ dialog.cofre::backdrop{background:rgba(12,15,22,.58)}
   .tab-voos{font-size:7.6pt}
   .tab-voos th,.tab-voos td{padding:3pt 4pt}
   .tab-voos thead th{font-size:6.6pt}
-  .col-pdf,.cofre-barra,.doc-btns,.loc-trava,dialog.cofre{display:none !important}
-  html:not(.cofre-aberto) .doc-bloco{display:none}
+  .col-pdf,.cofre-barra,.doc-btns,.loc-trava,.tl-doc .pdf-mini,.bil-tras .pdf-mini,dialog.cofre{display:none !important}
+  html:not(.cofre-aberto) .doc-bloco,html:not(.cofre-aberto) .tl-doc{display:none}
+  .tl-aviso{border:1px solid #000;background:none}
   .resumo-voos{break-inside:avoid;margin-bottom:12pt}
 }
 
@@ -875,7 +908,7 @@ window.VIAGEM = {
   "meta": {
     "titulo": "Viagem Indochina",
     "descricao": "Templos, cidades e paisagens em quatro países: Bangkok e o norte da Tailândia, o Mekong em Luang Prabang, Angkor, Hanói e a costa do Vietnã. No fim, dias de mar em Phuket e a despedida em Bangkok.",
-    "atualizadoEm": "2026-12-24",
+    "atualizadoEm": "2026-12-25",
     "fonteDados": "Planejamento do grupo, reservas confirmadas e comprovantes das companhias aéreas",
     "grupo": "9 viajantes até 08/01; 10 a partir de 09/01, em Hanói",
     "origem": {
@@ -928,19 +961,22 @@ window.VIAGEM = {
     "atencao": [
       "**31/12, Réveillon:** traslado para a festa; traje branco, sem bebida alcoólica e cerca de 12 °C à noite. [Ver o dia](#dia-7).",
       "**05/01:** voo às 09:25 com conexão de 5h20 em Bangkok Don Mueang (DMK) e pouso em Siem Reap às 17:10. Confirmar trânsito, imigração e bagagem. [Ver voo](#trecho-04).",
-      "**Bagagem na AirAsia (30/12, 05/01 e 21/01):** as reservas têm só 7 kg de mão por pessoa. Quem for despachar mala precisa comprar a franquia antes, no app ou no site da AirAsia. [Ver bagagem](#voos-bagagem).",
-      "**14/01:** transfer turístico contratado, com saída às 07:00. Confirmar a coleta e negociar o desembarque no hotel de Hoi An. [Ver programa](#trecho-08).",
+      "**Bagagem na AirAsia (30/12, 05/01 e 21/01) e na VietJet (08/01):** as reservas têm só 7 kg de mão por pessoa, sem mala despachada. Quem for despachar precisa comprar a franquia antes, no app ou no site da companhia. [Ver bagagem](#voos-bagagem).",
+      "**14/01:** o voucher do transfer Hue → Hoi An marca o início às **07:30**, para 10 pessoas. **A coleta ainda precisa ser combinada direto com a Connect Travel**, com o hotel de saída e o de chegada. [Ver programa](#trecho-08).",
       "**Phuket, 18 a 20/01:** a ordem dos passeios mudou. James Bond Island em 18/01, ilhas Similan em 19/01 e Phi Phi em 20/01; **Phi Phi ainda precisa ser contratado**. [Ver os dias](#dia-25).",
-      "**Traslados ainda a contratar:** Luang Prabang (chegada em 03/01 e saída em 05/01), saída de Siem Reap (08/01), Hanói e Hue (13/01), Hoi An → Danang (17/01) e saída de Phuket (21/01). [Ver voos e transfers](#voos).",
+      "**21/01, chegada a Bangkok:** o traslado do aeroporto ao hotel está reservado para as 11:25, mas **sem o número do voo**. Incluir o FD4125 na reserva do Booking.com (“Add flight tracking”) para o motorista acompanhar atrasos. [Ver o traslado](#trecho-10).",
+      "**Traslados ainda a contratar:** saída de Luang Prabang (05/01), saída de Siem Reap (08/01), Hanói e Hue (13/01) e Hoi An → Danang (17/01). Sem definição: a ida ao aeroporto em Bangkok (30/12) e em Chiang Mai (03/01). [Ver o resumo dos transfers](#voos-transfers).",
       "**Documentos de entrada:** vistos, formulários e regras de visita mudam; confira cada país antes de embarcar. [Orientações](#orient-documentos)."
     ],
     "notasTransporte": [
-      "**Traslados de aeroporto:** há traslado contratado nas chegadas a Bangkok (26/12), Chiang Mai (30/12), Siem Reap (05/01, já pago), Hanói (08/01) e Phuket (17/01). **Ainda a contratar:** chegada e saída de Luang Prabang (03 e 05/01), saída de Siem Reap (08/01), Hanói e Hue (13/01), Hoi An → Danang (17/01) e saída de Phuket (21/01). O status de cada um está no trecho correspondente.",
+      "**Traslados de aeroporto:** há traslado contratado nas chegadas a Bangkok (26/12), Chiang Mai (30/12), Luang Prabang (03/01), Siem Reap (05/01, já pago), Hanói (08/01), Phuket (17/01) e Bangkok (21/01), e nas idas ao aeroporto em Phuket (21/01) e em Bangkok (23/01). **Ainda a contratar:** saída de Luang Prabang (05/01), saída de Siem Reap (08/01), Hanói e Hue (13/01) e Hoi An → Danang (17/01). O [resumo dos transfers](#voos-transfers) mostra todos, com a coleta e o voucher de cada um.",
+      "**Nas chegadas com voucher**, o motorista acompanha o voo e espera até 45 min depois do pouso; a exceção é a chegada a Bangkok em 21/01, cuja reserva ainda está sem o número do voo. O contato é pelo telefone de quem fez a reserva: esse celular precisa estar ligado e com internet ao pousar. O ponto de encontro de cada aeroporto está no trecho e no voucher.",
+      "Os vouchers mostram as reservas como confirmadas e informam a lotação do veículo (9 ou 10 passageiros, o tamanho do grupo), mas **não o espaço para malas nem se o serviço já foi pago**. Vale confirmar com o fornecedor que cabem as malas de todos. Nos traslados de aeroporto, o cancelamento é gratuito até 24 h antes da coleta.",
       "Em 09/01 há ainda o traslado de chegada do décimo viajante, do aeroporto de Hanói ao hotel, também a definir.",
       "Números de voo, horários, terminais e bagagem vêm dos comprovantes das companhias; a data de cada documento aparece em **Comprovação**, nos detalhes de cada trecho. O que o comprovante não mostra aparece como não informado. Na véspera de cada voo, confira o horário no app da companhia.",
-      "Os PDFs dos comprovantes e os localizadores ficam protegidos pela **senha do grupo**: use os botões **PDF** no resumo abaixo ou em cada trecho."
+      "Os PDFs dos comprovantes de voo e dos vouchers dos transfers, com os localizadores e os números de reserva, ficam protegidos pela **senha do grupo**: use os botões **PDF** nos resumos abaixo ou em cada trecho."
     ],
-    "versao": 15,
+    "versao": 16,
     "capa": "bkk-watpho",
     "aeroportos": {
       "GIG": {
@@ -1470,7 +1506,7 @@ window.VIAGEM = {
       "notas": [
         "Chegada às 21:20: é uma noite só para descanso. Vale avisar o hotel da chegada tardia.",
         "O aeroporto de Hue (Phu Bai) fica a cerca de 15 km do hotel.",
-        "Na manhã de 14/01 o transfer para Hoi An sai às 07:00: check-out bem cedo; combinar o café da manhã com o hotel."
+        "Na manhã de 14/01 o transfer para Hoi An começa às 07:30, pelo voucher: check-out cedo; combinar o café da manhã com o hotel e a coleta com a Connect Travel."
       ],
       "link": {
         "tipo": "listagem",
@@ -1532,7 +1568,7 @@ window.VIAGEM = {
       "descricao": "Resort na Taina Road, em Karon, a menos de 10 minutos a pé das praias de Karon e de Kata. Listagens públicas descrevem piscina e spa.",
       "notas": [
         "O aeroporto de Phuket fica a cerca de 45 km: perto de 1h de estrada (estimativa).",
-        "Em 21/01 o voo é às 10:00: a saída do hotel é bem cedo.",
+        "Em 21/01 o voo é às 10:00: o traslado contratado sai do hotel às **07:00**.",
         "Em 17/01 o pouso em Phuket é às 17:50; com imigração e cerca de 1h de estrada, o check-in fica para a noite (estimativa)."
       ],
       "link": {
@@ -1557,7 +1593,8 @@ window.VIAGEM = {
       ],
       "descricao": "Hotel grande na Ratchadamri Road, na região de Ratchaprasong, em frente ao CentralWorld. Fica a poucos minutos a pé do mercado de Pratunam e do Platinum Fashion Mall e a menos de 10 da estação Chit Lom (BTS). O Iconsiam, citado nas compras, fica à beira do rio, a alguns quilômetros.",
       "notas": [
-        "Check-out em 23/01: o planejamento indica 11h e as listagens públicas, 12h. Confirmar na reserva."
+        "Check-out em 23/01: o planejamento indica 11h e as listagens públicas, 12h. Confirmar na reserva.",
+        "Em 23/01 o traslado contratado para o aeroporto sai do hotel às **16:30**."
       ],
       "link": {
         "tipo": "listagem",
@@ -1708,7 +1745,13 @@ window.VIAGEM = {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Chiang Mai → The Empress Hotel",
           "status": "Contratado",
-          "nota": "Traslado contratado, direto ao hotel. As anotações do grupo trazem um “reserva?” ao lado: conferir o voucher."
+          "nota": "Reserva confirmada no Booking.com, direto ao hotel.",
+          "coleta": "No pouso do FD3443 (11:00)",
+          "espera": "O motorista acompanha o voo e espera até 45 min depois do pouso",
+          "encontro": "Ligar o celular e conectar ao Wi-Fi do aeroporto. Com as malas, seguir para o desembarque e andar até o portão de saída 3 (Exit Gate 3): o motorista espera em frente a ele, dentro do aeroporto.",
+          "veiculo": "Van grande, até 9 passageiros",
+          "fornecedor": "Transferz, pelo Booking.com",
+          "percurso": "cerca de 17 min"
         }
       ],
       "segmentos": [
@@ -1789,8 +1832,14 @@ window.VIAGEM = {
         {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Luang Prabang → La Palm",
-          "status": "A contratar",
-          "nota": "Sem traslado contratado: táxi ou van no aeroporto, ou pedir ao hotel."
+          "status": "Contratado",
+          "nota": "Reserva confirmada no Booking.com, direto ao hotel.",
+          "coleta": "No pouso do QV636 (15:45)",
+          "espera": "O motorista acompanha o voo e espera até 45 min depois do pouso",
+          "encontro": "Com as malas, seguir para o saguão principal de desembarque, com o celular ligado: o motorista liga ou manda mensagem depois do pouso. Sem contato em alguns minutos, procurá-lo pelos dados da reserva (no PDF).",
+          "veiculo": "Micro-ônibus, até 9 passageiros",
+          "fornecedor": "E-Life Limo, pelo Booking.com",
+          "percurso": "cerca de 11 min"
         }
       ],
       "segmentos": [
@@ -1877,7 +1926,13 @@ window.VIAGEM = {
           "momento": "Chegada",
           "trajeto": "Siem Reap-Angkor (SAI) → The Jungle",
           "status": "Pago",
-          "nota": "Traslado já pago. Cerca de 1h de estrada (estimativa)."
+          "nota": "Traslado já pago, pelo planejamento do grupo; o voucher mostra a reserva confirmada.",
+          "coleta": "No pouso do FD614 (17:10)",
+          "espera": "O motorista acompanha o voo e espera até 45 min depois do pouso",
+          "encontro": "Com as malas, seguir para o saguão principal de desembarque, com o celular ligado: o motorista liga ou manda mensagem depois do pouso. Sem contato em alguns minutos, procurá-lo pelos dados da reserva (no PDF).",
+          "veiculo": "Micro-ônibus, até 9 passageiros",
+          "fornecedor": "E-Life Limo, pelo Booking.com",
+          "percurso": "cerca de 1h (62 min)"
         }
       ],
       "segmentos": [
@@ -1971,9 +2026,12 @@ window.VIAGEM = {
       "status": "Pago",
       "notas": [
         "Voo à noite, o que deixa a manhã livre em Siem Reap.",
-        "Entrada no Vietnã: e-visa aprovado antes do embarque. Veja [Orientações gerais](#orient-documentos)."
+        "Entrada no Vietnã: e-visa aprovado antes do embarque. Veja [Orientações gerais](#orient-documentos).",
+        "Bilhete flexível, pelo Booking.com: dá para mudar a data ou o horário até 24 h antes da partida, pagando só a diferença de tarifa, se houver."
       ],
-      "alertas": [],
+      "alertas": [
+        "**Bagagem:** a reserva inclui só **1 mala de mão de até 7 kg por pessoa**, sem item pessoal e sem mala despachada. Quem for despachar precisa comprar a franquia antes, com a VietJet."
+      ],
       "traslados": [
         {
           "momento": "Saída",
@@ -1985,7 +2043,13 @@ window.VIAGEM = {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Hanói (Noi Bai) → Le Premier Hotel",
           "status": "Contratado",
-          "nota": "Traslado contratado até o hotel."
+          "nota": "Reserva confirmada no Booking.com, direto ao hotel.",
+          "coleta": "No pouso do VJ914 (20:50)",
+          "espera": "O motorista acompanha o voo e espera até 45 min depois do pouso",
+          "encontro": "Conectar o celular à rede ou ao Wi-Fi do aeroporto logo depois do pouso. Passadas a imigração, a alfândega e a esteira, sair do prédio e ir até a coluna 4 do térreo (placa “04 1F”). Procurar a placa com o nome da reserva: o recepcionista chama o motorista, que pode levar de 10 a 20 min para chegar.",
+          "veiculo": "Micro-ônibus, até 9 passageiros",
+          "fornecedor": "E-Life Limo, pelo Booking.com",
+          "percurso": "cerca de 47 min"
         }
       ],
       "segmentos": [
@@ -2012,7 +2076,7 @@ window.VIAGEM = {
       ],
       "conexoes": [],
       "evidencia": {
-        "documento": "Itinerário VietJet, gerado em 24/12/2026 (tarifa Eco1)",
+        "documento": "Itinerário VietJet, gerado em 24/12/2026 (tarifa Eco1), e detalhes da reserva no Booking.com, de 25/12/2026",
         "escopo": "9 viajantes",
         "situacao": "Reserva confirmada e paga",
         "pagamento": "Pago",
@@ -2020,9 +2084,9 @@ window.VIAGEM = {
         "fonte": null
       },
       "bagagem": {
-        "mao": "Não informada no itinerário",
-        "despachada": "Não informada no itinerário",
-        "escopo": "Conferir a franquia da tarifa Eco1 no app ou no site da VietJet."
+        "mao": "1 mala de mão por pessoa, de até 7 kg (23 × 36 × 56 cm). Item pessoal não incluído.",
+        "despachada": "Nenhuma na reserva. Para despachar mala, comprar a franquia antes, com a VietJet.",
+        "escopo": "Por pessoa, conforme os detalhes da reserva no Booking.com (25/12/2026)."
       }
     },
     {
@@ -2165,14 +2229,15 @@ window.VIAGEM = {
       "grupo": "10 viajantes",
       "status": "Reservado",
       "notas": [
-        "Transfer já contratado para 14/01. Saída anotada pelo grupo: **07:00**.",
-        "*Horários abaixo são referências do site do operador, não os horários confirmados da nossa coleta.",
-        "Confirmar local de coleta, modalidade privativa ou compartilhada e capacidade para 10 pessoas com malas. **Negociar o desembarque no Hoi An Historic Hotel.**",
-        "A descrição pública exclui o ingresso das Montanhas de Mármore; conferir a opção adquirida.",
+        "Transfer contratado para 14/01, para **10 adultos**, com guia em inglês. O voucher marca o início às **07:30**; as anotações do grupo falavam em 07:00.",
+        "*Os horários das paradas são referências do site do operador, não horários confirmados. Só o início às 07:30 vem do voucher.",
+        "**Combinar a coleta direto com a Connect Travel:** na reserva ficou marcado que o grupo falaria depois com o fornecedor. Informar o hotel de Hue (The Orchid Premium) e o de Hoi An (Hoi An Historic Hotel): o voucher inclui busca e desembarque em hotel.",
+        "**Inclui:** carro com ar-condicionado, guia em inglês, busca e desembarque em hotel, lanche, água, seguro de viagem doméstico e as atividades do roteiro. **Não inclui:** ingresso das Montanhas de Mármore, gorjetas, despesas pessoais e outras refeições e bebidas.",
+        "O voucher não informa o tipo de veículo nem o espaço para malas, e não diz se o serviço é privativo: confirmar com o operador que cabem 10 pessoas com bagagem.",
         "Torre Cham de Phu Dien: a descrição de uma foto pública de agosto de 2024 informa que o sítio estava fechado à visitação. Confirmar com o operador o que a parada inclui."
       ],
       "traslados": [],
-      "horarioReferencia": "Coleta às 07:00, pelas anotações do grupo (referência pública: 07:30-08:00*)",
+      "horarioReferencia": "Início às 07:30, pelo voucher; coleta a combinar com a Connect Travel",
       "alertas": [
         "Cidadela e túmulos de Hue, Ponte do Dragão, Mercado Han, Museu Cham e Golden Bridge não estão incluídos no programa-base."
       ],
@@ -2181,9 +2246,9 @@ window.VIAGEM = {
       "fonteData": "2026-11-15",
       "programa": [
         {
-          "hora": "07:30-08:00*",
+          "hora": "07:30",
           "titulo": "Coleta em Hue",
-          "texto": "Check-out e encontro com o operador. Local e hora do grupo a confirmar."
+          "texto": "Check-out e encontro com o operador. O voucher marca 07:30; o local é combinado direto com a Connect Travel."
         },
         {
           "hora": "Primeira parada*",
@@ -2212,7 +2277,7 @@ window.VIAGEM = {
         {
           "hora": "14:00*",
           "titulo": "Montanhas de Mármore",
-          "texto": "Conferir ingresso e eventuais adicionais no voucher.",
+          "texto": "Ingresso não incluído no voucher: é pago à parte.",
           "imagem": "tr-marmore"
         },
         {
@@ -2220,7 +2285,9 @@ window.VIAGEM = {
           "titulo": "Chegada a Hoi An",
           "texto": "Check-in, descanso e noite livre."
         }
-      ]
+      ],
+      "veiculo": "Veículo com ar-condicionado e guia em inglês; tipo e espaço para malas não informados",
+      "fornecedor": "Connect Travel, pelo Booking.com"
     },
     {
       "id": "trecho-09",
@@ -2266,7 +2333,13 @@ window.VIAGEM = {
           "momento": "Chegada",
           "trajeto": "Aeroporto de Phuket → Aurico Kata Resort",
           "status": "Contratado",
-          "nota": "Traslado contratado até o hotel. Cerca de 1h de estrada (estimativa)."
+          "nota": "Reserva confirmada no Booking.com, direto ao hotel; a volta ao aeroporto, em 21/01, está na mesma reserva.",
+          "coleta": "No pouso do VN621 (17:50)",
+          "espera": "O motorista acompanha o voo e espera até 45 min depois do pouso",
+          "encontro": "Coleta na calçada do desembarque. Conectar o celular logo depois do pouso; passadas a imigração, a alfândega e a esteira, falar com o motorista e dizer o número da porta de saída em que o grupo está. Ele pode levar de 10 a 20 min para chegar.",
+          "veiculo": "Micro-ônibus, até 10 passageiros",
+          "fornecedor": "E-Life Limo, pelo Booking.com",
+          "percurso": "cerca de 1h05 (64 min)"
         }
       ],
       "segmentos": [
@@ -2362,7 +2435,7 @@ window.VIAGEM = {
       "grupo": "10 viajantes",
       "status": "Pago",
       "notas": [
-        "Com voo às 10:00 e cerca de 1h de estrada até o aeroporto, a saída do hotel é bem cedo.",
+        "Com voo às 10:00 e cerca de 1h de estrada até o aeroporto, o traslado contratado sai do hotel às **07:00**.",
         "Um único voo para os 10 viajantes, em duas reservas (6 + 4)."
       ],
       "alertas": [],
@@ -2370,14 +2443,27 @@ window.VIAGEM = {
         {
           "momento": "Saída",
           "trajeto": "Aurico Kata Resort → aeroporto de Phuket",
-          "status": "A contratar",
-          "nota": "Ainda sem traslado. Cerca de 1h de estrada (estimativa)."
+          "status": "Contratado",
+          "nota": "Reserva confirmada no Booking.com: é a volta do traslado de chegada a Phuket. Chegada prevista ao aeroporto às 08:02.",
+          "coleta": "Às 07:00, no hotel",
+          "espera": "O motorista espera 15 min",
+          "encontro": "Estar pronto com antecedência, com as malas, do lado de fora do hotel.",
+          "veiculo": "Micro-ônibus, até 10 passageiros",
+          "fornecedor": "E-Life Limo, pelo Booking.com",
+          "percurso": "cerca de 1h (62 min)"
         },
         {
           "momento": "Chegada",
           "trajeto": "Suvarnabhumi (BKK) → Moxy Bangkok Ratchaprasong",
-          "status": "A definir",
-          "nota": "Não aparece nas anotações do grupo: confirmar."
+          "status": "Contratado",
+          "nota": "Reserva confirmada no Booking.com, direto ao hotel; a ida ao aeroporto, em 23/01, está na mesma reserva.",
+          "coleta": "Às 11:25, horário previsto do pouso do FD4125",
+          "espera": "Reserva ainda sem acompanhamento do voo",
+          "encontro": "Com as malas, seguir para o saguão principal de desembarque, com o celular ligado: o motorista liga ou manda mensagem depois do pouso. Sem contato em alguns minutos, procurá-lo pelos dados da reserva (no PDF).",
+          "veiculo": "Micro-ônibus, até 10 passageiros",
+          "fornecedor": "E-Life Limo, pelo Booking.com",
+          "percurso": "cerca de 37 min",
+          "aviso": "Falta incluir o voo FD4125 na reserva (“Add flight tracking”, no Booking.com). Com o voo informado, o motorista acompanha atrasos e espera 45 min depois do pouso; hoje a coleta está marcada para as 11:25, o horário previsto do pouso."
         }
       ],
       "segmentos": [
@@ -2453,8 +2539,14 @@ window.VIAGEM = {
         {
           "momento": "Saída",
           "trajeto": "Moxy Bangkok Ratchaprasong → Suvarnabhumi (BKK)",
-          "status": "A definir",
-          "nota": "Não aparece nas anotações do grupo: confirmar."
+          "status": "Contratado",
+          "nota": "Reserva confirmada no Booking.com: é a volta do traslado de chegada a Bangkok. Chegada prevista ao aeroporto às 17:04.",
+          "coleta": "Às 16:30, no hotel",
+          "espera": "O motorista espera 15 min",
+          "encontro": "Estar pronto com antecedência, com as malas, na saída do hotel.",
+          "veiculo": "Micro-ônibus, até 10 passageiros",
+          "fornecedor": "E-Life Limo, pelo Booking.com",
+          "percurso": "cerca de 34 min"
         }
       ],
       "segmentos": [
@@ -2647,7 +2739,7 @@ window.VIAGEM = {
       "porQue": "O dia da partida cai em um sábado, quando o mercado abre.",
       "esperar": "Corredores estreitos, calor e muita gente. Dá para passar horas.",
       "pratico": [
-        "Opcional antes do voo BKK 20:45. Coordenar malas, check-out e traslado; não há coleta confirmada."
+        "Opcional antes do voo BKK 20:45. Coordenar malas e check-out: o traslado contratado sai do hotel às 16:30."
       ],
       "imagens": []
     },
@@ -3176,7 +3268,7 @@ window.VIAGEM = {
       "duracao": "Aproximadamente 8h",
       "duracaoTipo": "referencia",
       "pratico": [
-        "Saída às 07:00, pelas anotações do grupo; os horários públicos do operador são só referência.",
+        "Início às 07:30, pelo voucher; a coleta é combinada direto com a Connect Travel. Os horários das paradas são referência pública do operador.",
         "As visitas antigas de Hue e o city tour de Da Nang não estão incluídos.",
         "A foto da Ponte do Dragão é apenas contexto regional, não prova de uma parada."
       ],
@@ -4000,7 +4092,7 @@ window.VIAGEM = {
       "atr": "atr-chatuchak",
       "papel": "opcional",
       "status": "Livre",
-      "nota": "Opcional; voo de Bangkok às 20:45. Reservar margem para bagagem e traslado."
+      "nota": "Opcional; voo de Bangkok às 20:45 e traslado saindo do hotel às 16:30. Reservar margem para as malas."
     }
   ],
   "dias": [
@@ -4169,7 +4261,7 @@ window.VIAGEM = {
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Check-out, traslado ao aeroporto e voo **Bangkok → Chiang Mai**, das **09:45** às **11:00**. Na chegada, **traslado contratado** até o [The Empress Hotel](#hotel-chiang-mai)."
+          "texto": "Check-out, traslado ao aeroporto e voo **Bangkok → Chiang Mai**, das **09:45** às **11:00**. Na chegada, **traslado contratado** até o [The Empress Hotel](#hotel-chiang-mai): o motorista espera em frente ao **portão de saída 3**, dentro do aeroporto."
         },
         {
           "rotulo": "Tarde",
@@ -4186,7 +4278,6 @@ window.VIAGEM = {
       ],
       "pendencias": [
         "Tarde: decidir entre a cidade velha e o Doi Suthep. Nada reservado.",
-        "Traslado de chegada contratado, mas as anotações do grupo trazem um “reserva?” ao lado: conferir o voucher antes do voo.",
         "Traslado do hotel ao aeroporto, em Bangkok: não aparece nas anotações do grupo; confirmar."
       ],
       "foto": "cm-suthep1"
@@ -4312,7 +4403,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Tarde",
-          "texto": "Voo **Chiang Mai → Luang Prabang**, das **14:55** às **15:45**. Check-in."
+          "texto": "Voo **Chiang Mai → Luang Prabang**, das **14:55** às **15:45**. **Traslado contratado** até o [La Palm](#hotel-luang-prabang), a cerca de 11 min, e check-in."
         },
         {
           "rotulo": "Noite",
@@ -4323,7 +4414,6 @@ window.VIAGEM = {
         "Entrada no Laos: visto e formulário digital de imigração. Veja [Orientações gerais](#orient-documentos)."
       ],
       "pendencias": [
-        "Chegada a Luang Prabang: **sem traslado contratado**. Pegar táxi ou van no aeroporto, ou pedir ao hotel.",
         "Traslado do hotel ao aeroporto de Chiang Mai: não aparece nas anotações do grupo; confirmar."
       ],
       "foto": "lp-city"
@@ -4384,7 +4474,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Noite",
-          "texto": "Imigração, **traslado já pago** (cerca de 1h de estrada) e check-in. Jantar na região da [**Pub Street**](#atr-pub-street) e do Old Market, se houver disposição."
+          "texto": "Imigração, malas e **traslado já pago** até o [The Jungle](#hotel-siem-reap), a cerca de 1h de estrada: no saguão de desembarque, o motorista faz contato pelo celular. Check-in e jantar na região da [**Pub Street**](#atr-pub-street) e do Old Market, se houver disposição."
         }
       ],
       "notas": [
@@ -4486,7 +4576,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Noite",
-          "texto": "Voo **Siem Reap → Hanói**, das **19:05** às **20:50**. Em Hanói, **traslado contratado** até o hotel e check-in."
+          "texto": "Voo **Siem Reap → Hanói**, das **19:05** às **20:50**. Em Hanói, **traslado contratado** até o hotel, a cerca de 47 min: o ponto de encontro fica fora do terminal, na **coluna 4** do térreo. Check-in."
         }
       ],
       "notas": [
@@ -4498,7 +4588,8 @@ window.VIAGEM = {
       "pendencias": [
         "**Traslado ao aeroporto de Siem Reap: a contratar.** É cerca de 1h de estrada.",
         "Negociar o guarda-volumes com o hotel de Siem Reap: o voo é só à noite.",
-        "Decidir o programa da manhã: Museu Nacional ou Tonlé Sap."
+        "Decidir o programa da manhã: Museu Nacional ou Tonlé Sap.",
+        "Bagagem no voo da VietJet: a reserva inclui só 1 mala de mão de até 7 kg por pessoa. Quem for despachar precisa comprar a franquia antes."
       ]
     },
     {
@@ -4671,16 +4762,16 @@ window.VIAGEM = {
       "n": 21,
       "data": "2027-01-14",
       "local": "Hue → Hoi An",
-      "curto": "Transfer contratado, saída às 07:00: rota costeira via Hai Van e Montanhas de Mármore",
+      "curto": "Transfer contratado, início às 07:30: rota costeira via Hai Van e Montanhas de Mármore",
       "titulo": "Pela costa: de Hue a Hoi An",
-      "resumo": "O programa do dia é o transfer turístico já contratado, com saída às 07:00. Entre Hue e Hoi An, a rota combina uma torre Cham, o cemitério An Bang, lagoa, praia, estrada de montanha e Montanhas de Mármore.",
+      "resumo": "O programa do dia é o transfer turístico já contratado, com início às 07:30 pelo voucher. Entre Hue e Hoi An, a rota combina uma torre Cham, o cemitério An Bang, lagoa, praia, estrada de montanha e Montanhas de Mármore.",
       "etiquetas": [
         "estrada"
       ],
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Check-out no [The Orchid Premium](#hotel-hue) e saída às **07:00** com o [transfer contratado](#trecho-08). É o horário anotado pelo grupo; o programa público do operador fala em coleta entre 07:30 e 08:00. Torre Cham/Phu Dien e cemitério An Bang no programa-base."
+          "texto": "Check-out no [The Orchid Premium](#hotel-hue) e início do [transfer contratado](#trecho-08) às **07:30**, pelo voucher. As anotações do grupo falavam em 07:00: vale o horário que a Connect Travel confirmar ao combinar a coleta. Torre Cham/Phu Dien e cemitério An Bang no programa-base."
         },
         {
           "rotulo": "Pelo caminho",
@@ -4688,7 +4779,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Chegada",
-          "texto": "Referência pública: **15:30-16:00** em Hoi An; não é horário confirmado. Desembarque no [Hoi An Historic Hotel](#hotel-hoi-an), **a negociar com o operador**, check-in, descanso e noite livre. Alfaiataria é opcional."
+          "texto": "Referência pública: **15:30-16:00** em Hoi An; não é horário confirmado. O voucher inclui o desembarque em hotel: informar o [Hoi An Historic Hotel](#hotel-hoi-an) ao combinar a coleta. Check-in, descanso e noite livre. Alfaiataria é opcional."
         }
       ],
       "notas": [
@@ -4696,11 +4787,11 @@ window.VIAGEM = {
         "Cidadela, museu, túmulos e Thien Mu ficam como interesses a reavaliar, sem agenda confirmada. Nenhuma reserva foi cancelada por esta revisão."
       ],
       "pendencias": [
-        "Confirmar a coleta às 07:00, a modalidade e a capacidade para 10 pessoas com malas.",
-        "**Negociar o desembarque no Hoi An Historic Hotel.**",
-        "Verificar inclusões e ingresso das Montanhas de Mármore no voucher."
+        "**Combinar a coleta com a Connect Travel:** hotel e horário em Hue (o voucher marca 07:30) e desembarque no hotel de Hoi An.",
+        "Confirmar com o operador o veículo e o espaço para as malas de 10 pessoas: o voucher não informa.",
+        "Montanhas de Mármore: o ingresso **não está incluído** no voucher; é pago à parte."
       ],
-      "logistica": "Transfer já contratado. O cronograma público é referencial; coleta, modalidade e inclusões devem ser conferidas no voucher.",
+      "logistica": "Transfer contratado para 10 pessoas, com guia em inglês e lanche. A coleta ainda precisa ser combinada com a Connect Travel; o cronograma das paradas é referência pública do operador.",
       "foto": "tr-haivan"
     },
     {
@@ -4788,7 +4879,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Noite",
-          "texto": "Imigração, bagagem e **traslado contratado** até o [Aurico Kata Resort](#hotel-phuket), a cerca de 1h de estrada: chegada à noite (estimativa). Jantar perto do hotel."
+          "texto": "Imigração, bagagem e **traslado contratado** até o [Aurico Kata Resort](#hotel-phuket), a cerca de 1h de estrada: chegada à noite (estimativa). A coleta é na calçada do desembarque: dizer ao motorista o número da porta de saída. Jantar perto do hotel."
         }
       ],
       "notas": [
@@ -4916,7 +5007,7 @@ window.VIAGEM = {
       "periodos": [
         {
           "rotulo": "Manhã",
-          "texto": "Check-out cedo, traslado ao aeroporto e voo **Phuket → Bangkok**, das **10:00** às **11:25**."
+          "texto": "Check-out cedo e **traslado contratado às 07:00**, do hotel ao aeroporto de Phuket. Voo **Phuket → Bangkok**, das **10:00** às **11:25**. Em Bangkok, traslado contratado até o [Moxy](#hotel-bangkok-2)."
         },
         {
           "rotulo": "Tarde",
@@ -4928,12 +5019,11 @@ window.VIAGEM = {
         }
       ],
       "notas": [
-        "Com cerca de 1h de estrada até o aeroporto, a saída do hotel é bem cedo: não cabe manhã de praia.",
+        "A saída do hotel é às **07:00**, com cerca de 1h de estrada até o aeroporto: não cabe manhã de praia.",
         "O hotel fica em Ratchaprasong, em frente ao CentralWorld. O Iconsiam fica à beira do rio, a alguns quilômetros."
       ],
       "pendencias": [
-        "**Traslado do hotel ao aeroporto de Phuket: a contratar.** A saída é bem cedo.",
-        "Traslado de Suvarnabhumi (BKK) ao hotel, em Bangkok: não aparece nas anotações do grupo; confirmar."
+        "**Incluir o voo FD4125 na reserva do traslado de chegada a Bangkok** (“Add flight tracking”, no Booking.com): hoje a coleta está marcada para as 11:25, sem acompanhamento do voo."
       ]
     },
     {
@@ -4981,7 +5071,7 @@ window.VIAGEM = {
         },
         {
           "rotulo": "Tarde",
-          "texto": "Tempo livre perto da base, retirada das malas e [traslado para BKK](#trecho-11), com horário a definir."
+          "texto": "Tempo livre perto da base, retirada das malas e [traslado para BKK](#trecho-11): coleta no hotel às **16:30**."
         },
         {
           "rotulo": "Noite",
@@ -4992,7 +5082,7 @@ window.VIAGEM = {
         "O bilhete indica check-in a partir das 17:45 em Bangkok. Conexão de 7h05 em Dubai e chegada ao Rio às 15:55 de 24/01."
       ],
       "pendencias": [
-        "Traslado Moxy - BKK e guarda-volumes a definir."
+        "Guarda-volumes no Moxy depois do check-out: combinar com o hotel."
       ]
     },
     {
@@ -5089,7 +5179,7 @@ window.VIAGEM = {
     "nacionalidade": "Orientações para verificar antes do embarque, considerando passaportes brasileiros. Regras migratórias e sanitárias não foram revalidadas nesta revisão visual; os portais oficiais e a companhia prevalecem.",
     "passaporte": [
       "Conferir validade exigida do passaporte, páginas livres, elegibilidade para entrada e documentos de retorno nos canais oficiais.",
-      "Passaportes e bilhetes individuais não ficam neste site. Os comprovantes dos voos regionais ficam em [Voos e transfers](#voos-resumo), protegidos pela senha do grupo.",
+      "Passaportes e bilhetes individuais não ficam neste site. Os comprovantes dos voos regionais e os vouchers dos transfers ficam em [Voos e transfers](#voos-resumo), protegidos pela senha do grupo.",
       "Levar **duas vias impressas de tudo**, a começar pelos vistos, além das cópias digitais."
     ],
     "entradas": [
@@ -5195,7 +5285,7 @@ window.VIAGEM = {
         "titulo": "Bagagem",
         "itens": [
           "O roteiro tem **{voos} trechos aéreos** ({segmentos} voos), vários com conexão, e **{trocas} trocas de hotel**: mala leve e fácil de carregar faz diferença.",
-          "O que os comprovantes mostram: AirAsia, 7 kg de mão por pessoa e despacho não informado; Vietnam Airlines, 1 volume de mão e 1 despachado por pessoa, sem pesos; Emirates, 10 kg de mão e 2 × 23 kg no bilhete inspecionado (1 viajante); Lao Airlines e VietJet, franquia não estabelecida. [Ver o quadro de bagagem](#voos-bagagem).",
+          "O que os comprovantes mostram: AirAsia, 7 kg de mão por pessoa e nenhuma mala despachada na reserva; VietJet, 1 mala de mão de até 7 kg por pessoa, sem item pessoal e sem mala despachada; Vietnam Airlines, 1 volume de mão e 1 despachado por pessoa, sem pesos; Emirates, 10 kg de mão e 2 × 23 kg no bilhete inspecionado (1 viajante); Lao Airlines, franquia não estabelecida. [Ver o quadro de bagagem](#voos-bagagem).",
           "Mochila pequena para os dias de passeio e de barco, com capa ou saco impermeável.",
           "Deixar espaço na mala: a alfaiataria de Hoi An e as compras de Bangkok ficam no fim.",
           "Nada disso é peso garantido para todo o grupo: conferir cada bilhete e, se preciso, comprar despacho com antecedência."
@@ -5221,9 +5311,9 @@ window.VIAGEM = {
         "itens": [
           "O grupo tem **9 pessoas até 08/01** e **10 a partir de 09/01**, em Hanói.",
           "Quartos: 4 até Siem Reap e 5 a partir de Hanói.",
-          "O transfer de 14/01, de Hue a Hoi An, já está contratado, com saída às 07:00. Falta negociar o desembarque no hotel.",
-          "**Traslados de aeroporto:** contratados nas chegadas a Bangkok (26/12), Chiang Mai (30/12), Siem Reap (05/01, já pago), Hanói (08/01) e Phuket (17/01). Faltam a chegada e a saída de Luang Prabang, a saída de Siem Reap, os dois traslados de 13/01 (Hanói e Hue), a ida de Hoi An a Danang e a saída de Phuket. [Ver cada trecho](#voos).",
-          "**Vouchers:** os dos passeios estão com um dos viajantes e o do Réveillon, com outra pessoa do grupo. Na dúvida, perguntar no grupo de mensagens antes de sair do hotel.",
+          "O transfer de 14/01, de Hue a Hoi An, está contratado para 10 pessoas, com início às **07:30** pelo voucher. Falta **combinar a coleta com a Connect Travel**, informando o hotel de Hue e o de Hoi An.",
+          "**Traslados de aeroporto:** contratados em todas as chegadas, menos a de Hue (13/01), e nas idas ao aeroporto em Phuket (21/01) e em Bangkok (23/01). Faltam a saída de Luang Prabang (05/01), a saída de Siem Reap (08/01), os dois traslados de 13/01 (Hanói e Hue) e a ida de Hoi An a Danang (17/01). [Ver o resumo dos transfers](#voos-transfers).",
+          "**Vouchers:** os dos traslados de aeroporto e o do transfer de Hue a Hoi An estão em [Voos e transfers](#voos-transfers), protegidos pela senha do grupo. Os dos passeios estão com um dos viajantes e o do Réveillon, com outra pessoa do grupo. Na dúvida, perguntar no grupo de mensagens antes de sair do hotel.",
           "Em 01/01, quando o grupo se divide em Chiang Mai, e nos dias livres, combinar horário e lugar de reencontro.",
           "Para cada passeio contratado: confirmar data, horário de saída e ponto de encontro, e guardar o comprovante no celular.",
           "Lanchas rápidas balançam e exigem subir e descer do barco. Quem preferir pode ficar na praia nesses dias."
@@ -5304,12 +5394,12 @@ window.VIAGEM = {
       {
         "id": "c-vouchers",
         "grupo": "Antes de sair do Brasil",
-        "texto": "Vouchers dos passeios e traslados: saber quem do grupo está com cada um"
+        "texto": "Vouchers dos passeios: saber quem do grupo está com cada um. Os dos transfers ficam no site, com a senha do grupo"
       },
       {
         "id": "c-bagagem-airasia",
         "grupo": "Antes de sair do Brasil",
-        "texto": "Bagagem despachada comprada na AirAsia (30/12, 05/01 e 21/01), para quem vai despachar mala"
+        "texto": "Bagagem despachada comprada na AirAsia (30/12, 05/01 e 21/01) e na VietJet (08/01), para quem vai despachar mala"
       },
       {
         "id": "c-dmk",
@@ -5431,7 +5521,7 @@ window.VIAGEM = {
     },
     {
       "tema": "Transfer Hue - Hoi An",
-      "texto": "Programa público usado como referência. O voucher define retirada, modalidade e inclusões efetivas.",
+      "texto": "Programa público usado como referência para as paradas. O voucher do grupo, de 25/12/2026, define o início (07:30), o número de pessoas e as inclusões; a coleta é combinada direto com o operador.",
       "url": "https://connecttravel.vn/en/tour/deluxe-transfer-hue-to-hoi-an-with-sightseeing-stops",
       "consultado": "2026-11-15",
       "herdada": false
@@ -6568,7 +6658,7 @@ window.VIAGEM = {
     },
     "aad": "viagem-indochina:",
     "formato": "pin",
-    "localizadores": "LvcptZcFOrQBHVRZAdtl5hkyba+1CcCk02ukUNIY4Mugfw7PWW0WKSqgzt0pXJJrB70s9PoqERyiSK+xicpAhEeAYJQhc6y2sPXdhJmiCoZbmJRPGv7TKd05fYvP/r/dJMuSkTIOhNX2XGpTRYFpKSIjSSuBG+dlUbr6GM7SIOnct3DY/Mks9nEdAG0QT70xEY2hZWH5mrWLGdhVbn2aXJeV/0rOTu9TxkQLkC5IaEMfH3cEOlwAuIP2gPC/ItIHilqS2UdMcF6Nfc2443fgFRkKg1I4+MIs6UHRoBDpTBdWD+gIb4SZkQZalBWmSazz+DtxkdvHmYDipEHguFqyT355XgTYsIuh6Cf6YrxY",
+    "localizadores": "P1D55QDl2d+ja7oFdU5imslDBviU+3MEFbvIdOqiIrOpgJAM/bW/lYd25eHpDkQaK1Z32ZtS1Ypxm6VQ+d7XSEY7Kl4Hew60N/QwXzS+yy/EHW0mlj0+kpPMUdkZKas2n8q+GSWWepbo6ONnocucVYTXub1H/eMjaGb6o2SjcKPIlX1HcZLPJD1cp/HzgD3blzhjJyGlDizQtfI6D//yUEh7bLWUQ0N5L1G9RaOWE5DqBfphcoD7bq7+QMQGvcFaiEHeR3Ra1RFHZL5LIS8Amlev4OOkSoGXy47UYCRn/P4I2z5rGAAj+uSgpNH0AxTdj5x21apXVeXZjU0H2sTOzDjCKO40wZ+0SdB+0fGZoCX3AbtEzPnZkIJMncUGofodqgjELTeP8fdVMo8pHhpmHb8eYB29Jp85i8VjwopgeBuZMvUs0cBpkp8MlO1vQT9o0knBqDWajAE6R/3CupOMmci8UVW8pxNP9tnR6EdjkjY3SM4HAwoh8STjObXQPEIyNBceCZwT9/q0fvWgd3f8n9wPH8jFL4lvhul7PEoiQ3kdNHrIpQTQAwmE3X8C/pcaBPthEpeffd7LVEe6EDB8skX8qL4hq65qemZho5G9Q0nbANr/u4SdWj88z8Of9NbN2J5D+He+kC0rrhPUmcHz86SdV00VT0gYFKpgM6fdfISTF3accOge1kN4CzlrQYrF0ECtwIRH9TAa1X8Kqc1jsrPcyV/S5QajySVMUckSVThkjsGpbIeqiOTrX3YcIYObSxebaYs0r5FQmQ7ImowGXFyIqDMqd2b1TNO4BFjz",
     "individuais": [
       "trecho-01",
       "trecho-11"
@@ -6580,12 +6670,12 @@ window.VIAGEM = {
           "arquivo": "docs/trecho-02.bin",
           "nome": "2026-12-30_DMK-CNX_FD3443",
           "documento": "Confirmação Thai AirAsia",
-          "pessoas": 9,
           "gerado": "2026-12-24",
           "paginas": 2,
           "bytesPdf": 301552,
           "bytes": 301580,
-          "gz": false
+          "gz": false,
+          "pessoas": 9
         }
       ],
       "trecho-03": [
@@ -6594,12 +6684,12 @@ window.VIAGEM = {
           "arquivo": "docs/trecho-03.bin",
           "nome": "2027-01-03_CNX-LPQ_QV636",
           "documento": "Confirmação Lao Airlines",
-          "pessoas": 9,
           "gerado": "2026-08-15",
           "paginas": 4,
           "bytesPdf": 568313,
           "bytes": 568341,
-          "gz": false
+          "gz": false,
+          "pessoas": 9
         }
       ],
       "trecho-04": [
@@ -6608,12 +6698,12 @@ window.VIAGEM = {
           "arquivo": "docs/trecho-04.bin",
           "nome": "2027-01-05_LPQ-DMK-SAI_FD1033-FD614",
           "documento": "Confirmação Thai AirAsia (FD1033 e FD614)",
-          "pessoas": 9,
           "gerado": "2026-12-24",
           "paginas": 3,
           "bytesPdf": 120795,
           "bytes": 88280,
-          "gz": true
+          "gz": true,
+          "pessoas": 9
         }
       ],
       "trecho-05": [
@@ -6622,12 +6712,26 @@ window.VIAGEM = {
           "arquivo": "docs/trecho-05.bin",
           "nome": "2027-01-08_SAI-HAN_VJ914",
           "documento": "Itinerário VietJet",
-          "pessoas": 9,
           "gerado": "2026-12-24",
           "paginas": 1,
           "bytesPdf": 17162617,
           "bytes": 175477,
-          "gz": true
+          "gz": true,
+          "pessoas": 9,
+          "rotulo": "VietJet"
+        },
+        {
+          "chave": "trecho-05-b",
+          "arquivo": "docs/trecho-05-b.bin",
+          "nome": "2027-01-08_SAI-HAN_VJ914_Booking",
+          "documento": "Detalhes da reserva do voo no Booking.com",
+          "gerado": "2026-12-25",
+          "paginas": 7,
+          "bytesPdf": 1062261,
+          "bytes": 1062289,
+          "gz": false,
+          "pessoas": 9,
+          "rotulo": "Booking"
         }
       ],
       "trecho-07": [
@@ -6636,24 +6740,38 @@ window.VIAGEM = {
           "arquivo": "docs/trecho-07-a.bin",
           "nome": "2027-01-13_HAN-HUI_VN1549_reserva-9",
           "documento": "Confirmação Vietnam Airlines do grupo",
-          "pessoas": 9,
           "gerado": "2026-09-06",
           "paginas": 6,
           "bytesPdf": 3524864,
           "bytes": 1279309,
-          "gz": true
+          "gz": true,
+          "pessoas": 9
         },
         {
           "chave": "trecho-07-b",
           "arquivo": "docs/trecho-07-b.bin",
           "nome": "2027-01-13_HAN-HUI_VN1549_reserva-1",
           "documento": "Reserva individual Vietnam Airlines",
-          "pessoas": 1,
           "gerado": "2026-12-24",
           "paginas": 7,
           "bytesPdf": 996687,
           "bytes": 996715,
-          "gz": false
+          "gz": false,
+          "pessoas": 1
+        }
+      ],
+      "trecho-08": [
+        {
+          "chave": "trecho-08",
+          "arquivo": "docs/trecho-08.bin",
+          "nome": "2027-01-14_Transfer_Hue-HoiAn_voucher",
+          "documento": "Voucher do transfer (Booking.com, operado pela Connect Travel)",
+          "gerado": "2026-12-25",
+          "paginas": 3,
+          "bytesPdf": 107974,
+          "bytes": 108002,
+          "gz": false,
+          "pessoas": 10
         }
       ],
       "trecho-09": [
@@ -6662,24 +6780,24 @@ window.VIAGEM = {
           "arquivo": "docs/trecho-09-a.bin",
           "nome": "2027-01-17_DAD-SGN-HKT_VN123-VN621_reserva-9",
           "documento": "Confirmação Vietnam Airlines do grupo",
-          "pessoas": 9,
           "gerado": "2026-08-16",
           "paginas": 7,
           "bytesPdf": 3985282,
           "bytes": 1702070,
-          "gz": true
+          "gz": true,
+          "pessoas": 9
         },
         {
           "chave": "trecho-09-b",
           "arquivo": "docs/trecho-09-b.bin",
           "nome": "2027-01-17_DAD-SGN-HKT_VN123-VN621_reserva-1",
           "documento": "Confirmação Vietnam Airlines individual",
-          "pessoas": 1,
           "gerado": "2026-08-16",
           "paginas": 5,
           "bytesPdf": 2114172,
           "bytes": 1013497,
-          "gz": true
+          "gz": true,
+          "pessoas": 1
         }
       ],
       "trecho-10": [
@@ -6688,24 +6806,144 @@ window.VIAGEM = {
           "arquivo": "docs/trecho-10-a.bin",
           "nome": "2027-01-21_HKT-BKK_FD4125_reserva-6",
           "documento": "Confirmação Thai AirAsia (reserva de 6)",
-          "pessoas": 6,
           "gerado": "2026-12-24",
           "paginas": 2,
           "bytesPdf": 114735,
           "bytes": 90111,
-          "gz": true
+          "gz": true,
+          "pessoas": 6
         },
         {
           "chave": "trecho-10-b",
           "arquivo": "docs/trecho-10-b.bin",
           "nome": "2027-01-21_HKT-BKK_FD4125_reserva-4",
           "documento": "Confirmação Thai AirAsia (reserva de 4)",
-          "pessoas": 4,
           "gerado": "2026-12-24",
           "paginas": 2,
           "bytesPdf": 110711,
           "bytes": 110739,
-          "gz": false
+          "gz": false,
+          "pessoas": 4
+        }
+      ]
+    },
+    "traslados": {
+      "trecho-02": [
+        {
+          "chave": "traslado-02-chegada",
+          "arquivo": "docs/traslado-02-chegada.bin",
+          "nome": "2026-12-30_Transfer_Aeroporto-CNX_Hotel",
+          "documento": "Reserva do transfer no Booking.com (Transferz)",
+          "gerado": "2026-12-25",
+          "paginas": 4,
+          "bytesPdf": 485902,
+          "bytes": 309352,
+          "gz": true,
+          "momento": "Chegada",
+          "capacidade": 9
+        }
+      ],
+      "trecho-03": [
+        {
+          "chave": "traslado-03-chegada",
+          "arquivo": "docs/traslado-03-chegada.bin",
+          "nome": "2027-01-03_Transfer_Aeroporto-LPQ_Hotel",
+          "documento": "Reserva do transfer no Booking.com (E-Life Limo)",
+          "gerado": "2026-12-25",
+          "paginas": 4,
+          "bytesPdf": 401699,
+          "bytes": 282405,
+          "gz": true,
+          "momento": "Chegada",
+          "capacidade": 9
+        }
+      ],
+      "trecho-04": [
+        {
+          "chave": "traslado-04-chegada",
+          "arquivo": "docs/traslado-04-chegada.bin",
+          "nome": "2027-01-05_Transfer_Aeroporto-SAI_Hotel",
+          "documento": "Reserva do transfer no Booking.com (E-Life Limo)",
+          "gerado": "2026-12-25",
+          "paginas": 4,
+          "bytesPdf": 403014,
+          "bytes": 283685,
+          "gz": true,
+          "momento": "Chegada",
+          "capacidade": 9
+        }
+      ],
+      "trecho-05": [
+        {
+          "chave": "traslado-05-chegada",
+          "arquivo": "docs/traslado-05-chegada.bin",
+          "nome": "2027-01-08_Transfer_Aeroporto-HAN_Hotel",
+          "documento": "Reserva do transfer no Booking.com (E-Life Limo)",
+          "gerado": "2026-12-25",
+          "paginas": 5,
+          "bytesPdf": 478347,
+          "bytes": 356966,
+          "gz": true,
+          "momento": "Chegada",
+          "capacidade": 9
+        }
+      ],
+      "trecho-09": [
+        {
+          "chave": "traslado-09-chegada",
+          "arquivo": "docs/traslado-09-chegada.bin",
+          "nome": "2027-01-17_Transfer_Aeroporto-HKT_Hotel",
+          "documento": "Reserva do transfer no Booking.com (E-Life Limo), ida",
+          "gerado": "2026-12-25",
+          "paginas": 5,
+          "bytesPdf": 518287,
+          "bytes": 359785,
+          "gz": true,
+          "momento": "Chegada",
+          "capacidade": 10
+        }
+      ],
+      "trecho-10": [
+        {
+          "chave": "traslado-10-saida",
+          "arquivo": "docs/traslado-10-saida.bin",
+          "nome": "2027-01-21_Transfer_Hotel_Aeroporto-HKT",
+          "documento": "Reserva do transfer no Booking.com (E-Life Limo), volta",
+          "gerado": "2026-12-25",
+          "paginas": 3,
+          "bytesPdf": 384933,
+          "bytes": 230617,
+          "gz": true,
+          "momento": "Saída",
+          "capacidade": 10
+        },
+        {
+          "chave": "traslado-10-chegada",
+          "arquivo": "docs/traslado-10-chegada.bin",
+          "nome": "2027-01-21_Transfer_Aeroporto-BKK_Hotel",
+          "documento": "Reserva do transfer no Booking.com (E-Life Limo), ida",
+          "gerado": "2026-12-25",
+          "paginas": 4,
+          "bytesPdf": 398797,
+          "bytes": 281835,
+          "gz": true,
+          "momento": "Chegada",
+          "capacidade": 10
+        }
+      ],
+      "trecho-11": [
+        {
+          "chave": "traslado-11-saida",
+          "arquivo": "docs/traslado-11-saida.bin",
+          "nome": "2027-01-23_Transfer_Hotel_Aeroporto-BKK",
+          "documento": "Reserva do transfer no Booking.com (E-Life Limo), volta",
+          "gerado": "2026-12-25",
+          "paginas": 4,
+          "bytesPdf": 423839,
+          "bytes": 269161,
+          "gz": true,
+          "momento": "Saída",
+          "capacidade": 10
         }
       ]
     },
@@ -6824,6 +7062,13 @@ window.VIAGEM = {
     Object.keys(COMP.arquivos).forEach(function (tid) {
       var arr = COMP.arquivos[tid];
       arr.forEach(function (a) { ARQ[a.chave] = { a: a, t: TR[tid], varios: arr.length > 1 }; });
+    });
+    /* vouchers dos traslados de aeroporto: cada um ligado à linha de chegada ou de saída do seu trecho */
+    Object.keys(COMP.traslados || {}).forEach(function (tid) {
+      COMP.traslados[tid].forEach(function (a) {
+        var x = ((TR[tid] || {}).traslados || []).filter(function (y) { return y.momento === a.momento; })[0] || null;
+        if (TR[tid] && x) { ARQ[a.chave] = { a: a, t: TR[tid], varios: false, x: x }; }
+      });
     });
   }
 
@@ -6970,7 +7215,7 @@ window.VIAGEM = {
     var PLT = { 'Pago': ['já pago', 'já pagos'], 'Contratado': ['contratado', 'contratados'], 'Reservado': ['reservado', 'reservados'] };
     itens.push('<strong>Traslados de aeroporto:</strong> ' + lista(['Pago', 'Contratado', 'Reservado', 'A contratar', 'A definir'].filter(function (k) { return stt[k]; }).map(function (k) {
       return PLT[k] ? plural(stt[k], PLT[k][0], PLT[k][1]) : stt[k] + ' ' + k.toLowerCase();
-    })) + '. Veja em <a href="#voos">Voos e transfers</a>.');
+    })) + '. Veja o <a href="#voos-transfers">resumo dos transfers</a>.');
 
     var sa = contarStatus(V.atividades.filter(function(a){return !a.foraPrograma && !a.reservaId;}));
     var fechados = (sa['Pago'] || 0) + (sa['Reservado'] || 0);
@@ -7029,7 +7274,7 @@ window.VIAGEM = {
   function programa(t) {
     if (!t.programa) return '';
     var consulta = t.fonteData ? 'Referência consultada em ' + dCurta(t.fonteData) + '/' + pd(t.fonteData).y + '. ' : '';
-    return '<section class="programa-transfer"><h4>O percurso contratado</h4><p class="nota-geral">Horários de referência do operador, não confirmados para a coleta do grupo. O voucher prevalece. As fotos mostram os lugares do programa público, não a ordem ou a execução do dia.</p><ol>'+t.programa.map(function(p){return '<li><span class="prog-hora">'+esc(p.hora)+'</span><div><strong>'+esc(p.titulo)+'</strong><p>'+esc(p.texto)+'</p></div>'+(p.imagem ? foto(p.imagem,'foto-parada',false) : '')+'</li>';}).join('')+'</ol><div class="acoes-contexto">'+externo(t.link,'Ver produto no Booking')+externo(t.fonte,'Ver programa do operador')+'</div><p class="nota-geral">'+consulta+'A reserva e os horários de referência são informações distintas.</p></section>';
+    return '<section class="programa-transfer"><h4>O percurso contratado</h4><p class="nota-geral">Os horários marcados com * são referências do operador, não confirmados para o grupo. O voucher prevalece. As fotos mostram os lugares do programa público, não a ordem ou a execução do dia.</p><ol>'+t.programa.map(function(p){return '<li><span class="prog-hora">'+esc(p.hora)+'</span><div><strong>'+esc(p.titulo)+'</strong><p>'+esc(p.texto)+'</p></div>'+(p.imagem ? foto(p.imagem,'foto-parada',false) : '')+'</li>';}).join('')+'</ol><div class="acoes-contexto">'+externo(t.link,'Ver produto no Booking')+externo(t.fonte,'Ver programa do operador')+'</div><p class="nota-geral">'+consulta+'A reserva e os horários de referência são informações distintas.</p></section>';
   }
   function segPonto(p, rotulo, dataRef) {
     return '<div class="seg-ponto"><span class="seg-rot">' + rotulo + '</span><span class="seg-hora">' + (p.hora ? esc(p.hora) : '<span class="nao">Não informado no comprovante</span>') + '</span>' +
@@ -7176,8 +7421,16 @@ window.VIAGEM = {
     var h = '<div class="bilhete"><div class="bil-rota">' + ic(icTipo(t)) + '<span>' + esc(nomeTipo(t)) + ': ' + esc(t.rotulo) + '</span></div>';
     if (chegando) { h += '<div class="bil-hora">Chegada às ' + esc(t.chegada) + '</div>'; }
     else if (t.partida) { h += '<div class="bil-hora">' + esc(horaTrecho(t)) + '</div>'; }
-    h += '<div class="bil-meta"><span>' + esc(t.cia) + (t.numero ? ' · ' + esc(t.numero) : '') + '</span>' + (t.via ? '<span>' + esc(t.via) + '</span>' : '') + (!chegando && !t.partida ? '<span>Horário ' + (t.aereo ? 'não informado' : 'a definir') + '</span>' : '') + selo(t.status) + '<a href="#' + t.id + '">Ver o trecho completo</a></div></div>';
-    return h;
+    h += '<div class="bil-meta"><span>' + esc(t.cia) + (t.numero ? ' · ' + esc(t.numero) : '') + '</span>' + (t.via ? '<span>' + esc(t.via) + '</span>' : '') + (!chegando && !t.partida ? '<span>Horário ' + (t.aereo ? 'não informado' : 'a definir') + '</span>' : '') + selo(t.status) + '<a href="#' + t.id + '">Ver o trecho completo</a></div>';
+    /* traslados de aeroporto deste dia: os da saída e, se o pouso é no mesmo dia, os da chegada */
+    var tras = (t.traslados || []).filter(function (x) { return chegando ? x.momento === 'Chegada' : (x.momento === 'Saída' || !t.maisDias); });
+    if (tras.length) {
+      h += '<ul class="bil-tras">' + tras.map(function (x) {
+        return '<li><span class="tt">Traslado na ' + (x.momento === 'Chegada' ? 'chegada' : 'saída') + ':</span> ' + selo(x.status) + (x.coleta ? ' <span>' + esc(x.coleta) + '</span>' : '') +
+          vouchersTraslado(t, x).map(function (a) { return ' ' + botaoVoucher(a, t, x, 'Voucher'); }).join('') + '</li>';
+      }).join('') + '</ul>';
+    }
+    return h + '</div>';
   }
   function htmlDia(d) {
     var nomesPais = d.paises.map(function (p) { return PAIS[p].nome; });
@@ -7310,8 +7563,38 @@ window.VIAGEM = {
   function tipoCurto(t) { var x = nomeTipo(t).replace(/^Voo /, ''); return x.charAt(0).toUpperCase() + x.slice(1); }
   /* espaço preenchido por atualizarCofre(): cadeado antes da senha, localizadores depois */
   function celLoc(t) { return '<span class="loc-cel" data-loc="' + t.id + '" tabindex="-1"></span>'; }
+  /* o mesmo para o número de reserva de um único documento (voucher de traslado) */
+  function celLocArq(a) { return '<span class="loc-cel" data-loc-arq="' + esc(a.chave) + '" tabindex="-1"></span>'; }
+  /* vários PDFs no mesmo trecho: um por reserva (rótulo = nº de pessoas) ou documentos diferentes da mesma reserva (rótulo próprio) */
   function botaoPdfMini(a, varios, t) {
-    return '<button type="button" class="pdf-mini" data-pdf="' + esc(a.chave) + '">' + ic('doc') + '<span>' + (varios ? plural(a.pessoas, 'pessoa', 'pessoas') : 'PDF') + '</span><span class="vh">: ' + (varios ? 'PDF da reserva, ' : '') + esc(a.documento) + ', trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) + '</span></button>';
+    return '<button type="button" class="pdf-mini" data-pdf="' + esc(a.chave) + '">' + ic('doc') + '<span>' + esc(a.rotulo || (varios ? plural(a.pessoas, 'pessoa', 'pessoas') : 'PDF')) + '</span><span class="vh">: ' + (a.rotulo ? 'PDF, ' : (varios ? 'PDF da reserva, ' : '')) + esc(a.documento) + ', trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) + '</span></button>';
+  }
+  /* traslados de aeroporto: voucher (se houver), data em que acontece e voo ao qual se liga */
+  function vouchersTraslado(t, x) { return ((COMP && COMP.traslados && COMP.traslados[t.id]) || []).filter(function (a) { return a.momento === x.momento; }); }
+  function eChegada(x) { return x.momento === 'Chegada'; }
+  function dataTraslado(t, x) { return eChegada(x) && t.chegadaData ? t.chegadaData : t.data; }
+  function vooTraslado(t, x) {
+    var s = t.segmentos || [];
+    if (!s.length) { return eChegada(x) ? 'Chegada' : 'Saída'; }
+    var v = eChegada(x) ? s[s.length - 1] : s[0], hora = eChegada(x) ? v.destino.hora : v.origem.hora;
+    return (eChegada(x) ? 'Chegada' : 'Saída') + ' · voo ' + v.numero + (hora ? (eChegada(x) ? ', pouso às ' : ', às ') + hora : '');
+  }
+  function botaoVoucher(a, t, x, rotulo) {
+    return '<button type="button" class="pdf-mini" data-pdf="' + esc(a.chave) + '">' + ic('doc') + '<span>' + esc(rotulo || 'PDF') + '</span><span class="vh">: ' + esc(a.documento) + ', traslado de ' + esc(x.momento.toLowerCase()) + ' em ' + dCurta(dataTraslado(t, x)) + ', ' + esc(x.trajeto) + '</span></button>';
+  }
+  function htmlTraslado(t, x) {
+    var h = '<li><span class="tt">' + esc(x.momento) + ':</span> <span>' + esc(x.trajeto) + '</span> ' + selo(x.status) + (x.nota ? ' <span>' + fmt(x.nota) + '</span>' : '');
+    if (x.coleta) {
+      h += '<dl class="tl-det"><div><dt>Coleta</dt><dd>' + esc(x.coleta) + (x.espera ? '. ' + esc(x.espera) + '.' : '') + '</dd></div>' +
+        (x.encontro ? '<div><dt>Encontro</dt><dd>' + esc(x.encontro) + '</dd></div>' : '') +
+        '<div><dt>Veículo</dt><dd>' + esc([x.veiculo, x.percurso, x.fornecedor].filter(Boolean).join(' · ')) + '</dd></div></dl>';
+    }
+    if (x.aviso) { h += '<p class="tl-aviso">' + ic('alerta') + '<span>' + fmt(x.aviso) + '</span></p>'; }
+    var arqs = vouchersTraslado(t, x);
+    if (arqs.length) {
+      h += '<p class="tl-doc">' + arqs.map(function (a) { return botaoVoucher(a, t, x, 'Voucher em PDF') + '<span class="tl-res">Reserva: ' + celLocArq(a) + '</span>'; }).join('') + '</p>';
+    }
+    return h + '</li>';
   }
   /* na tabela: um voo por linha e o "+1 dia" embaixo, para caber sem rolagem lateral */
   function horaTabela(t) {
@@ -7323,10 +7606,56 @@ window.VIAGEM = {
     if (!arqs.length) {
       return individual(t) ? '<div class="doc-bloco"><h4>Comprovante</h4><p class="doc-nota">' + ic('info') + '<span>Bilhete eletrônico individual: cada viajante guarda o seu. Esse documento não fica no site.</span></p></div>' : '';
     }
-    var varios = arqs.length > 1;
-    return '<div class="doc-bloco"><h4>' + (varios ? 'Comprovantes em PDF, um por reserva' : 'Comprovante em PDF') + '</h4><div class="doc-btns">' + arqs.map(function (a) {
-      return '<button type="button" class="doc-btn" data-pdf="' + esc(a.chave) + '">' + ic('doc') + '<span><strong>' + (varios ? 'Reserva de ' + plural(a.pessoas, 'pessoa', 'pessoas') : 'Abrir o comprovante') + '</strong><small>' + esc(a.documento) + (a.paginas ? ' · ' + plural(a.paginas, 'página', 'páginas') : '') + '</small></span>' + ic('cadeado', 'ic-trava') + '</button>';
-    }).join('') + '</div><p class="doc-loc">' + (varios ? 'Localizadores' : 'Localizador') + ': ' + celLoc(t) + '</p></div>';
+    var varios = arqs.length > 1, rotulados = varios && arqs.every(function (a) { return a.rotulo; });
+    return '<div class="doc-bloco"><h4>' + (varios ? (rotulados ? 'Comprovantes em PDF' : 'Comprovantes em PDF, um por reserva') : (t.aereo ? 'Comprovante em PDF' : 'Voucher em PDF')) + '</h4><div class="doc-btns">' + arqs.map(function (a) {
+      var pag = a.paginas ? ' · ' + plural(a.paginas, 'página', 'páginas') : '';
+      return '<button type="button" class="doc-btn" data-pdf="' + esc(a.chave) + '">' + ic('doc') + '<span>' + (rotulados
+        ? '<strong>' + esc(a.documento) + '</strong><small>' + plural(a.pessoas, 'pessoa', 'pessoas') + pag + '</small>'
+        : '<strong>' + (varios ? 'Reserva de ' + plural(a.pessoas, 'pessoa', 'pessoas') : (t.aereo ? 'Abrir o comprovante' : 'Abrir o voucher')) + '</strong><small>' + esc(a.documento) + pag + '</small>') +
+        '</span>' + ic('cadeado', 'ic-trava') + '</button>';
+    }).join('') + '</div><p class="doc-loc">' + (t.aereo ? (varios && !rotulados ? 'Localizadores' : 'Localizador') : 'Nº da reserva') + ': ' + celLoc(t) + '</p></div>';
+  }
+  /* traslados de aeroporto e transfers entre cidades em ordem de data; os bate-voltas por terra ficam de fora */
+  function linhasTransfer() {
+    var L = [];
+    V.transportes.forEach(function (t) {
+      (t.traslados || []).forEach(function (x) { L.push({ t: t, x: x, data: dataTraslado(t, x), ordem: eChegada(x) ? 1 : 0 }); });
+      if (!t.aereo && !t.idaVolta) { L.push({ t: t, x: null, data: t.data, ordem: 0 }); }
+    });
+    return L.sort(function (a, b) { return a.data < b.data ? -1 : (a.data > b.data ? 1 : ((numTrecho(a.t) - numTrecho(b.t)) || (a.ordem - b.ordem))); });
+  }
+  function resumoTransfers() {
+    var L = linhasTransfer();
+    if (!L.length) { return ''; }
+    var docs = function (r) { return r.x ? vouchersTraslado(r.t, r.x) : arquivosDe(r.t); };
+    var nAero = L.filter(function (r) { return r.x; }).length, nTerra = L.length - nAero, nVou = L.filter(function (r) { return docs(r).length; }).length;
+    var voltas = V.transportes.filter(function (t) { return !t.aereo && t.idaVolta; });
+    var cab = ['Data', 'Trajeto', 'Coleta', 'Veículo', 'Situação', 'Reserva', 'PDF'];
+    var h = '<section class="resumo-voos resumo-transfers" data-ancora="voos-transfers" aria-labelledby="resumo-transf-tit"><h3 id="resumo-transf-tit" tabindex="-1">Resumo dos transfers</h3>' +
+      '<p>' + lista([nAero ? plural(nAero, 'traslado de aeroporto', 'traslados de aeroporto') : '', nTerra ? plural(nTerra, 'transfer entre cidades', 'transfers entre cidades') : ''].filter(Boolean)) +
+      ', em ordem de data. Toque no trajeto para ver o ponto de encontro' + (COMP && nVou ? '; ' + plural(nVou, 'tem', 'têm') + ' voucher em PDF, aberto com a senha do grupo' : '') + '.</p>';
+    if (COMP && nVou) { h += '<div class="cofre-barra" data-cofre-barra tabindex="-1"></div>'; }
+    h += '<div class="tabela-rola"><table class="tab-voos tab-transf" role="table"><caption class="vh">Resumo dos traslados de aeroporto e dos transfers entre cidades</caption><thead role="rowgroup"><tr role="row">' + cab.map(function (c, i) {
+      return '<th scope="col" role="columnheader"' + (i === cab.length - 1 ? ' class="col-pdf"' : '') + '>' + c + '</th>';
+    }).join('') + '</tr></thead><tbody role="rowgroup">';
+    L.forEach(function (r) {
+      var t = r.t, x = r.x, arqs = docs(r);
+      var trajeto = x ? x.trajeto : t.rotulo, sub = x ? vooTraslado(t, x) : 'Entre cidades' + (t.via ? ' · ' + t.via : '');
+      var coleta = x ? x.coleta : t.horarioReferencia, espera = x ? x.espera : '', veiculo = x ? x.veiculo : t.veiculo, forn = x ? x.fornecedor : (t.fornecedor || t.cia), status = x ? x.status : t.status;
+      var fechado = status === 'Pago' || status === 'Contratado' || status === 'Reservado';
+      h += '<tr role="row" data-transfer="' + t.id + (x ? (eChegada(x) ? '-chegada' : '-saida') : '') + '">' +
+        '<td role="cell" class="tv-data" data-rot="Data"><time datetime="' + r.data + '">' + dSem(r.data) + '</time></td>' +
+        '<th role="rowheader" scope="row" class="tv-trecho"><span class="tv-cab">' + dSem(r.data) + '</span><a href="#' + t.id + '">' + esc(trajeto) + '</a><small>' + esc(sub) + '</small></th>' +
+        '<td role="cell" class="tt-col" data-rot="Coleta">' + (coleta ? esc(coleta) + (espera ? '<small>' + esc(espera) + '</small>' : '') : '<span class="tv-nao">' + (fechado ? 'Não informada' : 'A combinar') + '</span>') + '</td>' +
+        '<td role="cell" class="tt-vei' + (veiculo ? '' : ' sem') + '" data-rot="Veículo">' + (veiculo ? esc(veiculo) + (forn ? '<small>' + esc(forn) + '</small>' : '') : '—') + '</td>' +
+        '<td role="cell" class="tt-sit" data-rot="Situação">' + selo(status) + '</td>' +
+        '<td role="cell" class="col-loc' + (arqs.length ? '' : ' sem') + '" data-rot="Reserva">' + (arqs.length ? (x ? arqs.map(celLocArq).join('') : celLoc(t)) : '—') + '</td>' +
+        '<td role="cell" class="col-pdf' + (arqs.length ? '' : ' sem') + '" data-rot="PDF">' + (arqs.length ? arqs.map(function (a) { return x ? botaoVoucher(a, t, x) : botaoPdfMini(a, arqs.length > 1, t); }).join('') : '<span class="tv-nao">' + (fechado ? 'Sem voucher no site' : '—') + '</span>') + '</td>' +
+        '</tr>';
+    });
+    h += '</tbody></table></div><p class="nota-geral">A coluna Coleta traz o que o voucher informa; sem voucher, a coleta ainda precisa ser combinada. “Contratado” indica reserva confirmada, não pagamento.' +
+      (voltas.length ? ' Fora da tabela, por ser bate-volta: ' + lista(voltas.map(function (t) { return '<a href="#' + t.id + '">trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) + ' (' + dCurta(t.data) + ')</a>'; })) + '.' : '') + '</p>';
+    return h + '</section>';
   }
   function resumoVoos() {
     var aereos = V.transportes.filter(function (t) { return t.aereo; }), terra = V.transportes.filter(function (t) { return !t.aereo; });
@@ -7364,9 +7693,9 @@ window.VIAGEM = {
     if (st['Programado']) { pag.push(plural(st['Programado'], 'programado', 'programados')); }
     if (st['A contratar']) { pag.push(st['A contratar'] + ' a contratar'); }
     if (st['A definir']) { pag.push(st['A definir'] + ' a definir'); }
-    var h = '<header class="painel-cab"><h2>Voos e transfers</h2><p>Os ' + V.transportes.length + ' deslocamentos entre cidades, em ordem: ' + plural(N.voos, 'trecho aéreo', 'trechos aéreos') + ' (' + plural(N.segmentos, 'voo', 'voos') + ') e ' + plural(N.terrestres, 'trecho por terra', 'trechos por terra') + '. Horários locais de cada aeroporto. Situação: ' + lista(pag) + '. <a href="#voos-bagagem">Ver o quadro de bagagem</a>.</p></header>';
+    var h = '<header class="painel-cab"><h2>Voos e transfers</h2><p>Os ' + V.transportes.length + ' deslocamentos entre cidades, em ordem: ' + plural(N.voos, 'trecho aéreo', 'trechos aéreos') + ' (' + plural(N.segmentos, 'voo', 'voos') + ') e ' + plural(N.terrestres, 'trecho por terra', 'trechos por terra') + '. Horários locais de cada aeroporto. Situação: ' + lista(pag) + '. <a href="#voos-transfers">Ver o resumo dos transfers</a> · <a href="#voos-bagagem">Ver o quadro de bagagem</a>.</p></header>';
     h += '<ul class="lista notas-topo">' + (V.meta.notasTransporte || []).map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
-    h += resumoVoos();
+    h += resumoVoos() + resumoTransfers();
     h += '<div class="barra"><div class="barra-grupo" role="group" aria-label="Filtrar trechos por tipo"><span class="barra-rot">Mostrar</span>' + chips('fv-tipo', [{ v: 'todos', t: 'Todos' }, { v: 'aereo', t: 'Voos' }, { v: 'terrestre', t: 'Por terra' }], estado.fv.tipo) + '</div></div>';
     h += '<p class="conta" id="fv-conta" role="status" aria-live="polite"></p><div class="vazio" id="fv-vazio" hidden><p>Nenhum trecho corresponde a esse filtro.</p><button type="button" class="btn" data-limpar="fv">Limpar filtros</button></div>';
     h += '<ul class="trechos">';
@@ -7393,9 +7722,7 @@ window.VIAGEM = {
       (t.alertas || []).forEach(function (x) { h += aviso('alerta', 'alerta', fmt(x)); });
       if (t.notas && t.notas.length) { h += '<ul class="lista">' + t.notas.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>'; }
       if (t.traslados && t.traslados.length) {
-        h += '<h4 class="tr-sub">Traslados de aeroporto</h4><ul class="traslados">' + t.traslados.map(function (x) {
-          return '<li><span class="tt">' + esc(x.momento) + ':</span> <span>' + esc(x.trajeto) + '</span> ' + selo(x.status) + (x.nota ? ' <span>' + fmt(x.nota) + '</span>' : '') + '</li>';
-        }).join('') + '</ul>';
+        h += '<h4 class="tr-sub">Traslados de aeroporto</h4><ul class="traslados">' + t.traslados.map(function (x) { return htmlTraslado(t, x); }).join('') + '</ul>';
       }
       var hs = hotelSaida(t), hc = hotelChegada(t);
       if (hs || hc) { h += '<p class="tr-hoteis">' + (hs ? '<a href="#' + hs.id + '">' + ic('cama') + 'Hotel de saída: ' + esc(hs.hotel) + '</a>' : '') + (hc ? '<a href="#' + hc.id + '">' + ic('cama') + 'Hotel de chegada: ' + esc(hc.hotel) + '</a>' : '') + '</p>'; }
@@ -7655,7 +7982,7 @@ window.VIAGEM = {
     var bPdf = ev.target.closest('[data-pdf]');
     if (bPdf) { pedirPdf(bPdf.getAttribute('data-pdf'), bPdf); return; }
     var bCofre = ev.target.closest('[data-cofre]');
-    if (bCofre) { if (bCofre.getAttribute('data-cofre') === 'bloquear') { bloquearCofre(); } else { pedirDesbloqueio(bCofre); } return; }
+    if (bCofre) { if (bCofre.getAttribute('data-cofre') === 'bloquear') { bloquearCofre(bCofre); } else { pedirDesbloqueio(bCofre); } return; }
     var chip = ev.target.closest('.chip[data-filtro]');
     if (chip) {
       var f = chip.getAttribute('data-filtro'), v = chip.getAttribute('data-valor');
@@ -7701,9 +8028,13 @@ window.VIAGEM = {
     });
     ind('Voos e transfers', t.id, nomeTipo(t) + ': ' + t.rotulo + (t.numero ? ' (' + t.numero + ')' : ''), dSem(t.data) + (t.partida ? ', ' + horaTrecho(t) : '') + ', ' + t.cia,
       [t.de.cod, t.de.aeroporto, t.para.cod, t.para.aeroporto, t.via, t.status, t.duracao].concat(codigos, (t.conexoes || []).map(function (c) { return 'conexão ' + c.aeroporto + ' ' + nomeAero(c.aeroporto); }),
-        t.notas || [], t.alertas || [], (t.traslados || []).map(function (x) { return x.trajeto; }), (t.programa || []).map(function (p) { return p.titulo + ' ' + p.texto; }),
-        t.bagagem ? ['bagagem franquia mala', t.bagagem.mao, t.bagagem.despachada] : [], arquivosDe(t).length ? ['comprovante pdf localizador reserva'] : []).join(' '));
+        t.notas || [], t.alertas || [], (t.traslados || []).map(function (x) { return [x.trajeto, x.coleta, x.encontro, x.veiculo, x.fornecedor, x.aviso].filter(Boolean).join(' '); }),
+        (t.programa || []).map(function (p) { return p.titulo + ' ' + p.texto; }),
+        t.bagagem ? ['bagagem franquia mala', t.bagagem.mao, t.bagagem.despachada] : [], arquivosDe(t).length ? ['comprovante pdf localizador reserva' + (t.aereo ? '' : ' voucher')] : []).join(' '));
   });
+  ind('Voos e transfers', 'voos-transfers', 'Resumo dos transfers', 'Traslados de aeroporto e transfers entre cidades, com os vouchers em PDF',
+    'resumo tabela transfer transfers traslado traslados aeroporto hotel voucher vouchers coleta motorista ponto de encontro reserva reservas pdf senha ' +
+    linhasTransfer().map(function (r) { return r.x ? [r.x.trajeto, r.x.fornecedor, r.x.veiculo].filter(Boolean).join(' ') : [r.t.rotulo, r.t.cia].join(' '); }).join(' '));
   ind('Voos e transfers', 'voos-resumo', 'Resumo dos voos', 'Tabela dos ' + N.voos + ' trechos aéreos, com localizadores e PDFs',
     'resumo tabela voos localizador localizadores pdf comprovante comprovantes reserva reservas senha ' + V.transportes.filter(function (t) { return t.aereo; }).map(function (t) { return t.numero + ' ' + t.cia; }).join(' '));
   ind('Voos e transfers', 'voos-bagagem', 'Bagagem: o que os comprovantes mostram', 'Quadro de franquias por trecho',
@@ -7846,23 +8177,39 @@ window.VIAGEM = {
   function htmlBarra(aberto) {
     if (!temCripto()) { return '<p>' + ic('alerta') + '<span>Este navegador não consegue abrir os comprovantes cifrados. Use um navegador atualizado e o endereço https:// do site.</span></p>'; }
     return aberto
-      ? '<p>' + ic('aberto') + '<span>Desbloqueado neste aparelho: localizadores à mostra e PDFs liberados.</span></p><button type="button" class="btn btn-leve" data-cofre="bloquear">' + ic('cadeado') + 'Bloquear</button>'
-      : '<p>' + ic('cadeado') + '<span>Localizadores e PDFs ficam protegidos pela senha do grupo, pedida uma vez em cada aparelho.</span></p><button type="button" class="btn btn-cheio" data-cofre="abrir">' + ic('aberto') + 'Desbloquear</button>';
+      ? '<p>' + ic('aberto') + '<span>Desbloqueado neste aparelho: localizadores e números de reserva à mostra e PDFs liberados.</span></p><button type="button" class="btn btn-leve" data-cofre="bloquear">' + ic('cadeado') + 'Bloquear</button>'
+      : '<p>' + ic('cadeado') + '<span>Localizadores, números de reserva e PDFs ficam protegidos pela senha do grupo, pedida uma vez em cada aparelho.</span></p><button type="button" class="btn btn-cheio" data-cofre="abrir">' + ic('aberto') + 'Desbloquear</button>';
+  }
+  function htmlTrava(oQue) {
+    return '<button type="button" class="loc-trava" data-cofre="abrir">' + ic('cadeado') + '<span aria-hidden="true">••••••</span><span class="vh">Mostrar ' + oQue + ' (pede a senha do grupo)</span></button>';
   }
   function atualizarCofre() {
     if (!COMP) { return; }
     var aberto = !!cofre.locs;
     document.documentElement.classList.toggle('cofre-aberto', aberto);
+    /* códigos de um trecho: um por reserva; documentos diferentes da mesma reserva repetem o código, mostrado uma vez só */
     $$('[data-loc]').forEach(function (el) {
       var tid = el.getAttribute('data-loc'), arqs = COMP.arquivos[tid] || [], t = TR[tid];
       if (!aberto) {
-        el.innerHTML = '<button type="button" class="loc-trava" data-cofre="abrir">' + ic('cadeado') + '<span aria-hidden="true">••••••</span><span class="vh">Mostrar ' + (arqs.length > 1 ? 'os localizadores' : 'o localizador') + (t ? ' do trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) : '') + ' (pede a senha do grupo)</span></button>';
+        var varios = arqs.length > 1 && !arqs.every(function (a) { return a.rotulo; });
+        el.innerHTML = htmlTrava((t && !t.aereo ? 'o número da reserva' : (varios ? 'os localizadores' : 'o localizador')) + (t ? ' do trecho ' + numTrecho(t) + ', ' + esc(t.rotulo) : ''));
         return;
       }
-      el.innerHTML = arqs.map(function (a) {
-        var c = cofre.locs[a.chave];
-        return c ? '<span class="loc"><b>' + esc(c) + '</b>' + (arqs.length > 1 ? ' <small>' + plural(a.pessoas, 'pessoa', 'pessoas') + '</small>' : '') + '</span>' : '';
+      var vistos = {}, itens = [];
+      arqs.forEach(function (a) { var c = cofre.locs[a.chave]; if (c && !vistos[c]) { vistos[c] = true; itens.push({ c: c, a: a }); } });
+      el.innerHTML = itens.map(function (i) {
+        return '<span class="loc"><b>' + esc(i.c) + '</b>' + (itens.length > 1 ? ' <small>' + plural(i.a.pessoas, 'pessoa', 'pessoas') + '</small>' : '') + '</span>';
       }).join('');
+    });
+    /* número de reserva de um único documento (voucher de traslado) */
+    $$('[data-loc-arq]').forEach(function (el) {
+      var ch = el.getAttribute('data-loc-arq'), r = ARQ[ch];
+      if (!aberto) {
+        el.innerHTML = htmlTrava('o número da reserva' + (r && r.x ? ' do traslado de ' + esc(r.x.momento.toLowerCase()) + ' em ' + dCurta(dataTraslado(r.t, r.x)) + ', ' + esc(r.x.trajeto) : ''));
+        return;
+      }
+      var c = cofre.locs[ch];
+      el.innerHTML = c ? '<span class="loc"><b>' + esc(c) + '</b></span>' : '';
     });
     $$('[data-cofre-barra]').forEach(function (el) { el.innerHTML = htmlBarra(aberto); });
   }
@@ -7881,7 +8228,7 @@ window.VIAGEM = {
       '<div class="cofre-cab"><h2 id="cofre-tit">Comprovantes do grupo</h2><button type="button" class="cofre-x" data-fechar aria-label="Fechar">×</button></div>' +
       '<p class="cofre-doc" id="cofre-doc" hidden></p>' +
       '<form class="cofre-form" id="cofre-form" novalidate>' +
-        '<p>Os PDFs e os localizadores ficam cifrados no site. A senha do grupo é conferida neste aparelho e não é enviada a lugar nenhum.</p>' +
+        '<p>Os PDFs, os localizadores e os números de reserva ficam cifrados no site. A senha do grupo é conferida neste aparelho e não é enviada a lugar nenhum.</p>' +
         '<label for="cofre-senha">Senha do grupo</label>' +
         '<input id="cofre-senha" name="senha" type="password" ' + (PIN ? 'inputmode="numeric" pattern="[0-9]*" autocomplete="off"' : 'autocomplete="current-password"') + ' autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="cofre-dica cofre-erro">' +
         '<p class="cofre-dica" id="cofre-dica">' + (PIN ? 'Senha numérica de ' + (COMP.digitos || 4) + ' dígitos.' : 'Cinco palavras. Maiúsculas, acentos, espaços ou hífens não fazem diferença.') + '</p>' +
@@ -7923,7 +8270,7 @@ window.VIAGEM = {
   function abrirDialogo(origem) {
     var d = dialogo();
     dlgOrigem = origem || document.activeElement;
-    dlgCel = origem && origem.closest ? origem.closest('[data-loc], [data-cofre-barra]') : null;
+    dlgCel = origem && origem.closest ? origem.closest('[data-loc], [data-loc-arq], [data-cofre-barra]') : null;
     if (!dialogoAberto()) {
       if (typeof d.showModal === 'function') { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } } else { d.setAttribute('open', ''); }
     }
@@ -7950,9 +8297,14 @@ window.VIAGEM = {
   function descreverDoc(chave) {
     var el = $('#cofre-doc', dlg), x = chave && ARQ[chave];
     if (!x) { el.hidden = true; el.innerHTML = ''; return; }
-    var t = x.t, a = x.a;
-    el.innerHTML = 'Trecho ' + numTrecho(t) + ' · ' + dCurta(t.data) + ' · ' + esc(t.rotulo) + (t.numero ? ' · ' + esc(t.numero) : '') +
-      '<small>' + esc(a.documento) + ' · ' + (x.varios ? 'reserva de ' : '') + plural(a.pessoas, 'pessoa', 'pessoas') + (a.paginas ? ' · ' + plural(a.paginas, 'página', 'páginas') : '') + '</small>';
+    var t = x.t, a = x.a, pag = a.paginas ? ' · ' + plural(a.paginas, 'página', 'páginas') : '';
+    if (x.x) {
+      el.innerHTML = 'Traslado de ' + esc(x.x.momento.toLowerCase()) + ' · ' + dCurta(dataTraslado(t, x.x)) + ' · ' + esc(x.x.trajeto) +
+        '<small>' + esc(a.documento) + (a.capacidade ? ' · veículo para até ' + plural(a.capacidade, 'passageiro', 'passageiros') : '') + pag + '</small>';
+    } else {
+      el.innerHTML = 'Trecho ' + numTrecho(t) + ' · ' + dCurta(t.data) + ' · ' + esc(t.rotulo) + (t.numero ? ' · ' + esc(t.numero) : '') +
+        '<small>' + esc(a.documento) + ' · ' + (x.varios && !a.rotulo ? 'reserva de ' : '') + plural(a.pessoas, 'pessoa', 'pessoas') + pag + '</small>';
+    }
     el.hidden = false;
   }
   function pedirPdf(chave, origem) {
@@ -8031,13 +8383,14 @@ window.VIAGEM = {
     estadoDialogo('pronto');
     focar(abrir);
   }
-  function bloquearCofre() {
+  function bloquearCofre(origem) {
+    var barra = origem && origem.closest ? origem.closest('[data-cofre-barra]') : null; /* a barra usada: o foco volta para ela */
     cofre.chave = null; cofre.locs = null;
     Object.keys(cofre.urls).forEach(function (k) { try { URL.revokeObjectURL(cofre.urls[k]); } catch (e) { /* já liberado */ } });
     cofre.urls = {};
     esquecerCofre();
     atualizarCofre();
-    focar($('[data-cofre-barra] [data-cofre]'));
+    focar($('[data-cofre]', barra && document.contains(barra) ? barra : $('[data-cofre-barra]')));
     anunciar('Bloqueado neste aparelho. A senha será pedida de novo.');
   }
   function iniciarCofre() {
