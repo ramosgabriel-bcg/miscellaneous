@@ -69,16 +69,16 @@ cada trecho têm botões para abrir ou baixar o PDF e um cadeado no lugar do loc
 número da reserva. Os vouchers dos traslados também aparecem no cartão do voo de cada dia, no
 roteiro. Tudo pede a **senha numérica do grupo**, uma vez em cada aparelho.
 
-- São 20 PDFs em `docs/`, cifrados com AES-256-GCM: 10 comprovantes dos voos regionais, os
-  detalhes da reserva do voo de 08/01 no Booking.com, o voucher do transfer Hue → Hoi An e 8
-  vouchers de traslado de aeroporto. Os nomes seguem o trecho (`trecho-NN.bin`, com `-a`/`-b`
-  quando há mais de um documento) ou o traslado (`traslado-NN-chegada.bin`, `traslado-NN-saida.bin`).
-  A chave sai da senha por PBKDF2-SHA-256, com 600.000 iterações. Os localizadores e os números de
-  reserva ficam num bloco cifrado dentro do `index.html`. Tudo é decifrado no navegador de quem
-  digita a senha; nada é enviado a servidor.
+- São 19 PDFs em `docs/`, cifrados com AES-256-GCM: 10 comprovantes dos voos regionais, o voucher
+  do transfer Hue → Hoi An e 8 vouchers de traslado de aeroporto. Os nomes seguem o trecho
+  (`trecho-NN.bin`, com `-a`/`-b` quando há mais de um documento) ou o traslado
+  (`traslado-NN-chegada.bin`, `traslado-NN-saida.bin`). A chave sai da senha por PBKDF2-SHA-256,
+  com 600.000 iterações. Os localizadores e os números de reserva ficam num bloco cifrado dentro
+  do `index.html`. Tudo é decifrado no navegador de quem digita a senha; nada é enviado a servidor.
 - A senha **não está em nenhum arquivo** desta pasta. Com "Lembrar neste aparelho", o navegador
   guarda a chave derivada, nunca a senha; o botão **Bloquear** apaga essa chave.
-- Os bilhetes da Emirates (trechos 1 e 11) são individuais e não estão no site.
+- Os bilhetes da Emirates (trechos 1 e 11) são individuais e não estão no site. Os detalhes da
+  reserva do voo de 08/01 no Booking.com também ficam fora do site.
 - **Limite desta proteção:** uma senha de 4 dígitos tem só 10.000 combinações. Quem baixar os
   arquivos de um endereço público consegue testar todas em pouco tempo. A senha evita a leitura
   casual, mas não substitui um endereço privado. Os PDFs trazem dados pessoais dos viajantes
@@ -139,5 +139,5 @@ declarada liberada para publicação; veja `creditos.html`.
   avisar isso no check-in.
 - **Fotos:** autoria e direitos das 32 fotos sem documentação.
 
-Versão 16, atualizada em 25/12/2026, com os vouchers dos transfers. Reservas, horários e regras de
+Versão 17, atualizada em 25/12/2026, com os vouchers dos transfers. Reservas, horários e regras de
 entrada mudam: valem sempre os bilhetes, as confirmações e os portais oficiais.
