@@ -1,13 +1,13 @@
 # Créditos das imagens — Viagem Indochina
 
-Gerado a partir do modelo de dados do site (`V.imagens` em `index.html`) em 24/12/2026.
+Gerado a partir do modelo de dados do site (`V.imagens` em `index.html`) em 25/12/2026.
 Este arquivo, `imagens-manifest.json` e `creditos.html` saem da mesma fonte.
 
 **Situação dos direitos:** as fotos obtidas no Wikimedia Commons tiveram a licença conferida na
 página de cada arquivo na data indicada. As fotos do acervo v12 e as fornecidas pelo usuário
 **não têm autoria nem direitos documentados**; a coleção não está declarada liberada para publicação.
 
-## Wikimedia Commons (licença verificada) — 15
+## Wikimedia Commons (licença verificada) — 16
 
 ### Luang Prabang e o Mekong (`lp-city`)
 
@@ -188,6 +188,18 @@ página de cada arquivo na data indicada. As fotos do acervo v12 e as fornecidas
 - **Verificado e obtido em:** 15/11/2026
 - **Modificações:** Redimensionada para 1600 px de largura (e 800 px), convertida para WebP e sem metadados EXIF.
 - **Onde aparece:** Atração: Baía de Phang Nga e James Bond Island (foto principal) — #atr-phang-nga; Dia 25 (18/01) — detalhes do dia; Acervo visual (Países e cidades)
+
+### Ko Similan: a baía de Ao Kuerk, também chamada Donald Duck Bay (`pk-similan`)
+
+- **Arquivo:** `img/similan-ko-similan.webp` — 1600×1067 px; variante `img/similan-ko-similan-800.webp` 800×533 px
+- **Assunto:** Ko Similan (ilha nº 8), Parque Nacional Mu Ko Similan (Tailândia). Foto de 2013.
+- **Autor:** [KOSIN SUKHUM](https://commons.wikimedia.org/w/index.php?title=User:KOSIN_SUKHUM&action=edit&redlink=1)
+- **Página-fonte:** https://commons.wikimedia.org/wiki/File:Mu_Ko_Similan_National_Park_Phang_Nga.jpg
+- **Arquivo de origem baixado:** https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Mu_Ko_Similan_National_Park_Phang_Nga.jpg/1920px-Mu_Ko_Similan_National_Park_Phang_Nga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+- **Licença:** CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+- **Verificado e obtido em:** 25/12/2026
+- **Modificações:** Redimensionada para 1600 px de largura (e 800 px), convertida para WebP e sem metadados EXIF.
+- **Onde aparece:** Atração: Ilhas Similan (foto principal) — #atr-similan; Dia 26 (19/01) — detalhes do dia; Acervo visual (Países e cidades)
 
 ## Fornecidas pelo usuário (direitos não documentados) — 4
 

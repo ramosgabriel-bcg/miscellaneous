@@ -1381,5 +1381,41 @@
       "Dia 25 (18/01) — detalhes do dia",
       "Acervo visual (Países e cidades)"
     ]
+  },
+  {
+    "id": "pk-similan",
+    "src": "img/similan-ko-similan.webp",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Baía de água turquesa com faixa de areia branca e veleiros ancorados, vista do alto de blocos de granito, com um morro coberto de mata ao fundo.",
+    "titulo": "Ko Similan: a baía de Ao Kuerk, também chamada Donald Duck Bay",
+    "foco": "50% 55%",
+    "papel": "principal",
+    "local": "Ko Similan (ilha nº 8), Parque Nacional Mu Ko Similan (Tailândia). Foto de 2013.",
+    "variants": [
+      {
+        "src": "img/similan-ko-similan-800.webp",
+        "width": 800,
+        "height": 533
+      }
+    ],
+    "credit": "Foto: KOSIN SUKHUM · CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mu_Ko_Similan_National_Park_Phang_Nga.jpg",
+    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Mu_Ko_Similan_National_Park_Phang_Nga.jpg/1920px-Mu_Ko_Similan_National_Park_Phang_Nga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "KOSIN SUKHUM",
+    "author_url": "https://commons.wikimedia.org/w/index.php?title=User:KOSIN_SUKHUM&action=edit&redlink=1",
+    "retrieved": "2026-12-25",
+    "origin": "commons",
+    "modifications": "Redimensionada para 1600 px de largura (e 800 px), convertida para WebP e sem metadados EXIF.",
+    "rights_status": "Licença verificada na página do arquivo no Wikimedia Commons",
+    "bytes": 369800,
+    "sha256": "3f8b516ce2974c045ba001034d96c77458e52a17607c230b5045a0a611d3657a",
+    "uso": [
+      "Atração: Ilhas Similan (foto principal) — #atr-similan",
+      "Dia 26 (19/01) — detalhes do dia",
+      "Acervo visual (Países e cidades)"
+    ]
   }
 ]

@@ -90,7 +90,7 @@ partir dele. Para trocar ou acrescentar uma foto:
 4. Gere de novo o manifesto e as páginas de créditos com o script de manutenção do projeto de
    trabalho, ou atualize os três arquivos à mão, mantendo-os iguais.
 
-Situação dos direitos: **15 fotos** vêm do Wikimedia Commons e tiveram autor e licença conferidos
+Situação dos direitos: **16 fotos** vêm do Wikimedia Commons e tiveram autor e licença conferidos
 na página de cada arquivo (CC BY 2.0/4.0 ou CC BY-SA 3.0/4.0, com atribuição obrigatória). As **28 fotos do acervo anterior e
 as 4 fotos enviadas pelo usuário não têm autoria nem direitos documentados**. A coleção não está
 declarada liberada para publicação; veja `creditos.html`.
@@ -117,7 +117,7 @@ declarada liberada para publicação; veja `creditos.html`.
   Dien como fechada à visitação.
 - **Hotel de Hanói:** as anotações falam em uma reserva negociada com o Le Premier até 13/01;
   avisar isso no check-in.
-- **Fotos:** autoria e direitos das 32 fotos sem documentação. As ilhas Similan ainda não têm foto.
+- **Fotos:** autoria e direitos das 32 fotos sem documentação.
 
-Versão 15, atualizada em 24/12/2026. Reservas, horários e regras de entrada mudam: valem sempre os
+Versão 15, atualizada em 24/12/2026; a foto das ilhas Similan entrou em 25/12/2026. Reservas, horários e regras de entrada mudam: valem sempre os
 bilhetes, as confirmações e os portais oficiais.
